@@ -333,6 +333,9 @@ document.addEventListener('change', e => {
   e.target.value = '';
 });
 
+/* ---------- Szene beim Scrollen abdunkeln ---------- */
+$('main').addEventListener('scroll', e => $('#hero').style.setProperty('--sc', Math.min(.82, e.target.scrollTop / 260).toFixed(2)), {passive: true});
+
 /* ---------- Zurück, Updates ---------- */
 const hoehe = []; const merken = () => hoehe.push($('main').scrollTop);
 window.justcookBack = () => {

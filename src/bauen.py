@@ -2,7 +2,7 @@
 import base64, hashlib, io, json, os, re, subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from PIL import Image
+from PIL import Image, ImageFilter
 
 S = Path(__file__).resolve().parent
 R = S.parent
@@ -41,7 +41,9 @@ hs = hashlib.sha256((web + mf + lies('sw.js')).encode() + (S / 'logo.png').read_
 schreib(D / 'index.html', web); schreib(D / 'app.webmanifest', mf); schreib(D / 'sw.js', lies('sw.js').replace('__HASH__', hs)); schreib(D / '.nojekyll', '')
 
 # App-Symbol: Rand auffüllen, damit runde Masken nichts abschneiden
-sym = Image.new('RGB', (432, 432), logo.getpixel((4, 4))); sym.paste(logo.resize((432, 432), Image.LANCZOS))
+sym = logo.resize((432, 432), Image.LANCZOS).filter(ImageFilter.GaussianBlur(60))
+klein = 346; maske = Image.new('L', (klein, klein), 0); maske.paste(255, (22, 22, klein - 22, klein - 22)); maske = maske.filter(ImageFilter.GaussianBlur(9))
+sym.paste(logo.resize((klein, klein), Image.LANCZOS), ((432 - klein) // 2, (432 - klein) // 2 + 4), maske)
 p = R / 'projekt/app/src/main/res/drawable-nodpi/symbol.webp'; p.parent.mkdir(parents=True, exist_ok=True); sym.save(p, 'WEBP', quality=92)
 
 # Unterschrift mit demselben Schlüssel wie die APK
