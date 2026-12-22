@@ -1,5 +1,5 @@
 // Holt beim Öffnen die neueste Version, ohne Internet kommt die gespeicherte
-const C = 'justcook-522aa7ecc44f';
+const C = 'justcook-21ca7b71e673';
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'icon-180.png', 'icon-512.png', 'app.webmanifest'].map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('justcook-') && n !== C).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

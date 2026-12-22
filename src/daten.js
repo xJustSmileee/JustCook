@@ -25,6 +25,8 @@ schoki|Zartbitterschokolade|Backen|0
 puddingpulver|Vanillepuddingpulver|Backen|0
 mandeln|Gemahlene Mandeln|Backen|0
 nuesse|Nüsse|Backen|0
+mandelnganz|Ganze Mandeln|Backen|0
+haselnuesse|Ganze Haselnüsse|Backen|0
 rosinen|Rosinen|Backen|0
 griess|Weichweizengrieß|Backen|0
 ei|Eier|Kühlschrank|1
@@ -117,7 +119,7 @@ const ERSATZ = {
   passata:['dosentomaten'], dosentomaten:['passata'], brauner:['zucker'], vanillezucker:['zucker'],
   nudeln:['spaghetti'], spaghetti:['nudeln'], oel:['olivenoel'], olivenoel:['oel'],
   schinken:['speck'], speck:['schinken'], beeren:['heidelbeeren'], heidelbeeren:['beeren'],
-  nuesse:['mandeln'], sahne:['schmand'], schmand:['sahne']
+  nuesse:['haselnuesse', 'mandelnganz', 'mandeln'], sahne:['schmand'], schmand:['sahne']
 };
 
 // @Gericht: id|Name|k = kochen, b = backen|Zeichen
@@ -289,6 +291,24 @@ Ofen auf 180 °C Ober-/Unterhitze vorheizen.
 Alles gut verrühren.
 Kugeln formen, aufs Blech setzen und mit einer Gabel flach drücken.
 Etwa 10 Minuten backen und ganz auskühlen lassen, sonst zerbrechen sie.
+
+@gebrannt|Gebrannte Nüsse|kb|🌰
+#gn-mandel|Gebrannte Mandeln|20|4|Portionen|Wie vom Weihnachtsmarkt
+*mandelnganz 200 g;zucker 150 g;vanillezucker 1 Päckchen;zimt 1 TL;wasser 100 ml;?salz 1 Prise
+Ein Backblech mit Backpapier auslegen. Die Mandeln behalten ihre braune Haut.
+Wasser, Zucker, Vanillezucker und Zimt in einer großen beschichteten Pfanne aufkochen.
+Mandeln dazugeben und bei mittlerer bis hoher Hitze ständig rühren, bis das Wasser verkocht ist und der Zucker trocken und krümelig wird.
+Hitze etwas kleiner stellen und weiterrühren, bis der Zucker wieder schmilzt und die Mandeln glänzen. Vorsicht, der Zucker ist sehr heiß!
+Sofort aufs Backpapier geben und mit zwei Gabeln auseinanderziehen.
+Ganz abkühlen lassen, erst dann werden sie knackig.
+#gn-hasel|Gebrannte Haselnüsse|25|4|Portionen|Knackig und schön nussig
+*haselnuesse 200 g;zucker 150 g;vanillezucker 1 Päckchen;zimt 1 TL;wasser 100 ml;?salz 1 Prise
+Haselnüsse in einer Pfanne ohne Fett 5 Minuten bei mittlerer Hitze rösten. In einem Küchentuch aneinanderreiben, damit sich lose Haut löst.
+Ein Backblech mit Backpapier auslegen.
+Wasser, Zucker, Vanillezucker und Zimt in einer großen beschichteten Pfanne aufkochen.
+Haselnüsse dazugeben und bei mittlerer bis hoher Hitze ständig rühren, bis das Wasser verkocht ist und der Zucker trocken und krümelig wird.
+Hitze etwas kleiner stellen und weiterrühren, bis der Zucker wieder schmilzt und die Nüsse glänzen. Vorsicht, der Zucker ist sehr heiß!
+Sofort aufs Backpapier geben, mit zwei Gabeln trennen und ganz abkühlen lassen.
 
 @kuchen|Kuchen|b|🍰
 #ku-marmor|Marmorkuchen|75|12|Stücke|Der Klassiker
