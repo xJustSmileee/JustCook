@@ -1,0 +1,1239 @@
+iBVyU6wP6YWPIYdnBDSBxNI1f34zQpo/l34LwhzSnjz7uGV8D1hmmHSGSrnA4o59cOEtgwroBB3zcTc/Ytc4m3IU71yt2BX+29F8K1lcvdluBzX195tRdPr4yoRZspqFJxx/ZeuzrJ9RUFag/GrhPjy18EJE2//6pOUZzwSIa401O8NhnuThjbiYhS5+dlKPzcCwx7wgpkw2Y2b/txvNMN4yXZAvGELBtJg3jS85LiTd0oZo9SxiKtc0ZXBwHRkkL/dMc9f9IcPJQPMNR4KUaNwdszuPJmjZ1wbmKy9YxxJT1dwXqKKmLAveEfccMCcf+d87wS8GdFkCCqHfCHzWiEDuKTB0Ay4en4GDYWvxKitByNDH0O5s/nyonmzCRgHko7QD71RnNlT+FOaJWBnA+0hgECQT7NK/BnhTOIX/hSjWK8RdeKVHTlnEnkTadgrT+4gouyehCmVHGDAZauxOSaAB5QGjQ2+UKF8IkvPbz6ExYsL3d7V+pK+G2ofw0XFxIagDX3Ijfr6ZmTQ2VgvwEM9JdU0OzOl5TcTZqH/jJ0ZOVOIYptimjQScbNaeL4euSSJ4wwCkecaYG9KcTQ45jelHFH9pTP+rvydwTtg7rdDMNGT/teYz6r7ShQYbonVsEUvl2Cdl4UVrGgsP7kTH8Mg+JNt4vjKgyh3Adwq8od0=
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="app-version" content="1.0">
+<meta name="app-native" content="1">
+<meta name="theme-color" content="#140b05">
+<title>JustCook</title>
+<style>:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--text:#fbf6ee;--gold:linear-gradient(135deg,#fff3cf,#e2b566 28%,#fbe3a6 50%,#b98235 74%,#ffe9b5);--serif:"Hoefler Text","Baskerville","Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bar)}
+html,body{height:100%;color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;overflow:hidden;overscroll-behavior:none}
+input,textarea,select{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#app{position:fixed;inset:0;max-width:620px;margin:auto;display:flex;flex-direction:column;background:var(--bg)}
+#hero{position:absolute;inset:0;background:var(--img-a) center top/cover no-repeat,radial-gradient(90% 34% at 50% 0,color-mix(in srgb,var(--accent) 38%,transparent),transparent),radial-gradient(70% 30% at 100% 100%,color-mix(in srgb,var(--b2) 60%,transparent),transparent),var(--bg)}
+#hero::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:0;transition:opacity .25s}
+[data-sub] #hero::after{opacity:.66}
+header{position:relative;padding:calc(var(--st) + 10px) 18px 4px;display:flex;align-items:center;justify-content:space-between;min-height:calc(var(--st) + 62px)}
+h1{font:700 36px/1.1 var(--serif);background:linear-gradient(180deg,#fffaf0 20%,#ffe2a0 62%,#dba85a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 1px #000) drop-shadow(0 2px 6px #000d);padding-bottom:.1em}
+h2{font:700 25px/1.2 var(--serif);color:#ffeecb;text-shadow:0 2px 6px #000b}
+h3{font:700 20px/1.25 var(--serif);color:#ffeecb;text-shadow:0 2px 6px #000b;margin:20px 2px 10px}
+h3 small{font:600 14px sans-serif;color:var(--muted)}
+.card h3,.hd h3{margin:0 0 8px}
+p{color:var(--muted);font-size:15px}
+main{position:relative;flex:1;overflow-y:auto;padding:14px 16px 28px;scrollbar-width:none;-webkit-mask-image:linear-gradient(transparent,#000 14px);mask-image:linear-gradient(transparent,#000 14px)}
+main::-webkit-scrollbar,.pills::-webkit-scrollbar{display:none}
+html:not([data-sub]) main{padding-top:max(14px,calc(26vh - 62px))}
+.card,.search,#toast,#frage .card{border:1.5px solid transparent;background:linear-gradient(160deg,color-mix(in srgb,var(--card2) 92%,transparent),color-mix(in srgb,var(--card) 94%,transparent)) padding-box,linear-gradient(var(--bg),var(--bg)) padding-box,var(--gold) border-box;box-shadow:0 6px 22px #0008,inset 0 1px 0 #ffffff1f}
+.card{border-radius:20px;padding:16px;margin:0 0 14px}
+.search{display:flex;align-items:center;gap:8px;border-radius:24px;padding:0 14px;margin-bottom:12px;color:var(--muted)}
+.search input{flex:1;background:none;border:0;outline:0;height:46px;color:var(--text)}
+::placeholder{color:var(--muted);opacity:.8}
+.pills{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none}
+.pill,.chip{display:inline-flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:color-mix(in srgb,var(--card2) 92%,transparent);border-radius:20px;min-height:40px;padding:0 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.pill{flex:none}
+.chip .ic{width:16px;height:16px;stroke-width:3}
+.pill.on,.chip.on{border-color:transparent;color:#fff;background:linear-gradient(180deg,var(--b1),color-mix(in srgb,var(--b1) 65%,#000)) padding-box,var(--gold) border-box}
+.chip.ohne{border-style:dashed;border-color:#ff8f86;color:#ffb3ad;text-decoration:line-through}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.card .chips{margin-top:12px}
+.chipx{width:36px;height:40px;margin-left:-6px;color:var(--muted);display:grid;place-items:center}
+.sub{margin:0 4px 12px;text-shadow:0 1px 3px #000c;color:var(--text)}
+.sub b,.pl .t2 b{color:var(--accent2)}
+.link{color:var(--accent);font-weight:600;padding:10px 4px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 18px;border:1.5px solid transparent;border-radius:26px;color:#fff;font-weight:700;text-align:center;text-shadow:0 1px 3px #0009;cursor:pointer;background:radial-gradient(120% 70% at 50% 0,#ffffff47,transparent 62%) padding-box,linear-gradient(180deg,var(--b1),color-mix(in srgb,var(--b1) 58%,#000)) padding-box,var(--gold) border-box;box-shadow:0 5px 16px #0008}
+.btn.sec{background:linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--gold) border-box}
+.btn.rot{color:#ffb3ad}
+.btn.full{width:100%;margin:12px 0 16px}
+.card .btn.full{margin-bottom:0}
+.btn:disabled{opacity:.4}
+.btn:active,.pl:active,.chip:active,.pill:active{transform:scale(.97)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hbtn,.herz{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;flex:none}
+.hbtn{border:1.5px solid transparent;color:#ffe9b5;background:linear-gradient(180deg,var(--card2),var(--card)) padding-box,var(--gold) border-box;box-shadow:0 3px 10px #0008}
+.herz{color:var(--muted)}
+.herz.on{color:#ff7d92}.herz.on .ic{fill:currentColor}
+.back{display:flex;align-items:center;color:#ffe9b5;font-weight:600;font-size:17px;min-height:44px;text-shadow:0 1px 4px #000}
+.cover{display:grid;place-items:center;flex:none;width:68px;height:68px;border-radius:14px;background:var(--card2) center/cover no-repeat;box-shadow:0 0 0 1.5px #e2b566b8,0 4px 14px #000a;font-size:34px}
+.cover.leer{background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--accent) 45%,var(--card2)),var(--card))}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.pl{display:block}
+.pl .cover{width:100%;height:auto;aspect-ratio:1;border-radius:18px;font-size:68px;margin-bottom:8px}
+.pl span:not(.cover),.meta span{display:block}
+.t1{font-weight:700;text-shadow:0 1px 3px #000c;line-height:1.25}
+.t2,.t3{font-size:14px;color:var(--muted);text-shadow:0 1px 3px #000c}
+.row{display:flex;align-items:center;border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.rowb{flex:1;display:flex;align-items:center;gap:13px;padding:11px 0 11px 2px}
+.meta{flex:1}
+.t3 .ok{color:#8fe3a0}.t3 .fehl{color:#ffc98a}
+.empty{text-align:center;color:var(--muted);padding:36px 20px;text-shadow:0 1px 3px #000c}
+.empty .btn{margin:16px auto 0}
+.kopf{display:flex;align-items:center;gap:16px;margin:4px 0 18px}
+.kopf .cover{width:96px;height:96px;font-size:50px;border-radius:18px}
+.plhead{text-align:center}
+.plhead .cover{width:min(230px,58vw);height:auto;aspect-ratio:1;font-size:92px;border-radius:24px;margin:4px auto 16px;box-shadow:0 0 0 3px #e2b566,0 0 34px color-mix(in srgb,var(--accent) 35%,transparent),0 18px 50px #000a}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
+.tags span{display:flex;align-items:center;gap:5px;font-size:14px;padding:5px 12px;border-radius:14px;background:var(--card2)}
+.tags .ic{width:16px;height:16px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd>h2,.hd>span{flex:1}
+.por{display:flex;align-items:center;font-weight:600;font-size:15px;margin-top:-6px}
+.por button{width:42px;height:42px;font-size:24px;color:var(--accent);text-align:center}
+.ing{display:flex;align-items:center;gap:10px;width:100%;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--line) 55%,transparent)}
+.ing i{width:24px;height:24px;border-radius:50%;border:2px solid #ffb06a;display:grid;place-items:center;flex:none}
+.ing i.da{background:#3f9e5a;border-color:#3f9e5a}.ing i.er{border-color:#8fe3a0;border-style:dashed}.ing i.egal{border-color:var(--line)}
+.ing i .ic{width:14px;height:14px;stroke-width:3.5}
+.ing .m{width:92px;font-weight:700;color:var(--accent2)}
+.ing .z{flex:1}.ing small{color:var(--muted);font-size:13px}.ing .b{display:block;color:#8fe3a0}
+.info{font-size:13px;margin-top:10px}
+.st{list-style:none;counter-reset:s}
+.st li{counter-increment:s;position:relative;padding:0 0 16px 42px}
+.st li:last-child{padding-bottom:0}
+.st li::before{content:counter(s);position:absolute;left:0;top:-2px;width:29px;height:29px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1.5px solid transparent;background:linear-gradient(var(--b1),var(--b1)) padding-box,var(--gold) border-box}
+.themes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.theme{position:relative;height:118px;border-radius:16px;overflow:hidden;background-size:cover;background-position:center 7%;border:2px solid #e2b56655;display:flex;align-items:flex-end}
+.theme.on{border-color:var(--accent2);box-shadow:0 0 14px var(--accent)}
+.theme span{width:100%;padding:22px 10px 8px;font-weight:700;font-size:14px;background:linear-gradient(transparent,#000d)}
+nav{position:relative;display:flex;padding:8px 4px calc(6px + var(--sb));border-top:1.5px solid #e2b56699;background:linear-gradient(180deg,color-mix(in srgb,var(--bar) 92%,transparent),color-mix(in srgb,var(--bar) 70%,transparent)),var(--img-a) center bottom/cover no-repeat,var(--bar)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;font-weight:600;color:#e9dcc4;text-shadow:0 1px 3px #000;min-height:48px;justify-content:flex-end}
+nav button.on{color:#ffe08f}
+[data-ic] nav .ic{display:none}
+[data-ic] nav button::before{content:"";width:40px;height:40px;margin:-8px 0 -3px;background:var(--img-ic) 0 0/300% 200% no-repeat;filter:drop-shadow(0 2px 3px #000a);transition:transform .2s}
+[data-ic] nav button.on::before{transform:scale(1.16) translateY(-2px);filter:drop-shadow(0 0 7px var(--accent))}
+[data-ic] nav button:nth-child(2)::before{background-position:50% 0}
+[data-ic] nav button:nth-child(3)::before{background-position:100% 0}
+[data-ic] nav button:nth-child(4)::before{background-position:0 100%}
+[data-ic] nav button:nth-child(5)::before{background-position:50% 100%}
+[data-ic] .ic.zahn{width:36px;height:36px;background:var(--img-ic) 100% 100%/300% 200% no-repeat}
+[data-ic] .ic.zahn *{display:none}
+#ov{position:fixed;inset:0;z-index:5;display:none}
+#ov.an{display:block}
+.blatt{max-width:620px;height:100%;margin:auto;padding:calc(var(--st) + 14px) 18px calc(var(--sb) + 18px);overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:linear-gradient(color-mix(in srgb,var(--bg) 78%,transparent),color-mix(in srgb,var(--bg) 88%,transparent)),var(--img-a) center/cover,var(--bg)}
+.ndtrack{height:7px;border-radius:4px;background:var(--card2);overflow:hidden;margin:14px 0}
+.ndtrack i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.schritt{flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:20px 0}
+.schritt p{font:600 26px/1.42 var(--serif);color:var(--text)}
+.form label:not(.btn,.f-o){display:block;font-weight:600;margin:14px 0 0}
+.form label small{display:block;font-weight:400;color:var(--muted)}
+.form input:not([type=checkbox]),textarea,select{width:100%;min-height:46px;margin-top:6px;padding:8px 12px;border-radius:13px;border:1.5px solid var(--line);background:var(--card);outline:0;font-weight:400}
+.form :is(input,textarea,select):focus{border-color:var(--accent)}
+option{background:#222;color:#fff}
+textarea{resize:vertical;line-height:1.5}
+.kind{display:flex;gap:8px;margin-top:14px}.kind .chip{flex:1;justify-content:center}
+.drei{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:10px}
+.fotoz{display:flex;align-items:center;gap:12px;margin-top:16px}.fotoz .link{padding:10px 0}
+.inz{display:grid;grid-template-columns:1fr 78px 92px;gap:0 8px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.f-n{grid-column:1}
+.f-o{grid-column:1/3;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:14px;min-height:40px}
+.f-o input{width:20px;height:20px;accent-color:var(--accent)}
+.inz button{justify-self:end;width:40px;height:40px;display:grid;place-items:center;color:var(--muted)}
+#frage{position:fixed;inset:0;z-index:9;background:#000b;display:grid;place-items:center;padding:24px}
+#frage .card{max-width:380px;width:100%;margin:0}
+#toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translate(-50%,20px);z-index:10;border-radius:22px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:88vw;font-weight:600}
+#toast.an{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><div id="hero"></div><header></header><main></main><nav aria-label="Menü"></nav></div>
+<div id="ov"></div><div id="toast" role="status"></div>
+<script>"use strict";
+const IMG={};
+// Zutaten: id|Name|Gruppe|0 = vegan, 1 = vegetarisch, 2 = Fleisch/Fisch
+const ZUTATEN_ROH = `
+salz|Salz|Grundzutaten|0
+pfeffer|Pfeffer|Grundzutaten|0
+oel|Öl|Grundzutaten|0
+olivenoel|Olivenöl|Grundzutaten|0
+essig|Essig|Grundzutaten|0
+bruehe|Gemüsebrühe|Grundzutaten|0
+tomatenmark|Tomatenmark|Grundzutaten|0
+senf|Senf|Grundzutaten|0
+ketchup|Ketchup|Grundzutaten|0
+mayo|Mayonnaise|Grundzutaten|1
+sojasosse|Sojasoße|Grundzutaten|0
+mehl|Mehl|Backen|0
+zucker|Zucker|Backen|0
+brauner|Brauner Zucker|Backen|0
+puderzucker|Puderzucker|Backen|0
+vanillezucker|Vanillezucker|Backen|0
+backpulver|Backpulver|Backen|0
+natron|Natron|Backen|0
+trockenhefe|Trockenhefe|Backen|0
+staerke|Speisestärke|Backen|0
+kakao|Backkakao|Backen|0
+schoki|Zartbitterschokolade|Backen|0
+puddingpulver|Vanillepuddingpulver|Backen|0
+mandeln|Gemahlene Mandeln|Backen|0
+nuesse|Nüsse|Backen|0
+rosinen|Rosinen|Backen|0
+griess|Weichweizengrieß|Backen|0
+ei|Eier|Kühlschrank|1
+milch|Milch|Kühlschrank|1
+butter|Butter|Kühlschrank|1
+margarine|Margarine (vegan)|Kühlschrank|0
+hafermilch|Pflanzenmilch|Kühlschrank|0
+buttermilch|Buttermilch|Kühlschrank|1
+sahne|Sahne|Kühlschrank|1
+schmand|Schmand|Kühlschrank|1
+joghurt|Naturjoghurt|Kühlschrank|1
+quark|Magerquark|Kühlschrank|1
+skyr|Skyr|Kühlschrank|1
+frischkaese|Frischkäse|Kühlschrank|1
+reibekaese|Geriebener Käse|Kühlschrank|1
+mozzarella|Mozzarella|Kühlschrank|1
+feta|Feta|Kühlschrank|1
+parmesan|Parmesan (oder veg. Hartkäse)|Kühlschrank|1
+pesto|Basilikum-Pesto|Kühlschrank|1
+tofu|Räuchertofu|Kühlschrank|0
+kartoffel|Kartoffeln|Gemüse|0
+zwiebel|Zwiebeln|Gemüse|0
+knoblauch|Knoblauch|Gemüse|0
+tomate|Tomaten|Gemüse|0
+paprika|Paprika|Gemüse|0
+karotte|Karotten|Gemüse|0
+gurke|Salatgurke|Gemüse|0
+zucchini|Zucchini|Gemüse|0
+champignons|Champignons|Gemüse|0
+spinat|Spinat|Gemüse|0
+brokkoli|Brokkoli|Gemüse|0
+kuerbis|Hokkaido-Kürbis|Gemüse|0
+lauch|Lauch|Gemüse|0
+salat|Blattsalat|Gemüse|0
+ingwer|Ingwer|Gemüse|0
+erbsen|Erbsen (TK)|Gemüse|0
+banane|Bananen|Obst|0
+apfel|Äpfel|Obst|0
+zitrone|Zitronen|Obst|0
+beeren|Beeren|Obst|0
+heidelbeeren|Heidelbeeren|Obst|0
+nudeln|Nudeln|Vorratsschrank|0
+spaghetti|Spaghetti|Vorratsschrank|0
+lasagneplatten|Lasagneplatten|Vorratsschrank|0
+reis|Reis|Vorratsschrank|0
+milchreis|Milchreis|Vorratsschrank|0
+risottoreis|Risottoreis|Vorratsschrank|0
+haferflocken|Haferflocken|Vorratsschrank|0
+linsen|Rote Linsen|Vorratsschrank|0
+kichererbsen|Kichererbsen (Dose)|Vorratsschrank|0
+kidneybohnen|Kidneybohnen (Dose)|Vorratsschrank|0
+mais|Mais (Dose)|Vorratsschrank|0
+passata|Passierte Tomaten|Vorratsschrank|0
+dosentomaten|Gehackte Tomaten (Dose)|Vorratsschrank|0
+kokosmilch|Kokosmilch|Vorratsschrank|0
+thunfisch|Thunfisch (Dose)|Vorratsschrank|2
+oliven|Oliven|Vorratsschrank|0
+apfelmus|Apfelmus|Vorratsschrank|0
+erdnussbutter|Erdnussbutter|Vorratsschrank|0
+honig|Honig|Vorratsschrank|1
+ahornsirup|Ahornsirup|Vorratsschrank|0
+proteinpulver|Proteinpulver (Vanille)|Vorratsschrank|1
+sprudel|Sprudelwasser|Vorratsschrank|0
+toast|Toastbrot|Brot & Teig|0
+broetchen|Burger-Brötchen|Brot & Teig|0
+altbrot|Altes Brötchen|Brot & Teig|0
+paniermehl|Paniermehl|Brot & Teig|0
+tortillas|Weizen-Tortillas|Brot & Teig|0
+hack|Hackfleisch|Fleisch & Fisch|2
+haehnchen|Hähnchenbrust|Fleisch & Fisch|2
+schnitzel|Schweineschnitzel|Fleisch & Fisch|2
+schinken|Kochschinken|Fleisch & Fisch|2
+speck|Speckwürfel|Fleisch & Fisch|2
+zimt|Zimt|Gewürze|0
+paprikapulver|Paprikapulver|Gewürze|0
+curry|Currypulver|Gewürze|0
+kreuzkuemmel|Kreuzkümmel|Gewürze|0
+muskat|Muskatnuss|Gewürze|0
+oregano|Oregano|Gewürze|0
+basilikum|Basilikum|Gewürze|0
+petersilie|Petersilie|Gewürze|0
+schnittlauch|Schnittlauch|Gewürze|0
+chili|Chiliflocken|Gewürze|0
+`;
+
+// Was man stattdessen nehmen kann (gleiche Menge)
+const ERSATZ = {
+  milch:['hafermilch'], hafermilch:['milch'], butter:['margarine'], margarine:['butter'],
+  quark:['skyr'], skyr:['quark'], ahornsirup:['honig'], honig:['ahornsirup'],
+  passata:['dosentomaten'], dosentomaten:['passata'], brauner:['zucker'], vanillezucker:['zucker'],
+  nudeln:['spaghetti'], spaghetti:['nudeln'], oel:['olivenoel'], olivenoel:['oel'],
+  schinken:['speck'], speck:['schinken'], beeren:['heidelbeeren'], heidelbeeren:['beeren'],
+  nuesse:['mandeln'], sahne:['schmand'], schmand:['sahne']
+};
+
+// @Gericht: id|Name|k = kochen, b = backen|Zeichen
+// #Rezept:  id|Name|Minuten|Menge|Einheit|Kurztext
+// *Zutaten: id Menge Einheit; … („?“ davor = nur wenn man mag)
+// Danach eine Zeile pro Schritt
+const REZEPTE_ROH = `
+@pancakes|Pancakes|kb|🥞
+#pc-klassisch|Klassische Pancakes|20|8|Stück|Die amerikanischen, außen goldbraun, innen weich
+*mehl 200 g;backpulver 2 TL;zucker 2 EL;salz 1 Prise;ei 2;milch 200 ml;butter 30 g;?ahornsirup
+Mehl, Backpulver, Zucker und Salz in einer Schüssel mischen.
+Butter schmelzen. Mit Eiern und Milch verquirlen und nur kurz unter das Mehl rühren. Kleine Klümpchen sind gut.
+Teig 5 Minuten stehen lassen.
+Pfanne mit wenig Butter auf mittlere Hitze bringen. Pro Pancake eine kleine Kelle Teig hineingeben.
+Wenden, sobald oben Bläschen aufgehen. Nach etwa 1 Minute sind sie fertig.
+#pc-buttermilch|Buttermilch-Pancakes|20|8|Stück|Besonders dick und fluffig
+*mehl 220 g;backpulver 1 TL;natron 0.5 TL;zucker 2 EL;salz 1 Prise;ei 1;buttermilch 300 ml;butter 30 g;?heidelbeeren 100 g
+Mehl, Backpulver, Natron, Zucker und Salz mischen.
+Butter schmelzen und mit Ei und Buttermilch verrühren.
+Beides kurz zusammenrühren, der Teig darf dick sein. Nicht lange stehen lassen.
+In wenig Butter bei mittlerer Hitze backen. Wenn du magst, Heidelbeeren auf den rohen Teig in der Pfanne streuen.
+Wenden, sobald sich Bläschen zeigen, und fertig backen.
+#pc-banane|Bananen-Pancakes ohne Mehl|10|6|Stück|Nur 2 Zutaten, ohne Zucker
+*banane 1;ei 2;?zimt 1 Prise;?beeren 1 Handvoll
+Die reife Banane mit einer Gabel ganz fein zerdrücken.
+Eier dazugeben und gut verquirlen. Mit Zimt würzen, wenn du magst.
+Kleine Kleckse in eine leicht gefettete Pfanne geben. Klein lassen, sonst reißen sie beim Wenden.
+Bei niedriger bis mittlerer Hitze 2 Minuten backen, vorsichtig wenden und 1 Minute weiterbacken.
+#pc-vegan|Vegane Pancakes|20|8|Stück|Ohne Ei und ohne Milch
+*mehl 200 g;backpulver 1 EL;zucker 2 EL;salz 1 Prise;hafermilch 250 ml;oel 2 EL;essig 1 EL;?ahornsirup
+Pflanzenmilch mit Essig verrühren und 5 Minuten stehen lassen.
+Mehl, Backpulver, Zucker und Salz mischen.
+Milch und Öl dazugeben und nur kurz verrühren.
+Pfanne leicht ölen und die Pancakes bei mittlerer Hitze backen. Wenden, wenn oben Bläschen aufgehen.
+#pc-hafer|Haferflocken-Pancakes|15|6|Stück|Ohne Mehl, machen lange satt
+*haferflocken 100 g;banane 1;ei 2;milch 80 ml;backpulver 1 TL;?zimt 0.5 TL
+Haferflocken im Mixer zu Mehl mahlen.
+Alle anderen Zutaten dazugeben und glatt mixen.
+10 Minuten quellen lassen, wenn du Zeit hast.
+In einer leicht gefetteten Pfanne bei mittlerer Hitze von jeder Seite etwa 2 Minuten backen.
+#pc-quark|Quark-Pancakes|15|6|Stück|Saftig und mit viel Eiweiß
+*quark 250 g;ei 2;mehl 80 g;backpulver 1 TL;zucker 1 EL;?beeren 1 Handvoll
+Quark, Eier und Zucker glatt rühren.
+Mehl und Backpulver mischen und unterrühren. Der Teig ist recht dick.
+Kleine Häufchen in eine gefettete Pfanne setzen und etwas flach drücken.
+Bei mittlerer bis niedriger Hitze pro Seite etwa 3 Minuten backen.
+#pc-protein|Protein-Pancakes|15|6|Stück|Mit Proteinpulver
+*proteinpulver 30 g;haferflocken 50 g;ei 2;skyr 100 g;milch 50 ml;backpulver 1 TL
+Haferflocken fein mahlen.
+Mit allen anderen Zutaten zu einem dicken Teig mixen. Ist er zu fest, etwas mehr Milch nehmen.
+Bei niedriger bis mittlerer Hitze backen, denn Proteinpulver wird schnell dunkel. Pro Seite etwa 2 Minuten.
+#pc-schoko|Schoko-Pancakes|20|8|Stück|Mit Kakao und Schokostückchen
+*mehl 170 g;kakao 30 g;backpulver 2 TL;zucker 3 EL;ei 2;milch 230 ml;butter 30 g;?schoki 50 g
+Mehl, Kakao, Backpulver und Zucker mischen.
+Butter schmelzen, mit Eiern und Milch verquirlen und unterrühren.
+Schokolade hacken und unterheben, wenn du magst.
+Bei mittlerer bis niedriger Hitze backen. Weil der Teig dunkel ist, auf die Bläschen achten und nicht auf die Farbe.
+#pc-herzhaft|Herzhafte Käse-Pancakes|20|8|Stück|Mit Käse und Schinken statt Sirup
+*mehl 200 g;backpulver 2 TL;salz 0.5 TL;ei 2;milch 220 ml;reibekaese 100 g;schinken 80 g;?schnittlauch 1 EL
+Schinken klein würfeln.
+Mehl, Backpulver und Salz mischen. Eier und Milch unterrühren.
+Käse, Schinken und Schnittlauch unterheben.
+In etwas Öl bei mittlerer Hitze pro Seite etwa 2 bis 3 Minuten goldbraun backen.
+
+@pfannkuchen|Pfannkuchen & Crêpes|kb|🫓
+#pf-klassisch|Klassische Pfannkuchen|25|6|Stück|Dünn und groß, wie bei Oma
+*mehl 250 g;ei 3;milch 500 ml;salz 1 Prise;butter 20 g;?apfelmus
+Mehl und Salz mit der Hälfte der Milch glatt rühren.
+Eier und restliche Milch unterrühren. Teig 15 Minuten ruhen lassen.
+Etwas Butter in der Pfanne erhitzen, eine Kelle Teig hineingeben und die Pfanne schwenken.
+Von beiden Seiten goldbraun backen.
+#pf-crepes|Crêpes|30|10|Stück|Hauchdünn
+*mehl 200 g;ei 3;milch 450 ml;butter 40 g;zucker 1 EL;salz 1 Prise
+Butter schmelzen. Alle Zutaten zu einem glatten, sehr flüssigen Teig verrühren.
+Mindestens 15 Minuten ruhen lassen.
+Pfanne dünn einfetten. Wenig Teig hineingeben und sofort durch Schwenken verteilen.
+Etwa 1 Minute backen, wenden und noch 30 Sekunden backen.
+#pf-vegan|Vegane Pfannkuchen mit Sprudel|20|5|Stück|Ohne Ei und Milch
+*mehl 250 g;hafermilch 300 ml;sprudel 200 ml;salz 1 Prise;zucker 1 EL;oel 2 EL
+Mehl, Zucker und Salz mit der Pflanzenmilch glatt rühren.
+Sprudelwasser zuletzt vorsichtig unterrühren.
+In heißem Öl dünne Pfannkuchen backen. Erst wenden, wenn die Oberseite ganz trocken aussieht.
+#pf-spinat|Pfannkuchen mit Spinat und Feta|35|4|Stück|Herzhaft gefüllt
+*mehl 150 g;ei 2;milch 300 ml;salz 1 Prise;spinat 300 g;feta 150 g;knoblauch 1 Zehe;oel 2 EL
+Mehl, Eier, Milch und Salz verrühren und kurz ruhen lassen.
+Knoblauch hacken und in etwas Öl anbraten. Spinat dazugeben, bis er zusammenfällt. Flüssigkeit abgießen.
+Feta zum Spinat bröseln.
+Vier Pfannkuchen im restlichen Öl backen, füllen und einrollen.
+#pf-kaiser|Kaiserschmarrn|30|2|Portionen|Süß, luftig und zerrupft
+*ei 4;mehl 130 g;milch 200 ml;zucker 2 EL;salz 1 Prise;butter 40 g;?rosinen 40 g;?puderzucker 1 EL;?apfelmus
+Eier trennen. Eiweiß mit Salz steif schlagen.
+Eigelb, Zucker, Milch und Mehl glatt rühren. Eischnee vorsichtig unterheben.
+Butter in einer großen Pfanne schmelzen, Teig hineingeben und Rosinen darüberstreuen.
+Mit Deckel bei mittlerer bis niedriger Hitze etwa 5 Minuten stocken lassen. Vierteln, wenden und fertig backen.
+In Stücke reißen, kurz weiterbraten und mit Puderzucker bestäuben.
+
+@waffeln|Waffeln|b|🧇
+#wa-klassisch|Klassische Waffeln|30|8|Stück|Weich und buttrig
+*butter 125 g;zucker 100 g;vanillezucker 1 Päckchen;ei 3;mehl 250 g;backpulver 1 TL;milch 200 ml;?puderzucker
+Weiche Butter mit Zucker und Vanillezucker cremig rühren.
+Eier einzeln unterrühren.
+Mehl und Backpulver mischen und abwechselnd mit der Milch unterrühren.
+Waffeleisen vorheizen, leicht einfetten und die Waffeln goldbraun backen.
+#wa-vegan|Vegane Waffeln|25|6|Stück|Ohne Ei und Milch
+*mehl 250 g;backpulver 2 TL;zucker 60 g;salz 1 Prise;hafermilch 330 ml;oel 5 EL
+Mehl, Backpulver, Zucker und Salz mischen.
+Pflanzenmilch und Öl dazugeben und kurz verrühren.
+Waffeleisen gut einfetten und die Waffeln etwas länger backen, bis kaum noch Dampf aufsteigt.
+#wa-hafer|Hafer-Bananen-Waffeln|20|4|Stück|Ohne Zucker und Mehl
+*haferflocken 150 g;banane 2;ei 2;milch 150 ml;backpulver 1 TL
+Alles im Mixer glatt mixen.
+10 Minuten quellen lassen.
+Waffeleisen gut einfetten und die Waffeln goldbraun backen. Nicht zu früh öffnen.
+#wa-herzhaft|Kartoffel-Käse-Waffeln|35|6|Stück|Herzhaft und knusprig
+*kartoffel 500 g;zwiebel 1;ei 2;mehl 80 g;reibekaese 80 g;salz 1 TL;pfeffer 1 Prise;?schmand
+Kartoffeln schälen und fein reiben. In einem Tuch kräftig ausdrücken.
+Zwiebel fein reiben und mit Eiern, Mehl, Käse, Salz und Pfeffer unter die Kartoffeln mischen.
+Waffeleisen gut einfetten, Masse flach verteilen und 5 bis 7 Minuten knusprig backen.
+
+@muffins|Muffins|b|🧁
+#mu-schoko|Schoko-Muffins|35|12|Stück|Saftig mit Schokostücken
+*mehl 250 g;kakao 40 g;backpulver 2 TL;zucker 150 g;ei 2;milch 250 ml;oel 100 ml;schoki 100 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Muffinblech mit Förmchen auslegen.
+Mehl, Kakao, Backpulver und Zucker mischen. Schokolade hacken.
+Eier, Milch und Öl verquirlen und kurz unterrühren. Schokolade unterheben.
+In die Förmchen füllen und 20 bis 25 Minuten backen.
+#mu-blau|Heidelbeer-Muffins|35|12|Stück|Fruchtig und locker
+*mehl 280 g;backpulver 2 TL;zucker 120 g;ei 2;joghurt 200 g;oel 100 ml;milch 50 ml;heidelbeeren 200 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Mehl, Backpulver und Zucker mischen.
+Eier, Joghurt, Öl und Milch verrühren und kurz mit dem Mehl vermengen.
+Heidelbeeren unterheben. In Förmchen füllen und etwa 25 Minuten backen.
+#mu-banane|Vegane Bananen-Muffins|35|12|Stück|Für überreife Bananen
+*banane 3;mehl 250 g;backpulver 2 TL;natron 0.5 TL;zucker 80 g;hafermilch 100 ml;oel 80 ml;?nuesse 60 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Bananen fein zerdrücken. Pflanzenmilch und Öl unterrühren.
+Mehl, Backpulver, Natron und Zucker mischen und kurz unterheben.
+In Förmchen füllen und 20 bis 25 Minuten backen.
+#mu-herzhaft|Pizza-Muffins|35|12|Stück|Herzhaft, gut zum Mitnehmen
+*mehl 250 g;backpulver 1 Päckchen;salz 1 TL;ei 2;milch 200 ml;oel 80 ml;paprika 1;reibekaese 120 g;?schinken 80 g;oregano 1 TL
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Paprika und Schinken klein würfeln.
+Mehl, Backpulver, Salz und Oregano mischen. Eier, Milch und Öl kurz unterrühren.
+Paprika, Käse und Schinken unterheben. In Förmchen füllen und etwa 25 Minuten backen.
+
+@kekse|Kekse & Plätzchen|b|🍪
+#ke-choc|Chocolate-Chip-Cookies|30|16|Stück|Außen knusprig, innen weich
+*butter 125 g;brauner 100 g;zucker 50 g;ei 1;mehl 200 g;natron 0.5 TL;salz 1 Prise;schoki 150 g
+Weiche Butter mit beiden Zuckersorten cremig rühren. Ei unterrühren.
+Mehl, Natron und Salz mischen und kurz unterrühren. Gehackte Schokolade unterheben.
+Teig 30 Minuten kühlen. Das macht die Cookies dicker, geht aber auch ohne.
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Kugeln mit viel Abstand aufs Blech setzen.
+10 bis 12 Minuten backen. Sie sind noch weich und werden beim Abkühlen fest.
+#ke-butter|Butterplätzchen|60|40|Stück|Zum Ausstechen
+*mehl 300 g;butter 200 g;zucker 100 g;vanillezucker 1 Päckchen;ei 1;salz 1 Prise;?puderzucker 100 g
+Alle Zutaten rasch zu einem glatten Teig kneten. 30 Minuten in den Kühlschrank legen.
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Teig auf etwas Mehl etwa 4 mm dick ausrollen und ausstechen.
+8 bis 10 Minuten backen, bis die Ränder leicht golden sind. Abgekühlt verzieren.
+#ke-hafer|Hafer-Bananen-Kekse|25|12|Stück|Aus 2 Zutaten, ohne Zucker und vegan
+*banane 2;haferflocken 150 g;?rosinen 40 g;?schoki 40 g;?zimt 0.5 TL
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Reife Bananen zerdrücken und mit den Haferflocken mischen. Nach Wunsch Rosinen, Schokolade oder Zimt dazugeben.
+Kleine Häufchen aufs Backblech setzen und flach drücken.
+12 bis 15 Minuten backen.
+#ke-erdnuss|Erdnussbutter-Kekse ohne Mehl|20|14|Stück|Nur 3 Zutaten
+*erdnussbutter 250 g;zucker 120 g;ei 1;?salz 1 Prise
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Alles gut verrühren.
+Kugeln formen, aufs Blech setzen und mit einer Gabel flach drücken.
+Etwa 10 Minuten backen und ganz auskühlen lassen, sonst zerbrechen sie.
+
+@kuchen|Kuchen|b|🍰
+#ku-marmor|Marmorkuchen|75|12|Stücke|Der Klassiker
+*butter 250 g;zucker 200 g;vanillezucker 1 Päckchen;ei 4;mehl 400 g;backpulver 1 Päckchen;milch 150 ml;kakao 30 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Kastenform oder Gugelhupfform einfetten.
+Weiche Butter mit Zucker und Vanillezucker cremig rühren. Eier einzeln unterrühren.
+Mehl und Backpulver mischen und abwechselnd mit 120 ml Milch unterrühren.
+Zwei Drittel des Teigs in die Form geben. In den Rest Kakao und die übrige Milch rühren.
+Dunklen Teig daraufgeben und mit einer Gabel durchziehen.
+50 bis 60 Minuten backen. Mit einem Holzstäbchen prüfen, ob noch Teig kleben bleibt.
+#ku-apfel|Versunkener Apfelkuchen|65|12|Stücke|Saftig und einfach
+*apfel 4;butter 125 g;zucker 125 g;ei 3;mehl 200 g;backpulver 2 TL;milch 3 EL;?zimt 1 TL
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Springform (26 cm) einfetten.
+Äpfel schälen, vierteln, entkernen und oben mehrfach einschneiden.
+Weiche Butter und Zucker cremig rühren, Eier unterrühren. Mehl, Backpulver und Milch dazugeben.
+Teig in die Form streichen und die Äpfel daraufsetzen. Mit Zimt bestreuen.
+40 bis 45 Minuten backen.
+#ku-zitrone|Zitronenkuchen|60|12|Stücke|Frisch, mit Zuckerguss
+*butter 200 g;zucker 180 g;ei 4;mehl 250 g;backpulver 2 TL;zitrone 2;puderzucker 150 g
+Ofen auf 175 °C Ober-/Unterhitze vorheizen. Kastenform einfetten.
+Schale von einer Bio-Zitrone abreiben, beide auspressen.
+Butter und Zucker cremig rühren, Eier einzeln unterrühren. Schale und 4 EL Saft dazugeben.
+Mehl und Backpulver kurz unterrühren. 45 bis 50 Minuten backen.
+Puderzucker mit etwa 3 EL Saft verrühren und auf dem abgekühlten Kuchen verteilen.
+#ku-brownies|Brownies|40|16|Stücke|Weich und sehr schokoladig
+*schoki 200 g;butter 150 g;zucker 180 g;ei 3;mehl 100 g;kakao 20 g;salz 1 Prise;?nuesse 80 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Eine Form (etwa 20 × 25 cm) mit Backpapier auslegen.
+Schokolade und Butter vorsichtig schmelzen und etwas abkühlen lassen.
+Zucker und Eier unterrühren. Mehl, Kakao und Salz kurz unterheben, Nüsse nach Wunsch dazugeben.
+20 bis 25 Minuten backen. Innen sollen sie noch feucht sein.
+#ku-kaese|Käsekuchen ohne Boden|75|12|Stücke|Cremig und schnell gerührt
+*quark 1000 g;ei 4;zucker 180 g;butter 100 g;puddingpulver 1 Päckchen;griess 3 EL;zitrone 0.5;?vanillezucker 1 Päckchen
+Ofen auf 170 °C Ober-/Unterhitze vorheizen. Springform einfetten.
+Weiche Butter, Zucker und Eier cremig rühren. Zitrone auspressen.
+Quark, Puddingpulver, Grieß und Zitronensaft unterrühren.
+In die Form füllen und etwa 60 Minuten backen.
+Im ausgeschalteten Ofen bei leicht geöffneter Tür auskühlen lassen, damit er nicht einfällt.
+#ku-tasse|Tassenkuchen aus der Mikrowelle|5|1|Tasse|Wenn es schnell gehen muss
+*mehl 4 EL;zucker 2 EL;kakao 1 EL;backpulver 0.25 TL;milch 4 EL;oel 2 EL;?schoki 20 g
+Alles in einer großen Tasse glatt rühren. Sie darf höchstens halb voll sein.
+Schokolade in die Mitte drücken, wenn du magst.
+Bei 700 Watt 60 bis 90 Sekunden in die Mikrowelle stellen. Vorsicht, sehr heiß!
+#ku-karotte|Karottenkuchen|65|12|Stücke|Saftig mit Nüssen
+*karotte 300 g;zucker 170 g;ei 4;oel 150 ml;mehl 220 g;mandeln 100 g;backpulver 1 Päckchen;zimt 1 TL;?frischkaese 200 g;?puderzucker 60 g
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Form einfetten. Karotten fein raspeln.
+Eier und Zucker schaumig schlagen, Öl unterrühren.
+Mehl, Mandeln, Backpulver und Zimt mischen und kurz unterrühren. Karotten unterheben.
+45 bis 50 Minuten backen. Nach dem Auskühlen mit Frischkäse und Puderzucker bestreichen, wenn du magst.
+
+@brot|Brot & Brötchen|b|🍞
+#br-topf|Brot ohne Kneten|60|1|Brot|Rührt sich abends in 5 Minuten, wartet dann über Nacht
+*mehl 500 g;trockenhefe 0.5 TL;salz 2 TL;wasser 370 ml
+Mehl, Hefe und Salz mischen. Lauwarmes Wasser mit einem Löffel unterrühren, bis kein Mehl mehr zu sehen ist.
+Abgedeckt 12 bis 18 Stunden bei Zimmertemperatur stehen lassen.
+Ofen mit einem ofenfesten Topf samt Deckel auf 230 °C vorheizen.
+Teig auf Mehl kurz falten und zu einer Kugel formen. Auf Backpapier in den heißen Topf heben.
+30 Minuten mit Deckel und 15 Minuten ohne Deckel backen.
+#br-quark|Schnelle Quarkbrötchen|30|8|Stück|Ohne Hefe, ohne Wartezeit
+*quark 250 g;ei 1;mehl 250 g;backpulver 1 Päckchen;salz 1 TL;?zucker 1 EL
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Quark, Ei und Salz verrühren. Mehl und Backpulver dazugeben und verkneten.
+Mit feuchten Händen 8 Brötchen formen und aufs Blech setzen.
+Etwa 20 Minuten goldbraun backen.
+#br-fladen|Fladenbrot aus der Pfanne|25|6|Stück|Mit Joghurt, ganz ohne Ofen
+*mehl 250 g;backpulver 2 TL;salz 1 TL;joghurt 250 g;?oel 1 EL
+Alles zu einem weichen Teig verkneten. Klebt er, etwas mehr Mehl nehmen.
+In 6 Stücke teilen und dünn ausrollen.
+In einer heißen Pfanne ohne Fett pro Seite 2 bis 3 Minuten backen, bis braune Flecken kommen.
+#br-banane|Bananenbrot|65|10|Scheiben|Saftig, für sehr reife Bananen
+*banane 3;butter 80 g;zucker 100 g;ei 2;mehl 220 g;backpulver 2 TL;salz 1 Prise;?nuesse 80 g;?zimt 1 TL
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Kastenform einfetten.
+Bananen zerdrücken. Butter schmelzen und mit Zucker und Eiern unterrühren.
+Mehl, Backpulver, Salz und Zimt kurz unterheben, Nüsse nach Wunsch dazugeben.
+50 bis 55 Minuten backen. Wird es oben zu dunkel, mit Backpapier abdecken.
+
+@pizza|Pizza|kb|🍕
+#pi-hefe|Pizza Margherita|100|2|Pizzen|Mit selbst gemachtem Hefeteig
+*mehl 400 g;trockenhefe 1 TL;salz 2 TL;wasser 250 ml;olivenoel 2 EL;passata 200 g;mozzarella 250 g;oregano 1 TL;?basilikum
+Mehl, Hefe und Salz mischen. Lauwarmes Wasser und Öl dazugeben und 8 Minuten kneten.
+Abgedeckt an einem warmen Ort etwa 60 Minuten gehen lassen.
+Ofen mit Blech auf 250 °C vorheizen.
+Teig teilen und dünn ausziehen. Mit gewürzter Tomate bestreichen und mit Mozzarella belegen.
+Nacheinander 8 bis 12 Minuten backen. Mit Basilikum servieren.
+#pi-quark|Blitz-Pizza mit Quark-Öl-Teig|40|1|Blech|Ohne Hefe und Wartezeit
+*quark 200 g;oel 80 ml;milch 80 ml;mehl 400 g;backpulver 1 Päckchen;salz 1 TL;passata 200 g;reibekaese 200 g;oregano 1 TL;?schinken 100 g;?champignons 100 g
+Ofen auf 200 °C Ober-/Unterhitze vorheizen.
+Quark, Öl, Milch und Salz verrühren. Mehl und Backpulver unterkneten.
+Teig auf einem Blech mit Backpapier ausrollen.
+Mit gewürzter Tomate bestreichen, belegen und mit Käse bestreuen.
+20 bis 25 Minuten backen.
+#pi-tortilla|Tortilla-Pizza|12|2|Stück|Hauchdünn und in Minuten fertig
+*tortillas 2;passata 6 EL;reibekaese 100 g;oregano 1 TL;?schinken 50 g;?mais
+Ofen auf 200 °C Ober-/Unterhitze vorheizen.
+Tortillas auf ein Blech legen und mit gewürzter Tomate bestreichen.
+Nach Lust belegen, Käse darüberstreuen.
+6 bis 8 Minuten backen, bis der Rand knusprig ist.
+#pi-toast|Pizza-Toast|15|4|Scheiben|Für den kleinen Hunger
+*toast 4 Scheiben;tomatenmark 2 EL;tomate 2;reibekaese 100 g;oregano 1 TL;olivenoel 1 EL
+Ofen auf 200 °C Ober-/Unterhitze vorheizen.
+Tomatenmark mit Öl und Oregano verrühren und auf den Toast streichen.
+Tomaten in Scheiben darauflegen und mit Käse bestreuen.
+8 bis 10 Minuten überbacken.
+
+@nudeln|Nudelgerichte|k|🍝
+#nu-tomate|Nudeln mit Tomatensoße|25|3|Portionen|Einfach und immer gut
+*nudeln 300 g;passata 500 g;zwiebel 1;knoblauch 2 Zehen;olivenoel 2 EL;salz 1 TL;zucker 1 Prise;?basilikum;?parmesan
+Zwiebel und Knoblauch fein hacken und in Öl glasig braten.
+Tomaten dazugeben, mit Salz, Pfeffer und Zucker würzen und 15 Minuten köcheln lassen.
+Nudeln in Salzwasser nach Packung kochen.
+Mit der Soße mischen und mit Basilikum oder Käse servieren.
+#nu-carbonara|Spaghetti Carbonara|25|3|Portionen|Cremig ganz ohne Sahne
+*spaghetti 300 g;speck 150 g;ei 3;parmesan 80 g;pfeffer 1 TL
+Spaghetti in Salzwasser bissfest kochen. Eine Tasse Kochwasser aufheben.
+Speck in einer großen Pfanne knusprig braten.
+Eier, geriebenen Käse und viel Pfeffer verquirlen.
+Pfanne vom Herd nehmen. Nudeln hineingeben, dann die Eier und etwas Kochwasser zügig unterrühren, damit eine cremige Soße entsteht.
+Sofort essen.
+#nu-bolo|Spaghetti Bolognese|50|4|Portionen|Kräftige Hackfleischsoße
+*spaghetti 400 g;hack 400 g;zwiebel 1;karotte 1;knoblauch 2 Zehen;tomatenmark 2 EL;dosentomaten 2 Dosen;oel 2 EL;oregano 1 TL;?parmesan
+Zwiebel, Karotte und Knoblauch fein würfeln.
+Hackfleisch in Öl kräftig anbraten, bis es braun und ganz durch ist. Gemüse mitbraten.
+Tomatenmark kurz mitrösten. Tomaten und Oregano dazugeben, mit Salz und Pfeffer würzen.
+Mindestens 30 Minuten leise köcheln lassen.
+Spaghetti kochen und mit der Soße servieren.
+#nu-linsen|Linsen-Bolognese|35|4|Portionen|Die vegane Variante
+*spaghetti 400 g;linsen 200 g;zwiebel 1;karotte 1;knoblauch 2 Zehen;tomatenmark 2 EL;dosentomaten 2 Dosen;bruehe 200 ml;oel 2 EL;oregano 1 TL
+Zwiebel, Karotte und Knoblauch fein würfeln und in Öl anbraten.
+Tomatenmark kurz mitrösten.
+Linsen, Tomaten, Brühe und Oregano dazugeben und 15 bis 20 Minuten köcheln lassen.
+Mit Salz und Pfeffer abschmecken. Mit gekochten Spaghetti servieren.
+#nu-aglio|Spaghetti Aglio e Olio|15|2|Portionen|Knoblauch, Öl und etwas Chili
+*spaghetti 250 g;knoblauch 4 Zehen;olivenoel 5 EL;chili 0.5 TL;?petersilie;?parmesan
+Spaghetti in Salzwasser bissfest kochen. Eine Tasse Kochwasser aufheben.
+Knoblauch in dünne Scheiben schneiden und im Öl bei niedriger Hitze goldgelb werden lassen. Dunkel wird er bitter.
+Chili dazugeben. Nudeln und etwas Kochwasser unterschwenken.
+Mit Petersilie bestreuen.
+#nu-schinken|Schinken-Sahne-Nudeln|20|3|Portionen|Cremig und schnell
+*nudeln 300 g;schinken 150 g;sahne 200 ml;zwiebel 1;butter 1 EL;?erbsen 100 g;?muskat 1 Prise;?parmesan
+Nudeln in Salzwasser kochen.
+Zwiebel fein würfeln und mit dem Schinken in Butter anbraten.
+Sahne und Erbsen dazugeben und 5 Minuten köcheln lassen. Mit Salz, Pfeffer und Muskat würzen.
+Nudeln unterheben.
+#nu-pesto|Pesto-Nudeln|15|2|Portionen|Wenn es ganz schnell gehen soll
+*nudeln 250 g;pesto 4 EL;?tomate 2;?parmesan
+Nudeln in Salzwasser kochen. Etwas Kochwasser aufheben.
+Pesto mit 3 EL Kochwasser verrühren und die Nudeln darin schwenken. Pesto nicht mitkochen.
+Tomatenstücke unterheben, wenn du magst.
+#nu-thunfisch|Thunfisch-Nudeln|25|3|Portionen|Aus dem Vorratsschrank
+*nudeln 300 g;thunfisch 1 Dose;dosentomaten 1 Dose;zwiebel 1;knoblauch 1 Zehe;olivenoel 2 EL;?oliven;?chili 1 Prise
+Zwiebel und Knoblauch hacken und in Öl anbraten.
+Tomaten dazugeben und 10 Minuten köcheln lassen.
+Thunfisch abtropfen lassen und in der Soße erwärmen. Mit Salz und Pfeffer würzen.
+Mit gekochten Nudeln mischen.
+
+@auflauf|Aufläufe|kb|🥘
+#au-nudel|Nudelauflauf|50|4|Portionen|Mit Schinken und Käse
+*nudeln 350 g;schinken 150 g;sahne 200 ml;milch 150 ml;ei 2;reibekaese 200 g;?erbsen 150 g;?muskat 1 Prise
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Nudeln 2 Minuten kürzer als angegeben kochen.
+Schinken würfeln und mit Nudeln und Erbsen in eine Auflaufform geben.
+Sahne, Milch, Eier und die Hälfte vom Käse verquirlen und würzen. Darübergießen.
+Restlichen Käse darüberstreuen und etwa 30 Minuten backen.
+#au-gratin|Kartoffelgratin|75|4|Portionen|Cremig mit goldener Kruste
+*kartoffel 1000 g;sahne 300 ml;milch 150 ml;knoblauch 1 Zehe;reibekaese 120 g;salz 1 TL;muskat 1 Prise
+Ofen auf 180 °C Ober-/Unterhitze vorheizen.
+Kartoffeln schälen und in sehr dünne Scheiben schneiden. In eine Form schichten.
+Sahne, Milch, gepressten Knoblauch, Salz, Pfeffer und Muskat aufkochen und darübergießen.
+Käse darüberstreuen und 50 bis 60 Minuten backen, bis die Kartoffeln weich sind.
+#au-lasagne|Lasagne|90|6|Portionen|Mit Hackfleisch und Béchamel
+*lasagneplatten 250 g;hack 500 g;zwiebel 1;knoblauch 2 Zehen;passata 700 g;tomatenmark 2 EL;oel 2 EL;butter 40 g;mehl 40 g;milch 500 ml;reibekaese 200 g;oregano 2 TL
+Zwiebel und Knoblauch hacken. Mit dem Hackfleisch in Öl anbraten, bis es ganz durch ist.
+Tomatenmark, passierte Tomaten und Oregano dazugeben, würzen und 20 Minuten köcheln lassen.
+Butter schmelzen, Mehl einrühren und nach und nach die Milch unterrühren. 5 Minuten köcheln, mit Salz und Pfeffer würzen.
+Ofen auf 180 °C Ober-/Unterhitze vorheizen. Hacksoße, Platten und weiße Soße abwechselnd schichten.
+Mit weißer Soße und Käse abschließen. 40 bis 45 Minuten backen und 10 Minuten ruhen lassen.
+#au-gemuese|Gemüseauflauf mit Feta|50|3|Portionen|Bunt und ohne Fleisch
+*zucchini 2;paprika 2;kartoffel 500 g;feta 200 g;dosentomaten 1 Dose;olivenoel 3 EL;knoblauch 2 Zehen;oregano 1 TL
+Ofen auf 200 °C Ober-/Unterhitze vorheizen.
+Kartoffeln in dünne Scheiben schneiden und 8 Minuten vorkochen. Restliches Gemüse würfeln.
+Alles mit Tomaten, Öl, Knoblauch, Oregano, Salz und Pfeffer in einer Form mischen.
+Feta darüberbröseln und etwa 30 Minuten backen.
+
+@eier|Eiergerichte|k|🍳
+#ei-ruehr|Rührei|8|2|Portionen|Schön cremig
+*ei 5;milch 3 EL;butter 1 EL;salz 1 Prise;?schnittlauch
+Eier mit Milch, Salz und Pfeffer verquirlen.
+Butter in der Pfanne bei niedriger bis mittlerer Hitze schmelzen.
+Eier hineingeben und langsam mit einem Schaber vom Rand zur Mitte schieben.
+Vom Herd nehmen, solange sie noch leicht glänzen.
+#ei-omelett|Käse-Omelett|10|1|Portion|Mit allem, was weg muss
+*ei 3;reibekaese 40 g;butter 1 EL;salz 1 Prise;?champignons 50 g;?paprika 0.5;?schinken 30 g
+Gemüse oder Schinken klein schneiden und kurz anbraten, dann herausnehmen.
+Eier mit Salz und Pfeffer verquirlen. In Butter bei mittlerer Hitze stocken lassen.
+Käse und Füllung auf eine Hälfte geben, zuklappen und 1 Minute weiterbraten.
+#ei-shak|Shakshuka|30|2|Portionen|Eier in würziger Tomatensoße
+*ei 4;dosentomaten 1 Dose;paprika 1;zwiebel 1;knoblauch 2 Zehen;olivenoel 2 EL;kreuzkuemmel 1 TL;paprikapulver 1 TL;?feta;?petersilie
+Zwiebel und Paprika würfeln und in Öl weich braten. Knoblauch und Gewürze kurz mitbraten.
+Tomaten dazugeben, salzen und 10 Minuten einkochen lassen.
+Vier Mulden in die Soße drücken und je ein Ei hineinschlagen.
+Mit Deckel 5 bis 8 Minuten garen, bis das Eiweiß fest ist.
+#ei-tofu|Veganes Rührei aus Tofu|12|2|Portionen|Herzhaft und ohne Ei
+*tofu 200 g;zwiebel 1;oel 2 EL;hafermilch 3 EL;curry 0.5 TL;?schnittlauch;?tomate 1
+Tofu mit einer Gabel grob zerbröseln. Zwiebel fein würfeln.
+Beides in Öl 5 Minuten anbraten.
+Currypulver für die Farbe und Pflanzenmilch dazugeben. Kurz weiterbraten und mit Salz und Pfeffer würzen.
+
+@kartoffeln|Kartoffelgerichte|k|🥔
+#ka-brat|Bratkartoffeln|40|3|Portionen|Knusprig mit Zwiebeln
+*kartoffel 800 g;zwiebel 1;oel 4 EL;salz 1 TL;?speck 100 g;?paprikapulver 1 TL
+Kartoffeln mit Schale etwa 20 Minuten kochen, abkühlen lassen und pellen. Vom Vortag klappt es am besten.
+In Scheiben schneiden und in heißem Öl nebeneinander braten. Wenig wenden.
+Nach 10 Minuten Zwiebelwürfel und Speck dazugeben und mitbraten.
+Mit Salz, Pfeffer und Paprika würzen.
+#ka-puffer|Kartoffelpuffer|35|12|Stück|Mit Apfelmus oder herzhaft
+*kartoffel 1000 g;zwiebel 1;ei 2;mehl 3 EL;salz 1 TL;oel 6 EL;?apfelmus
+Kartoffeln schälen, fein reiben und in einem Tuch gut ausdrücken.
+Zwiebel reiben. Mit Eiern, Mehl und Salz unter die Kartoffeln mischen.
+Öl in der Pfanne erhitzen. Kleine Häufchen hineingeben und flach drücken.
+Von jeder Seite 3 bis 4 Minuten goldbraun braten. Auf Küchenpapier abtropfen lassen.
+#ka-pueree|Kartoffelpüree|30|4|Portionen|Die weiche Beilage
+*kartoffel 1000 g;milch 200 ml;butter 50 g;salz 1 TL;?muskat 1 Prise
+Kartoffeln schälen, würfeln und in Salzwasser 20 Minuten weich kochen.
+Milch und Butter erwärmen.
+Kartoffeln abgießen und stampfen. Milch nach und nach unterrühren.
+Mit Salz und Muskat abschmecken. Kein Mixer, sonst wird es klebrig.
+#ka-ecken|Kartoffelecken aus dem Ofen|45|3|Portionen|Knusprig und ohne Fritteuse
+*kartoffel 1000 g;oel 4 EL;paprikapulver 2 TL;salz 1 TL;?ketchup;?knoblauch 1 Zehe
+Ofen auf 200 °C Umluft vorheizen.
+Kartoffeln waschen und mit Schale in Spalten schneiden. Gut abtrocknen.
+Mit Öl und Gewürzen mischen und nebeneinander aufs Blech legen.
+30 bis 35 Minuten backen und einmal wenden.
+#ka-quark|Pellkartoffeln mit Quark|30|2|Portionen|Leicht und günstig
+*kartoffel 600 g;quark 250 g;milch 3 EL;salz 0.5 TL;?schnittlauch 2 EL;?zwiebel 0.5
+Kartoffeln mit Schale etwa 20 bis 25 Minuten kochen.
+Quark mit Milch cremig rühren. Mit Schnittlauch, Zwiebel, Salz und Pfeffer würzen.
+Zusammen servieren.
+
+@suppen|Suppen & Eintöpfe|k|🍲
+#su-kartoffel|Kartoffelsuppe|40|4|Portionen|Sämig und wärmend
+*kartoffel 800 g;karotte 2;zwiebel 1;bruehe 1000 ml;oel 1 EL;?lauch 1;?sahne 100 ml;?muskat 1 Prise
+Gemüse schälen und würfeln. Zwiebel in Öl anbraten.
+Restliches Gemüse und Brühe dazugeben und 20 Minuten weich kochen.
+Ganz oder zur Hälfte pürieren. Sahne einrühren, wenn du magst.
+Mit Salz, Pfeffer und Muskat abschmecken.
+#su-tomate|Tomatensuppe|25|3|Portionen|Schnell aus der Dose
+*dosentomaten 2 Dosen;zwiebel 1;knoblauch 1 Zehe;bruehe 300 ml;olivenoel 2 EL;zucker 1 TL;?sahne 80 ml;?basilikum
+Zwiebel und Knoblauch hacken und in Öl anbraten.
+Tomaten, Brühe und Zucker dazugeben und 15 Minuten köcheln lassen.
+Pürieren und mit Salz und Pfeffer abschmecken. Nach Wunsch Sahne einrühren.
+#su-linsen|Rote-Linsen-Suppe|30|4|Portionen|Mit Kokosmilch und Curry
+*linsen 250 g;kokosmilch 1 Dose;zwiebel 1;karotte 2;knoblauch 1 Zehe;bruehe 800 ml;curry 1 EL;oel 1 EL;?ingwer 1 Stück;?zitrone 0.5
+Zwiebel, Karotten, Knoblauch und Ingwer klein schneiden und in Öl anbraten.
+Curry kurz mitrösten. Linsen waschen und mit der Brühe dazugeben.
+15 Minuten köcheln lassen, bis die Linsen weich sind. Kokosmilch einrühren.
+Nach Wunsch pürieren und mit Salz und Zitronensaft abschmecken.
+#su-kuerbis|Kürbissuppe|35|4|Portionen|Hokkaido braucht kein Schälen
+*kuerbis 1;kartoffel 200 g;zwiebel 1;bruehe 800 ml;oel 2 EL;?kokosmilch 200 ml;?ingwer 1 Stück
+Kürbis waschen, entkernen und mit Schale würfeln. Kartoffeln schälen und würfeln.
+Zwiebel in Öl anbraten, Gemüse und Ingwer kurz mitbraten.
+Brühe dazugeben und 20 Minuten weich kochen.
+Fein pürieren, nach Wunsch Kokosmilch einrühren und abschmecken.
+#su-huhn|Hähnchen-Nudelsuppe|40|4|Portionen|Tut bei Erkältung gut
+*haehnchen 400 g;karotte 3;lauch 1;zwiebel 1;bruehe 1500 ml;nudeln 150 g;?petersilie
+Gemüse putzen und klein schneiden. Mit der Brühe aufkochen.
+Hähnchen im Ganzen hineinlegen und 20 Minuten leise köcheln lassen, bis es innen nicht mehr rosa ist.
+Fleisch herausnehmen und zerzupfen. Nudeln in der Suppe gar kochen.
+Fleisch zurückgeben und mit Salz, Pfeffer und Petersilie abschmecken.
+#su-chili|Chili con Carne|50|4|Portionen|Herzhaft und leicht scharf
+*hack 500 g;kidneybohnen 1 Dose;mais 1 Dose;dosentomaten 2 Dosen;zwiebel 1;knoblauch 2 Zehen;paprika 1;tomatenmark 2 EL;oel 2 EL;kreuzkuemmel 1 TL;chili 0.5 TL
+Zwiebel, Knoblauch und Paprika würfeln.
+Hackfleisch in Öl anbraten, bis es braun und ganz durch ist. Gemüse mitbraten.
+Tomatenmark und Gewürze kurz mitrösten. Tomaten dazugeben und 25 Minuten köcheln lassen.
+Bohnen und Mais abtropfen lassen und 10 Minuten mitkochen. Mit Salz abschmecken.
+#su-sin|Chili sin Carne|40|4|Portionen|Vegan mit Bohnen und Linsen
+*kidneybohnen 2 Dosen;mais 1 Dose;linsen 100 g;dosentomaten 2 Dosen;zwiebel 1;knoblauch 2 Zehen;paprika 1;bruehe 200 ml;oel 2 EL;kreuzkuemmel 1 TL;chili 0.5 TL;?schoki 10 g
+Zwiebel, Knoblauch und Paprika würfeln und in Öl anbraten. Gewürze kurz mitrösten.
+Linsen, Tomaten und Brühe dazugeben und 15 Minuten köcheln lassen.
+Bohnen und Mais abtropfen lassen und 10 Minuten mitkochen.
+Mit Salz und etwas Zartbitterschokolade abrunden.
+
+@reis|Reisgerichte|k|🍚
+#re-gebraten|Gebratener Reis mit Ei|20|2|Portionen|Am besten mit Reis vom Vortag
+*reis 200 g;ei 2;karotte 1;erbsen 100 g;sojasosse 3 EL;oel 3 EL;?knoblauch 1 Zehe;?ingwer
+Reis kochen und abkühlen lassen. Reste vom Vortag nach dem Kochen schnell kühlen und beim Braten richtig heiß machen.
+Karotte klein würfeln und in Öl anbraten. Erbsen und Knoblauch dazugeben.
+Gemüse zur Seite schieben, Eier hineinschlagen und stocken lassen.
+Reis dazugeben, kräftig braten und mit Sojasoße würzen.
+#re-kicher|Kichererbsen-Curry|30|3|Portionen|Vegan und cremig
+*reis 250 g;kichererbsen 1 Dose;kokosmilch 1 Dose;dosentomaten 1 Dose;zwiebel 1;knoblauch 2 Zehen;curry 1.5 EL;oel 2 EL;?spinat 150 g;?ingwer
+Reis nach Packung kochen.
+Zwiebel, Knoblauch und Ingwer hacken und in Öl anbraten. Curry kurz mitrösten.
+Tomaten und Kokosmilch dazugeben und 10 Minuten köcheln lassen.
+Abgetropfte Kichererbsen und Spinat dazugeben, 5 Minuten weiterkochen und salzen.
+#re-huhn|Hähnchen-Curry|35|3|Portionen|Mild mit Kokosmilch
+*reis 250 g;haehnchen 400 g;kokosmilch 1 Dose;paprika 1;zwiebel 1;curry 1.5 EL;oel 2 EL;?erbsen 100 g;?zitrone 0.5
+Reis kochen. Hähnchen und Gemüse in Stücke schneiden.
+Hähnchen in Öl rundum anbraten. Zwiebel und Paprika mitbraten.
+Curry kurz mitrösten, Kokosmilch und Erbsen dazugeben.
+10 Minuten köcheln lassen, bis das Fleisch innen nicht mehr rosa ist. Mit Salz und Zitrone abschmecken.
+#re-risotto|Champignon-Risotto|40|3|Portionen|Cremig durch Rühren
+*risottoreis 250 g;champignons 250 g;zwiebel 1;bruehe 900 ml;parmesan 60 g;butter 40 g;olivenoel 2 EL
+Brühe heiß machen. Pilze in Scheiben schneiden, braten und beiseitestellen.
+Zwiebel fein würfeln und in Öl glasig braten. Reis 2 Minuten mitbraten.
+Immer wieder eine Kelle Brühe dazugeben und rühren, bis der Reis nach etwa 20 Minuten bissfest ist.
+Butter, Käse und Pilze unterrühren. Mit Pfeffer abschmecken.
+#re-milchreis|Milchreis|40|3|Portionen|Süß, warm oder kalt
+*milchreis 200 g;milch 1000 ml;zucker 3 EL;salz 1 Prise;?vanillezucker 1 Päckchen;?zimt;?apfelmus
+Milch mit Zucker, Vanillezucker und Salz aufkochen.
+Reis einrühren und bei ganz niedriger Hitze 30 bis 35 Minuten quellen lassen. Oft umrühren, damit nichts anbrennt.
+Mit Zimt oder Apfelmus servieren.
+
+@pfanne|Aus der Pfanne|k|🥩
+#pa-frika|Frikadellen|30|8|Stück|Saftig mit Senf
+*hack 500 g;altbrot 1;zwiebel 1;ei 1;senf 1 EL;salz 1 TL;oel 3 EL;?petersilie
+Brötchen in Wasser einweichen und gut ausdrücken. Zwiebel fein würfeln.
+Alles bis auf das Öl gut verkneten und kräftig pfeffern.
+8 flache Frikadellen formen.
+In Öl bei mittlerer Hitze pro Seite 5 bis 6 Minuten braten, bis sie innen nicht mehr rosa sind.
+#pa-schnitzel|Paniertes Schnitzel|25|2|Portionen|Mit goldener Kruste
+*schnitzel 2;ei 1;mehl 4 EL;paniermehl 80 g;oel 150 ml;salz 1 TL;?zitrone 1
+Fleisch flach klopfen, salzen und pfeffern.
+Nacheinander in Mehl, verquirltem Ei und Paniermehl wenden. Panade nur leicht andrücken.
+Öl etwa einen Zentimeter hoch in der Pfanne erhitzen.
+Schnitzel pro Seite 3 bis 4 Minuten goldbraun braten. Mit Zitrone servieren.
+#pa-huhn|Hähnchen-Gemüse-Pfanne|25|2|Portionen|Schnell und leicht
+*haehnchen 300 g;paprika 1;zucchini 1;zwiebel 1;sojasosse 3 EL;oel 2 EL;?knoblauch 1 Zehe;?honig 1 TL;?reis 150 g
+Fleisch und Gemüse in Streifen schneiden.
+Hähnchen in Öl rundum braten, bis es innen nicht mehr rosa ist. Herausnehmen.
+Gemüse 5 Minuten kräftig anbraten.
+Fleisch zurückgeben und mit Sojasoße und Honig würzen. Dazu passt Reis.
+#pa-geschn|Rahmgeschnetzeltes|30|3|Portionen|Mit Champignons
+*haehnchen 400 g;champignons 250 g;zwiebel 1;sahne 200 ml;bruehe 100 ml;oel 2 EL;?staerke 1 TL;?petersilie
+Fleisch in Streifen schneiden und in Öl portionsweise anbraten. Herausnehmen.
+Zwiebel und Pilze braten, bis die Flüssigkeit verdampft ist.
+Brühe und Sahne dazugeben und 5 Minuten köcheln lassen. Zum Binden Stärke mit etwas kaltem Wasser anrühren.
+Fleisch zurückgeben und fertig garen, bis es innen nicht mehr rosa ist. Würzen.
+#pa-gemuese|Bunte Gemüsepfanne mit Tofu|25|2|Portionen|Vegan und knackig
+*tofu 200 g;brokkoli 200 g;karotte 1;paprika 1;sojasosse 3 EL;oel 2 EL;?ingwer;?reis 150 g
+Tofu würfeln und in Öl knusprig braten. Herausnehmen.
+Gemüse klein schneiden. Karotte und Brokkoli 5 Minuten braten, dann Paprika dazugeben.
+Einen Schuss Wasser angießen und mit Deckel 3 Minuten dünsten.
+Tofu und Sojasoße unterheben.
+
+@burger|Burger & Wraps|k|🍔
+#bu-klassisch|Klassischer Burger|25|4|Stück|Selbst gemacht am besten
+*hack 500 g;broetchen 4;salat 4 Blätter;tomate 1;zwiebel 1;ketchup 4 EL;salz 1 TL;oel 1 EL;?gurke;?reibekaese 80 g;?senf
+Hackfleisch mit Salz und Pfeffer würzen und 4 flache Scheiben formen, etwas größer als die Brötchen.
+In heißem Öl pro Seite etwa 4 Minuten braten, bis sie innen nicht mehr rosa sind. Käse zum Schluss darauf schmelzen lassen.
+Brötchen aufschneiden und kurz anrösten.
+Mit Soße, Salat, Tomate, Zwiebel und Fleisch belegen.
+#bu-bohne|Kidneybohnen-Burger|30|4|Stück|Ohne Fleisch
+*kidneybohnen 1 Dose;haferflocken 60 g;zwiebel 1;broetchen 4;salat 4 Blätter;tomate 1;ketchup 4 EL;paprikapulver 1 TL;oel 3 EL
+Bohnen abspülen, gut abtropfen lassen und zerdrücken.
+Zwiebel fein würfeln. Mit Haferflocken, Paprika, Salz und Pfeffer unter die Bohnen kneten. 10 Minuten quellen lassen.
+4 Scheiben formen und in Öl pro Seite 4 bis 5 Minuten braten.
+Brötchen anrösten und belegen.
+#bu-wrap|Hähnchen-Wraps|25|4|Stück|Mit Joghurtsoße
+*tortillas 4;haehnchen 300 g;salat 0.5;tomate 2;joghurt 150 g;oel 1 EL;paprikapulver 1 TL;?gurke 0.5;?mais;?knoblauch 1 Zehe
+Hähnchen in Streifen schneiden, würzen und in Öl braten, bis es innen nicht mehr rosa ist.
+Joghurt mit Knoblauch, Salz und Pfeffer verrühren.
+Gemüse klein schneiden. Tortillas kurz erwärmen.
+Bestreichen, belegen und fest einrollen.
+#bu-quesa|Quesadillas|15|2|Portionen|Knusprig mit geschmolzenem Käse
+*tortillas 4;reibekaese 150 g;?paprika 1;?mais;?kidneybohnen;?schinken 60 g
+Füllung klein schneiden.
+Eine Tortilla in die trockene Pfanne legen. Käse und Füllung verteilen, zweite Tortilla darauflegen.
+Bei mittlerer Hitze pro Seite 2 bis 3 Minuten braten, bis der Käse schmilzt.
+In Stücke schneiden.
+
+@salate|Salate|k|🥗
+#sa-nudel|Nudelsalat|30|4|Portionen|Für Grillen und Picknick
+*nudeln 400 g;mayo 4 EL;joghurt 150 g;erbsen 150 g;gurke 0.5;?schinken 150 g;?mais 1 Dose;essig 1 EL
+Nudeln kochen, kalt abspülen und abtropfen lassen. Erbsen die letzten 3 Minuten mitkochen.
+Gurke und Schinken würfeln.
+Mayonnaise, Joghurt, Essig, Salz und Pfeffer verrühren.
+Alles mischen und mindestens 30 Minuten im Kühlschrank ziehen lassen.
+#sa-kartoffel|Kartoffelsalat mit Brühe|50|4|Portionen|Süddeutsch, ohne Mayonnaise
+*kartoffel 1000 g;zwiebel 1;bruehe 250 ml;essig 4 EL;oel 4 EL;senf 1 EL;?gurke 0.5;?schnittlauch
+Kartoffeln mit Schale 20 bis 25 Minuten kochen, pellen und noch warm in Scheiben schneiden.
+Zwiebel fein würfeln und mit der Brühe aufkochen. Essig, Senf, Salz und Pfeffer einrühren.
+Heiß über die Kartoffeln gießen und 20 Minuten ziehen lassen.
+Öl und nach Wunsch Gurke und Schnittlauch unterheben.
+#sa-griech|Griechischer Salat|15|2|Portionen|Frisch mit Feta
+*gurke 1;tomate 4;paprika 1;zwiebel 0.5;feta 200 g;olivenoel 4 EL;essig 1 EL;?oliven;?oregano 1 TL
+Gemüse in grobe Stücke und Zwiebel in dünne Ringe schneiden.
+Öl, Essig, Oregano, Salz und Pfeffer verrühren und darübergeben.
+Mit Feta und Oliven servieren.
+#sa-gurke|Gurkensalat|10|3|Portionen|Mit Joghurt oder Schmand
+*gurke 1;joghurt 150 g;essig 1 EL;zucker 1 TL;salz 0.5 TL;?schnittlauch 1 EL
+Gurke in dünne Scheiben hobeln. Mit Salz mischen, 5 Minuten stehen lassen und Wasser abgießen.
+Joghurt, Essig, Zucker und Pfeffer verrühren.
+Mit Gurke und Schnittlauch mischen.
+#sa-kicher|Kichererbsen-Salat|15|2|Portionen|Vegan und sättigend
+*kichererbsen 1 Dose;gurke 0.5;tomate 2;paprika 1;zitrone 1;olivenoel 3 EL;?petersilie;?kreuzkuemmel 0.5 TL
+Kichererbsen abspülen und abtropfen lassen. Gemüse klein würfeln.
+Zitrone auspressen. Mit Öl, Kreuzkümmel, Salz und Pfeffer verrühren.
+Alles mischen und kurz ziehen lassen.
+
+@fruehstueck|Frühstück|k|🥣
+#fr-porridge|Porridge|10|1|Portion|Warm und cremig
+*haferflocken 50 g;milch 250 ml;salz 1 Prise;?banane 1;?beeren;?honig 1 TL;?zimt
+Haferflocken, Milch und Salz aufkochen.
+Bei niedriger Hitze unter Rühren 3 bis 5 Minuten quellen lassen.
+Mit Obst, Honig oder Zimt servieren.
+#fr-overnight|Overnight Oats|5|1|Portion|Abends rühren, morgens essen
+*haferflocken 50 g;milch 120 ml;joghurt 80 g;?beeren;?honig 1 TL;?nuesse
+Haferflocken, Milch und Joghurt in einem Glas verrühren.
+Über Nacht in den Kühlschrank stellen.
+Morgens umrühren und mit Obst und Nüssen belegen.
+#fr-french|French Toast|15|2|Portionen|Rettet altes Toastbrot
+*toast 6 Scheiben;ei 2;milch 150 ml;butter 1 EL;?zimt 0.5 TL;?zucker 1 EL;?ahornsirup
+Eier, Milch, Zimt und Zucker in einem tiefen Teller verquirlen.
+Toast kurz von beiden Seiten eintauchen.
+In Butter bei mittlerer Hitze pro Seite 2 bis 3 Minuten goldbraun braten.
+#fr-arme|Herzhafter Käsetoast|10|2|Stück|Außen knusprig, innen geschmolzen
+*toast 4 Scheiben;reibekaese 80 g;butter 1 EL;?schinken 2 Scheiben;?tomate 1
+Zwei Scheiben mit Käse und nach Wunsch mit Schinken und Tomate belegen. Die anderen darauflegen.
+Außen dünn mit Butter bestreichen.
+In der Pfanne bei niedriger bis mittlerer Hitze pro Seite etwa 3 Minuten goldbraun braten.
+`;
+
+const ZUTATEN = {}; // id -> {id,n,g,v}
+ZUTATEN_ROH.trim().split('\n').forEach(z => { const [id, n, g, v] = z.split('|'); ZUTATEN[id] = {id, n, g, v: +v}; });
+ZUTATEN.wasser = {id: 'wasser', n: 'Wasser', g: '', v: 0};
+
+const GERICHTE = {}; // id -> {id,n,k,z}
+const REZEPTE = [];
+(() => {
+  let g = null, r = null;
+  for (const z of REZEPTE_ROH.split('\n')) {
+    if (!z.trim()) continue;
+    const c = z[0], t = z.slice(1);
+    if (c === '@') { const [id, n, k, e] = t.split('|'); g = GERICHTE[id] = {id, n, k, z: e}; }
+    else if (c === '#') {
+      const [id, n, min, por, einh, txt] = t.split('|');
+      REZEPTE.push(r = {id, n, min: +min, por: +por, einh, txt, g: g.id, k: g.k, ing: [], st: []});
+    } else if (c === '*') r.ing = t.split(';').map(s => {
+      const o = s[0] === '?', p = s.replace('?', '').split(' ');
+      return {i: p[0], m: p[1] ? +p[1] : 0, e: p.slice(2).join(' '), o};
+    });
+    else r.st.push(z.trim());
+  }
+})();
+// Salz, Pfeffer und Bratfett aus den Schritten auch in der Zutatenliste zeigen
+REZEPTE.forEach(r => {
+  const s = r.st.join(' '), hat = i => r.ing.some(x => x.i === i);
+  if (!hat('oel') && !hat('olivenoel') && /\bÖl\b|(^|\s)Öl/.test(s)) r.ing.push({i: 'oel', m: 0, e: '', o: true});
+  if (!hat('salz') && /Salz|salzen/.test(s)) r.ing.push({i: 'salz', m: 0, e: '', o: true});
+  if (!hat('pfeffer') && /Pfeffer|pfeffern/.test(s)) r.ing.push({i: 'pfeffer', m: 0, e: '', o: true});
+});
+
+const N = window.JustCookNative || null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const VERSION = $('meta[name="app-version"]').content;
+
+/* ---------- Designs ---------- */
+const DESIGNS = {
+  kueche: {n: 'Gemütliche Landküche', bg: '#1a0f08', card: '#2e1c10', card2: '#402818', line: '#74502f', bar: '#140b05', accent: '#ffb35c', accent2: '#ffe08a', muted: '#d6bb9d', b1: '#b5561d', b2: '#7a5a1a'},
+  sakura: {n: 'Kirschblüten-Nacht', bg: '#150a1d', card: '#2a1532', card2: '#3c1d43', line: '#693866', bar: '#10071a', accent: '#ff97bd', accent2: '#ffcf7a', muted: '#d3adc6', b1: '#b5376c', b2: '#9b2742'},
+  wald: {n: 'Zauberwald-Küche', bg: '#06150f', card: '#0e291e', card2: '#17392b', line: '#33644c', bar: '#05110c', accent: '#74e39a', accent2: '#ffd36b', muted: '#a5c7b2', b1: '#1c7a4d', b2: '#66701b'},
+  candy: {n: 'Candy-Backstube', bg: '#1e0c2c', card: '#351848', card2: '#48225f', line: '#77459a', bar: '#180824', accent: '#ff97d5', accent2: '#97f0dc', muted: '#d6b3e2', b1: '#b83a88', b2: '#7a45c0'}
+};
+const ICONS = {
+  rezepte: '<path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/>',
+  vorrat: '<path d="M4 9h16l-1.5 11h-13zM8 9l3-6M16 9l-3-6M9 13v4M15 13v4"/>',
+  geht: '<path d="M5 11h14v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM3 11h18M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>',
+  fav: '<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/>',
+  neu: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+  zahn: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M5 19l3-3M16 8l3-3"/>',
+  suche: '<circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/>', zurueck: '<path d="m15 5-7 7 7 7"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  ok: '<path d="m5 13 4 4L19 7"/>', uhr: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', stift: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>',
+  weg: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>', foto: '<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="4"/>'
+};
+const ic = (n, c) => `<svg class="ic ${c || ''}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+
+/* ---------- Daten ---------- */
+const LEER = () => ({v: 1, home: {salz: 1, pfeffer: 1, oel: 1}, fav: {}, weg: {}, eigen: [], zut: [], design: 'kueche'});
+function pruefen(j) {
+  let d; try { d = typeof j === 'string' ? JSON.parse(j) : j; } catch (e) { return null; }
+  if (!d || typeof d !== 'object' || d.v !== 1 || !Array.isArray(d.eigen) || !Array.isArray(d.zut)) return null;
+  const o = Object.assign(LEER(), d);
+  for (const k of ['home', 'fav', 'weg']) if (!o[k] || typeof o[k] !== 'object') o[k] = {};
+  o.zut = o.zut.filter(z => z && /^z[\w-]+$/.test(z.id) && typeof z.n === 'string').map(z => ({id: z.id, n: z.n.slice(0, 60), g: 'Eigene', v: -1}));
+  const kennt = i => ZUTATEN[i] || o.zut.some(z => z.id === i);
+  o.eigen = o.eigen.filter(r => r && /^e[\w-]+$/.test(r.id) && typeof r.n === 'string' && Array.isArray(r.ing) && Array.isArray(r.st)).map(r => ({
+    id: r.id, n: r.n, txt: String(r.txt || ''), g: String(r.g || ''), k: ['k', 'b', 'kb'].includes(r.k) ? r.k : 'k', min: +r.min || 0, por: +r.por || 1, einh: String(r.einh || 'Portionen'),
+    ing: r.ing.filter(x => x && kennt(x.i)).map(x => ({i: x.i, m: +x.m || 0, e: String(x.e || ''), o: !!x.o})), st: r.st.map(String),
+    foto: /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/.test(r.foto || '') ? r.foto : ''
+  }));
+  if (!DESIGNS[o.design]) o.design = 'kueche';
+  return o;
+}
+let D = (N ? pruefen(N.laden()) || pruefen(N.ladenAlt()) : (() => { try { return pruefen(localStorage.getItem('justcook')); } catch (e) { return null; } })()) || LEER();
+function speichern() {
+  let ok = false;
+  try { const j = JSON.stringify(D); ok = N ? N.speichern(j) : (localStorage.setItem('justcook', j), true); } catch (e) {}
+  if (!ok) melden('Speichern hat nicht geklappt. Vielleicht ist der Speicher voll.');
+  return ok;
+}
+const zut = i => ZUTATEN[i] || D.zut.find(z => z.id === i) || {id: i, n: '?', g: '', v: -1};
+const alleZut = () => Object.values(ZUTATEN).filter(z => z.g).concat(D.zut);
+const alleRez = () => REZEPTE.filter(r => !D.weg[r.id]).concat(D.eigen);
+const rezept = id => REZEPTE.find(r => r.id === id) || D.eigen.find(r => r.id === id);
+/** Rezepte mit gleichem Gericht gehören zusammen. Eigene Rezepte merken sich den Namen des Gerichts. */
+function gericht(r) {
+  if (GERICHTE[r.g]) return GERICHTE[r.g];
+  const n = (r.g || r.n).trim(), g = Object.values(GERICHTE).find(x => x.n.toLowerCase() === n.toLowerCase());
+  return g || {id: 'g:' + n.toLowerCase(), n, k: r.k, z: '🍽️'};
+}
+function gerichte(liste) {
+  const m = new Map();
+  liste.forEach(r => { const g = gericht(r); if (!m.has(g.id)) m.set(g.id, {...g, r: []}); m.get(g.id).r.push(r); });
+  return [...m.values()];
+}
+const hab = i => i === 'wasser' || !!D.home[i];
+const ersatz = i => hab(i) ? null : (ERSATZ[i] || []).find(hab) || null;
+const fehlt = r => r.ing.filter(x => !x.o && !hab(x.i) && !ersatz(x.i)).map(x => x.i);
+function art(r) {
+  const p = r.ing.filter(x => !x.o).map(x => zut(x.i).v);
+  if (p.includes(2)) return ''; if (p.includes(-1)) return '';
+  return p.includes(1) ? 'Vegetarisch' : 'Vegan';
+}
+function menge(m) {
+  if (!m) return '';
+  const g = Math.floor(m + 1e-9), b = m - g;
+  for (const [w, z] of [[.25, '¼'], [.5, '½'], [.75, '¾']]) if (Math.abs(b - w) < .03 && g < 10) return (g || '') + z;
+  return String(m >= 20 ? Math.round(m) : Math.round(m * 10) / 10).replace('.', ',');
+}
+const zeit = m => !m ? '' : m < 60 ? m + ' Min.' : Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + m % 60 + ' Min.' : '');
+
+/* ---------- Bilder ---------- */
+function bild(r, g) {
+  g = g || gericht(r);
+  const src = (r && r.foto) || (r && IMG['r-' + r.id]) || IMG['g-' + g.id];
+  return src ? `<span class="cover" style="background-image:url(${src})"></span>` : `<span class="cover leer">${g.z}</span>`;
+}
+function design() {
+  const t = DESIGNS[D.design], el = document.documentElement;
+  for (const k of ['bg', 'card', 'card2', 'line', 'bar', 'accent', 'accent2', 'muted', 'b1', 'b2']) el.style.setProperty('--' + k, t[k]);
+  const a = IMG['a-' + D.design], s = IMG['ic-' + D.design];
+  el.style.setProperty('--img-a', a ? `url(${a})` : 'none');
+  el.style.setProperty('--img-ic', s ? `url(${s})` : 'none');
+  el.toggleAttribute('data-ic', !!s);
+  const m = $('meta[name="theme-color"]'); if (m) m.content = t.bar;
+  if (N && N.farbe) N.farbe(t.bar);
+}
+
+/* ---------- Seiten ---------- */
+const S = {tab: 'rezepte', ger: null, rez: null, q: '', art: '', mit: {}, por: 0, vq: '', set: false};
+const TABS = [['rezepte', 'Rezepte'], ['vorrat', 'Zuhause'], ['geht', 'Das geht'], ['fav', 'Favoriten'], ['neu', 'Neu']];
+const passt = r => !S.art || (S.art === 'veg' ? !!art(r) : S.art === 'vegan' ? art(r) === 'Vegan' : r.k.includes(S.art));
+const pillen = () => `<div class="pills">${[['', 'Alle'], ['k', 'Kochen'], ['b', 'Backen'], ['veg', 'Vegetarisch'], ['vegan', 'Vegan']].map(([v, n]) => `<button class="pill ${S.art === v ? 'on' : ''}" data-a="art" data-v="${v}" aria-pressed="${S.art === v}">${n}</button>`).join('')}</div>`;
+const suche = (id, v, p) => `<label class="search">${ic('suche')}<input id="${id}" value="${esc(v)}" placeholder="${p}" aria-label="${p}" autocomplete="off" enterkeyhint="search"></label>`;
+const herz = r => `<button class="herz ${D.fav[r.id] ? 'on' : ''}" data-a="fav" data-v="${r.id}" aria-label="Favorit" aria-pressed="${!!D.fav[r.id]}">${ic('fav')}</button>`;
+function stand(r) {
+  const f = fehlt(r);
+  if (!f.length) return `<span class="ok">Alles da</span>`;
+  return `<span class="fehl">Fehlt: ${f.slice(0, 3).map(i => esc(zut(i).n)).join(', ')}${f.length > 3 ? ' und ' + (f.length - 3) + ' mehr' : ''}</span>`;
+}
+const zeile = r => `<div class="row"><button class="rowb" data-a="rez" data-v="${r.id}">${bild(r)}<span class="meta"><span class="t1">${esc(r.n)}</span><span class="t2">${[zeit(r.min), art(r)].filter(Boolean).join(' · ')}</span><span class="t3">${stand(r)}</span></span></button>${herz(r)}</div>`;
+const leer = (t, k) => `<div class="empty">${t}${k || ''}</div>`;
+
+function seiteRezepte() {
+  const q = S.q.trim().toLowerCase();
+  const l = alleRez().filter(passt);
+  if (q) {
+    const t = l.filter(r => (r.n + ' ' + gericht(r).n + ' ' + r.ing.map(x => zut(x.i).n).join(' ')).toLowerCase().includes(q));
+    return t.length ? t.map(zeile).join('') : leer(`Zu „${esc(S.q)}“ gibt es noch kein Rezept.`);
+  }
+  const g = gerichte(l);
+  return g.length ? `<div class="grid">${g.map(x => {
+    const da = x.r.filter(r => !fehlt(r).length).length, eins = x.r.length === 1;
+    return `<button class="pl" data-a="${eins ? 'rez' : 'ger'}" data-v="${esc(eins ? x.r[0].id : x.id)}">${bild(eins ? x.r[0] : null, x)}<span class="t1">${esc(x.n)}</span><span class="t2">${eins ? zeit(x.r[0].min) || '1 Rezept' : x.r.length + ' Rezepte'}${da ? ` · <b>${eins ? 'alles da' : da + ' möglich'}</b>` : ''}</span></button>`;
+  }).join('')}</div>` : leer('Hier ist noch nichts.');
+}
+function seiteGericht() {
+  const g = gerichte(alleRez()).find(x => x.id === S.ger);
+  if (!g) return leer('Hier gibt es keine Rezepte mehr.');
+  // Zutaten, in denen sich die Rezepte unterscheiden
+  const z = {}; g.r.forEach(r => r.ing.filter(x => !x.o).forEach(x => z[x.i] = (z[x.i] || 0) + 1));
+  const w = Object.keys(z).filter(i => z[i] < g.r.length && !['wasser', 'salz', 'pfeffer', 'oel', 'backpulver', 'natron', 'essig'].includes(i)).sort((a, b) => z[b] - z[a]);
+  const l = g.r.filter(r => Object.entries(S.mit).every(([i, m]) => r.ing.some(x => x.i === i && (m > 0 || !x.o)) === (m > 0)));
+  l.sort((a, b) => fehlt(a).length - fehlt(b).length);
+  return `<div class="kopf">${bild(null, g)}<div><h2>${esc(g.n)}</h2><p>${g.r.length === 1 ? '1 Rezept' : g.r.length + ' Rezepte'}</p></div></div>
+  ${w.length > 1 ? `<div class="card"><h3>Was möchtest du nutzen?</h3><p>1× tippen: mit dieser Zutat. 2× tippen: ohne.</p><div class="chips">${w.map(i => { const m = S.mit[i] || 0; return `<button class="chip ${m > 0 ? 'on' : m < 0 ? 'ohne' : ''}" data-a="mit" data-v="${i}">${m < 0 ? 'ohne ' : ''}${esc(zut(i).n)}</button>`; }).join('')}</div>${Object.keys(S.mit).length ? '<button class="link" data-a="mitweg">Auswahl löschen</button>' : ''}</div>` : ''}
+  ${l.length ? l.map(zeile).join('') : leer('Dafür gibt es kein passendes Rezept. Nimm eine Zutat weg.')}
+  <button class="btn sec full" data-a="neuzu" data-v="${esc(g.n)}">Eigenes Rezept für ${esc(g.n)}</button>`;
+}
+function vorratListe() {
+  const q = S.vq.trim().toLowerCase(), gr = {};
+  alleZut().filter(z => !q || z.n.toLowerCase().includes(q)).forEach(z => (gr[z.g] = gr[z.g] || []).push(z));
+  const da = alleZut().some(z => z.n.toLowerCase() === q);
+  return Object.entries(gr).map(([g, l]) => `<h3>${g}</h3><div class="chips">${l.map(z => `<button class="chip ${D.home[z.id] ? 'on' : ''}" data-a="home" data-v="${z.id}" aria-pressed="${!!D.home[z.id]}">${D.home[z.id] ? ic('ok') : ''}${esc(z.n)}</button>${z.g === 'Eigene' ? `<button class="chipx" data-a="zutweg" data-v="${z.id}" aria-label="${esc(z.n)} entfernen">${ic('x')}</button>` : ''}`).join('')}</div>`).join('') +
+    (q && !da ? `<button class="btn full" data-a="zutneu">„${esc(S.vq.trim())}“ als Zutat anlegen</button>` : '');
+}
+function vorratZahl() {
+  const n = alleZut().filter(z => D.home[z.id]).length, m = alleRez().filter(r => !fehlt(r).length).length;
+  return `<b>${n}</b> ${n === 1 ? 'Zutat' : 'Zutaten'} zuhause, damit ${m === 1 ? 'geht' : 'gehen'} <b>${m}</b> ${m === 1 ? 'Rezept' : 'Rezepte'}`;
+}
+function seiteGeht() {
+  const l = alleRez().filter(passt).map(r => ({r, f: fehlt(r).length})).filter(x => x.f < 3);
+  const teil = (n, t) => { const a = l.filter(x => x.f === n); return a.length ? `<h3>${t} <small>${a.length}</small></h3>${a.map(x => zeile(x.r)).join('')}` : ''; };
+  return pillen() + (l.some(x => !x.f) ? '' : leer('Mit deinen Zutaten geht gerade noch kein Rezept komplett.', '<button class="btn" data-a="tab" data-v="vorrat">Zutaten antippen</button>')) +
+    teil(0, 'Kannst du sofort machen') + teil(1, 'Es fehlt nur 1 Zutat') + teil(2, 'Es fehlen 2 Zutaten');
+}
+function seiteFav() {
+  const l = alleRez().filter(r => D.fav[r.id]);
+  return l.length ? l.map(zeile).join('') : leer('Noch keine Favoriten.<br>Tippe bei einem Rezept auf das Herz.');
+}
+function seiteRezept() {
+  const r = rezept(S.rez); if (!r) return leer('Dieses Rezept gibt es nicht mehr.');
+  const f = S.por / r.por, e = D.eigen.includes(r);
+  return `<div class="plhead">${bild(r)}<h2>${esc(r.n)}</h2>${r.txt ? `<p>${esc(r.txt)}</p>` : ''}<div class="tags">${r.min ? `<span>${ic('uhr')}${zeit(r.min)}</span>` : ''}${art(r) ? `<span>${art(r)}</span>` : ''}${e ? '<span>Eigenes Rezept</span>' : ''}</div></div>
+  ${r.st.length ? `<button class="btn full" data-a="kochen">Los geht’s, Schritt für Schritt</button>` : ''}
+  <div class="card"><div class="hd"><h3>Zutaten</h3><div class="por"><button data-a="por" data-v="-1" aria-label="Weniger">−</button><span>${menge(S.por)} ${esc(r.einh)}</span><button data-a="por" data-v="1" aria-label="Mehr">+</button></div></div>
+  ${r.ing.map(x => { const h = hab(x.i), s = ersatz(x.i); return `<button class="ing" data-a="ing" data-v="${x.i}" ${x.i === 'wasser' ? 'disabled' : ''}><i class="${h ? 'da' : s ? 'er' : x.o ? 'egal' : 'nein'}">${h ? ic('ok') : ''}</i><span class="m">${[menge(x.m * f), esc(x.e)].filter(Boolean).join(' ')}</span><span class="z">${esc(zut(x.i).n)}${x.o ? ' <small>nach Wunsch</small>' : ''}${s && !x.o ? `<small class="b">Geht auch mit: ${esc(zut(s).n)}</small>` : ''}</span></button>`; }).join('')}
+  <p class="info">Haken = hast du zuhause. Zum Ändern antippen.</p></div>
+  ${r.st.length ? `<div class="card"><h3>Zubereitung</h3><ol class="st">${r.st.map(s => `<li>${esc(s)}</li>`).join('')}</ol></div>` : ''}
+  <div class="duo"><button class="btn sec" data-a="bearb">${e ? 'Bearbeiten' : 'Eigene Version'}</button><button class="btn sec rot" data-a="loesch">Entfernen</button></div>`;
+}
+function seiteSet() {
+  const w = REZEPTE.filter(r => D.weg[r.id]).length;
+  return `<div class="card"><h3>Design</h3><div class="themes">${Object.entries(DESIGNS).map(([id, t]) => `<button class="theme ${D.design === id ? 'on' : ''}" data-a="design" data-v="${id}" style="background-color:${t.card2};background-image:${IMG['a-' + id] ? `url(${IMG['a-' + id]})` : `radial-gradient(circle at 70% 20%,${t.accent}88,transparent 60%),linear-gradient(135deg,${t.b1},${t.bg})`}"><span>${t.n}</span></button>`).join('')}</div></div>
+  <div class="card"><h3>Entfernte Rezepte</h3><p>${w ? (w === 1 ? '1 mitgeliefertes Rezept ist' : w + ' mitgelieferte Rezepte sind') + ' ausgeblendet.' : 'Du hast keine mitgelieferten Rezepte entfernt.'}</p>${w ? '<button class="btn sec full" data-a="zurueckholen">Alle zurückholen</button>' : ''}</div>
+  <div class="card"><h3>Sicherung</h3><p>Speichert Zutaten, Favoriten und eigene Rezepte in einer Datei.</p><div class="duo"><button class="btn sec" data-a="sichern">Sichern</button><label class="btn sec">Laden<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
+  <div class="card"><h3>Version ${VERSION}</h3><p>Updates kommen automatisch, sobald du Internet hast.</p>${N ? '<button class="btn sec full" data-a="update">Jetzt nach Updates suchen</button>' : ''}</div>`;
+}
+
+/* ---------- Anzeigen ---------- */
+function zeigen(oben) {
+  const unter = S.set || S.rez || S.ger, titel = S.set ? 'Einstellungen' : S.rez ? 'Rezept' : S.ger ? 'Varianten' : {rezepte: 'JustCook', vorrat: 'Zuhause', geht: 'Das geht', fav: 'Favoriten'}[S.tab];
+  document.documentElement.toggleAttribute('data-sub', !!unter);
+  $('header').innerHTML = (unter ? `<button class="back" data-a="zurueck">${ic('zurueck')}Zurück</button>` : `<h1>${titel}</h1>`) +
+    (S.set ? '' : S.rez && rezept(S.rez) ? herz(rezept(S.rez)) : unter ? '' : `<button class="hbtn" data-a="set" aria-label="Einstellungen">${ic('zahn', 'zahn')}</button>`);
+  const m = $('main'), y = m.scrollTop;
+  m.innerHTML = S.set ? seiteSet() : S.rez ? seiteRezept() : S.ger ? seiteGericht() :
+    S.tab === 'rezepte' ? suche('q', S.q, 'Rezept oder Zutat suchen') + pillen() + `<div id="liste">${seiteRezepte()}</div>` :
+    S.tab === 'vorrat' ? `<p class="sub" id="zahl">${vorratZahl()}</p>` + suche('vq', S.vq, 'Zutat suchen oder anlegen') + `<div id="liste">${vorratListe()}</div>` :
+    S.tab === 'geht' ? seiteGeht() : seiteFav();
+  m.scrollTop = oben ? 0 : y;
+  $('nav').innerHTML = TABS.map(([id, n]) => `<button data-a="tab" data-v="${id}" class="${S.tab === id ? 'on' : ''}">${ic(id)}<span>${n}</span></button>`).join('');
+}
+let mt; function melden(t) { const e = $('#toast'); e.textContent = t; e.classList.add('an'); clearTimeout(mt); mt = setTimeout(() => e.classList.remove('an'), 2800); }
+let zuFn = null;
+function fenster(h, cls, zu) { $('#ov').innerHTML = `<div class="blatt ${cls || ''}" role="dialog" aria-modal="true">${h}</div>`; $('#ov').classList.add('an'); zuFn = zu || schliessen; }
+function schliessen() { $('#ov').classList.remove('an'); $('#ov').innerHTML = ''; zuFn = null; if (N && N.wach) N.wach(false); }
+function fragen(t, txt, ja, fn, nein) {
+  const f = document.createElement('div'); f.id = 'frage';
+  f.innerHTML = `<div class="card" role="alertdialog"><h3>${esc(t)}</h3><p>${esc(txt)}</p><div class="duo"><button class="btn sec">${nein || 'Abbrechen'}</button><button class="btn">${esc(ja)}</button></div></div>`;
+  const b = f.querySelectorAll('button'); b[0].onclick = () => f.remove(); b[1].onclick = () => { f.remove(); fn(); };
+  document.body.append(f);
+}
+
+/* ---------- Kochmodus ---------- */
+let KS = 0;
+function kochmodus() {
+  const r = rezept(S.rez), f = S.por / r.por, n = r.st.length;
+  const w = r.st[KS].toLowerCase();
+  const dabei = r.ing.filter(x => x.m && zut(x.i).n.toLowerCase().replace(/\(.*\)/, '').split(/\s+/).some(t => t.length > 2 && w.includes(t.length > 5 ? t.slice(0, -1) : t)));
+  fenster(`<div class="hd"><span>Schritt ${KS + 1} von ${n}</span><button class="hbtn" data-a="ovzu" aria-label="Schließen">${ic('x')}</button></div>
+  <div class="ndtrack"><i style="width:${(KS + 1) / n * 100}%"></i></div><div class="schritt"><p>${esc(r.st[KS])}</p>${dabei.length ? `<div class="chips">${dabei.map(x => `<span class="chip">${[menge(x.m * f), esc(x.e), esc(zut(x.i).n)].filter(Boolean).join(' ')}</span>`).join('')}</div>` : ''}</div>
+  <div class="duo"><button class="btn sec" data-a="ks" data-v="-1" ${KS ? '' : 'disabled'}>Zurück</button><button class="btn" data-a="ks" data-v="1">${KS === n - 1 ? 'Fertig, guten Appetit!' : 'Weiter'}</button></div>`, 'voll');
+  if (N && N.wach) N.wach(true);
+}
+
+/* ---------- Eigenes Rezept ---------- */
+let F = null;
+const EINH = ['', 'g', 'kg', 'ml', 'l', 'EL', 'TL', 'Prise', 'Stück', 'Dose', 'Päckchen', 'Zehe', 'Handvoll'];
+const ingZeile = x => {
+  const e = x ? x.e : 'g';
+  return `<div class="inz"><input class="f-n" list="zl" placeholder="Zutat" aria-label="Zutat" value="${x ? esc(zut(x.i).n) : ''}" maxlength="60"><input class="f-m" inputmode="decimal" placeholder="Menge" aria-label="Menge" value="${x && x.m ? String(x.m).replace('.', ',') : ''}"><select class="f-e" aria-label="Einheit">${(EINH.includes(e) ? EINH : EINH.concat(e)).map(v => `<option value="${esc(v)}" ${v === e ? 'selected' : ''}>${esc(v) || '–'}</option>`).join('')}</select><label class="f-o"><input type="checkbox" ${x && x.o ? 'checked' : ''}>nach Wunsch</label><button data-a="inzweg" aria-label="Zutat entfernen">${ic('x')}</button></div>`;
+};
+function formular(r, neu, zu) {
+  F = {id: r && !neu ? r.id : null, foto: r ? r.foto || '' : '', alt: ''};
+  const g = r ? gericht(r).n : zu || '', k = r ? r.k : 'k';
+  fenster(`<div class="hd"><h2>${F.id ? 'Rezept bearbeiten' : 'Neues Rezept'}</h2><button class="hbtn" data-a="ovzu" aria-label="Schließen">${ic('x')}</button></div>
+  <div class="form"><label>Name<input id="f-name" maxlength="80" value="${r ? esc(r.n) + (neu ? ' (meine Version)' : '') : ''}" placeholder="z. B. Omas Pancakes"></label>
+  <label>Gehört zu <small>Rezepte mit gleichem Gericht stehen zusammen</small><input id="f-ger" list="gl" maxlength="60" value="${esc(g)}" placeholder="z. B. Pancakes"></label>
+  <div class="kind">${[['k', 'Kochen'], ['b', 'Backen'], ['kb', 'Beides']].map(([v, n]) => `<button class="chip ${k === v ? 'on' : ''}" data-a="fk" data-v="${v}">${n}</button>`).join('')}</div>
+  <div class="drei"><label>Minuten<input id="f-min" inputmode="numeric" value="${r && r.min || ''}" placeholder="30"></label><label>Menge<input id="f-por" inputmode="decimal" value="${r ? String(r.por).replace('.', ',') : '2'}"></label><label>Einheit<input id="f-einh" maxlength="20" value="${r ? esc(r.einh) : 'Portionen'}"></label></div>
+  <div class="fotoz"><span id="f-bild"></span><label class="btn sec">${ic('foto')}Foto wählen<input type="file" id="f-foto" accept="image/*" hidden></label><button class="link" data-a="fotoweg">Foto entfernen</button></div>
+  <h3>Zutaten</h3><div id="f-ing">${r ? r.ing.map(ingZeile).join('') : ingZeile() + ingZeile() + ingZeile()}</div><button class="btn sec full" data-a="inz">Zutat hinzufügen</button>
+  <h3>Zubereitung</h3><textarea id="f-st" rows="7" aria-label="Zubereitung" placeholder="Jeder Schritt in eine neue Zeile">${r ? esc(r.st.join('\n')) : ''}</textarea>
+  <button class="btn full" data-a="fspeichern">Rezept speichern</button></div>
+  <datalist id="zl">${alleZut().map(z => `<option value="${esc(z.n)}">`).join('')}</datalist><datalist id="gl">${gerichte(alleRez()).map(x => `<option value="${esc(x.n)}">`).join('')}</datalist>`, 'voll', formZu);
+  fotoZeigen(); F.alt = formText();
+}
+const formText = () => [...document.querySelectorAll('#ov input:not([type=file]),#ov textarea,#ov select')].map(e => e.type === 'checkbox' ? e.checked : e.value).join('|') + $('.kind .on').dataset.v + F.foto.length;
+function formZu() { if (formText() === F.alt) { F = null; schliessen(); } else fragen('Eingaben verwerfen?', 'Was du eingetippt hast, geht verloren.', 'Verwerfen', () => { F = null; schliessen(); }, 'Weiter schreiben'); }
+function fotoZeigen() { $('#f-bild').innerHTML = F.foto ? `<span class="cover" style="background-image:url(${F.foto})"></span>` : ''; $('[data-a=fotoweg]').hidden = !F.foto; }
+const zahl = s => { const n = parseFloat(String(s).replace(',', '.')); return isFinite(n) && n > 0 ? n : 0; };
+const neuId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+function zutId(n) {
+  const v = n.toLowerCase(), z = alleZut().concat(ZUTATEN.wasser).find(z => z.n.toLowerCase() === v);
+  if (z) return z.id;
+  const id = neuId('z'); D.zut.push({id, n, g: 'Eigene', v: -1}); return id;
+}
+function formSpeichern() {
+  const n = $('#f-name').value.trim();
+  if (!n) { melden('Bitte gib dem Rezept einen Namen.'); $('#f-name').focus(); return; }
+  const z = [...document.querySelectorAll('.inz')].map(e => ({n: e.querySelector('.f-n').value.trim(), m: zahl(e.querySelector('.f-m').value), e: e.querySelector('.f-e').value, o: e.querySelector('.f-o input').checked})).filter(x => x.n);
+  if (!z.length) { melden('Bitte trage mindestens eine Zutat ein.'); return; }
+  const vor = JSON.stringify(D);
+  const r = {id: F.id || neuId('e'), n, txt: F.id ? rezept(F.id).txt : '', g: $('#f-ger').value.trim() || n, k: $('.kind .on').dataset.v, min: Math.round(zahl($('#f-min').value)), por: zahl($('#f-por').value) || 1, einh: $('#f-einh').value.trim() || 'Portionen',
+    ing: z.map(x => ({i: zutId(x.n), m: x.m, e: x.m ? x.e : '', o: x.o})), st: $('#f-st').value.split('\n').map(s => s.trim()).filter(Boolean), foto: F.foto};
+  const i = D.eigen.findIndex(x => x.id === r.id);
+  if (i < 0) D.eigen.push(r); else D.eigen[i] = r;
+  if (!speichern()) { D = JSON.parse(vor); return; }
+  F = null; schliessen(); S.set = false; S.rez = r.id; S.por = r.por; if (S.ger) S.ger = gericht(r).id; S.mit = {}; zeigen(true); melden('Gespeichert');
+}
+function fotoLesen(d) {
+  const b = new Image(), l = new FileReader();
+  b.onload = () => {
+    const f = Math.min(1, 720 / Math.max(b.width, b.height)), c = document.createElement('canvas');
+    c.width = Math.round(b.width * f); c.height = Math.round(b.height * f); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+    if (F) { F.foto = c.toDataURL('image/jpeg', .8); fotoZeigen(); }
+  };
+  b.onerror = () => melden('Dieses Bild kann ich nicht öffnen.');
+  l.onload = () => { b.src = l.result; }; l.readAsDataURL(d);
+}
+
+/* ---------- Tippen ---------- */
+function umschalten(i) { if (D.home[i]) delete D.home[i]; else D.home[i] = 1; speichern(); }
+const A = {
+  tab(v) { if (v === 'neu') return formular(null, true); Object.assign(S, {tab: v, ger: null, rez: null, set: false, mit: {}}); zeigen(true); },
+  art(v) { S.art = v; zeigen(); },
+  ger(v) { S.ger = v; S.mit = {}; merken(); zeigen(true); },
+  rez(v) { S.rez = v; S.por = rezept(v).por; merken(); zeigen(true); },
+  set() { S.set = true; merken(); zeigen(true); },
+  zurueck() { justcookBack(); },
+  fav(v) { if (D.fav[v]) delete D.fav[v]; else D.fav[v] = 1; speichern(); zeigen(); },
+  mit(v) { const m = S.mit[v] || 0; if (!m) S.mit[v] = 1; else if (m > 0) S.mit[v] = -1; else delete S.mit[v]; zeigen(); },
+  mitweg() { S.mit = {}; zeigen(); },
+  home(v) { umschalten(v); $('#liste').innerHTML = vorratListe(); $('#zahl').innerHTML = vorratZahl(); },
+  ing(v) { umschalten(v); zeigen(); },
+  zutneu() { const n = S.vq.trim().slice(0, 60), id = zutId(n); D.home[id] = 1; S.vq = ''; speichern(); zeigen(true); melden(n + ' ist jetzt bei „Eigene“ dabei'); },
+  zutweg(v) {
+    const r = D.eigen.find(r => r.ing.some(x => x.i === v));
+    if (r) return melden('Wird noch im Rezept „' + r.n + '“ gebraucht.');
+    D.zut = D.zut.filter(z => z.id !== v); delete D.home[v]; speichern(); zeigen();
+  },
+  por(v) { const r = rezept(S.rez), s = r.por >= 6 ? r.por / 2 : 1; S.por = Math.max(Math.min(s, r.por), S.por + v * s); zeigen(); },
+  kochen() { KS = 0; kochmodus(); },
+  ks(v) { KS += +v; if (KS >= rezept(S.rez).st.length) schliessen(); else kochmodus(); },
+  ovzu() { zuFn && zuFn(); },
+  bearb() { const r = rezept(S.rez); formular(r, !D.eigen.includes(r)); },
+  neuzu(v) { formular(null, true, v); },
+  loesch() {
+    const r = rezept(S.rez), e = D.eigen.includes(r);
+    fragen('Rezept entfernen?', e ? `„${r.n}“ wird endgültig gelöscht.` : `„${r.n}“ wird ausgeblendet. In den Einstellungen kannst du es zurückholen.`, 'Entfernen', () => {
+      if (e) D.eigen = D.eigen.filter(x => x !== r); else D.weg[r.id] = 1;
+      delete D.fav[r.id]; speichern(); const g = gericht(r).id; justcookBack();
+      if (S.ger === g && !gerichte(alleRez()).some(x => x.id === g)) justcookBack();
+      melden('Entfernt');
+    });
+  },
+  zurueckholen() { D.weg = {}; speichern(); zeigen(); melden('Alle Rezepte sind wieder da'); },
+  design(v) { D.design = v; speichern(); design(); zeigen(); },
+  sichern() {
+    const j = JSON.stringify(D), n = 'JustCook-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
+    if (N) return melden(N.sichern(n, j) ? 'Gespeichert unter Dokumente/JustCook' : 'Das hat nicht geklappt.');
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([j], {type: 'application/json'})); a.href = u; a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000);
+  },
+  update() { melden('Ich schaue nach …'); N.updateSuchen(); },
+  fk(v) { document.querySelectorAll('.kind .chip').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
+  inz() { $('#f-ing').insertAdjacentHTML('beforeend', ingZeile()); $('#f-ing').lastElementChild.querySelector('input').focus(); },
+  inzweg(v, e) { e.closest('.inz').remove(); },
+  fotoweg() { F.foto = ''; fotoZeigen(); },
+  fspeichern: formSpeichern
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b && !b.disabled && !$('#frage')) A[b.dataset.a](b.dataset.v, b); });
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { S.q = e.target.value; $('#liste').innerHTML = seiteRezepte(); }
+  if (e.target.id === 'vq') { S.vq = e.target.value; $('#liste').innerHTML = vorratListe(); }
+});
+document.addEventListener('change', e => {
+  const d = e.target.files && e.target.files[0]; if (!d) return;
+  if (e.target.id === 'f-foto') fotoLesen(d);
+  if (e.target.id === 'imp') d.text().then(t => {
+    const n = pruefen(t); if (!n) return melden('Das ist keine JustCook-Sicherung.');
+    fragen('Sicherung laden?', 'Deine jetzigen Zutaten, Favoriten und eigenen Rezepte werden ersetzt.', 'Laden', () => { const alt = D; D = n; if (!speichern()) { D = alt; return; } design(); zeigen(); melden('Sicherung geladen'); });
+  });
+  e.target.value = '';
+});
+
+/* ---------- Zurück, Updates ---------- */
+const hoehe = []; const merken = () => hoehe.push($('main').scrollTop);
+window.justcookBack = () => {
+  if ($('#frage')) { $('#frage').remove(); return true; }
+  if (zuFn) { zuFn(); return true; }
+  if (S.set) S.set = false; else if (S.rez) S.rez = null; else if (S.ger) { S.ger = null; S.mit = {}; }
+  else if (S.tab !== 'rezepte') { A.tab('rezepte'); return true; } else return false;
+  zeigen(); $('main').scrollTop = hoehe.pop() || 0; return true;
+};
+window.justcookFrei = () => !zuFn && !$('#frage');
+window.justcookUpdate = s => melden(s === 'aktuell' ? 'Du hast schon die neueste Version.' : 'Gerade nicht möglich. Hast du Internet?');
+design(); zeigen(true);
+</script>
+</body>
+</html>
