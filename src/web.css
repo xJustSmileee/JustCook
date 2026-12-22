@@ -1,0 +1,6 @@
+/* Nur Web-App: iPhone-Balken unten vermeiden (wie JustBaby und JustMusic) */
+html,body,#app,#ov{height:100dvh}
+#app,#ov{bottom:auto}
+body{-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+nav{padding-bottom:max(6px,calc(var(--sb) - 8px))}
+html.kurz{--sb:0px}

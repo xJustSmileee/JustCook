@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.1">
+<meta name="app-version" content="1.2">
 <meta name="app-native" content="1">
 <meta name="theme-color" content="#140b05">
 <title>JustCook</title>
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="JustCook">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
@@ -147,6 +147,12 @@ textarea{resize:vertical;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translate(-50%,20px);z-index:10;border-radius:22px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:88vw;font-weight:600}
 #toast.an{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* Nur Web-App: iPhone-Balken unten vermeiden (wie JustBaby und JustMusic) */
+html,body,#app,#ov{height:100dvh}
+#app,#ov{bottom:auto}
+body{-webkit-touch-callout:none;-webkit-text-size-adjust:100%}
+nav{padding-bottom:max(6px,calc(var(--sb) - 8px))}
+html.kurz{--sb:0px}
 </style>
 </head>
 <body>
@@ -1245,7 +1251,27 @@ window.justcookBack = () => {
 window.justcookFrei = () => !zuFn && !$('#frage');
 window.justcookUpdate = s => melden(s === 'aktuell' ? 'Du hast schon die neueste Version.' : 'Gerade nicht möglich. Hast du Internet?');
 design(); zeigen(true);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- Web-App fürs iPhone (nur in docs/index.html) ---------- */
+const alsApp = navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+// iOS-Fehler: Die App ist manchmal um die Statusleiste zu kurz. Der Home-Strich liegt dann im Streifen darunter, die Menüleiste braucht keinen Extra-Abstand.
+function luecke() {
+  const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px)';
+  document.body.append(p); const oben = parseInt(getComputedStyle(p).paddingTop) || 0; p.remove();
+  const d = screen.height - innerHeight;
+  document.documentElement.classList.toggle('kurz', alsApp && innerHeight > innerWidth && oben > 0 && d > 0 && Math.abs(d - oben) <= 3);
+}
+luecke(); addEventListener('resize', luecke); addEventListener('orientationchange', () => setTimeout(luecke, 300));
+if (alsApp && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+if ('serviceWorker' in navigator) {
+  let neu = false;
+  const da = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { neu = da; });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) r.update().catch(() => {});
+    else if (neu && justcookFrei()) location.reload(); // neue Version übernehmen, wenn niemand hinschaut
+  })).catch(() => {});
+}
 </script>
 </body>
 </html>

@@ -33,8 +33,8 @@ schreib(R / 'projekt/app/src/main/assets/index.html', app)
 D = R / 'docs'; D.mkdir(exist_ok=True)
 logo = Image.open(S / 'logo.png').convert('RGB')
 for g in (180, 512): logo.resize((g, g), Image.LANCZOS).save(D / f'icon-{g}.png')
-kopf = '<meta name="robots" content="noindex">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="JustCook">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-180.png">\n<link rel="manifest" href="app.webmanifest">'
-web = h.replace('<!--KOPF-->', kopf).replace('</script>\n</body>', "if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});\n</script>\n</body>")
+kopf = '<meta name="robots" content="noindex">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black">\n<meta name="apple-mobile-web-app-title" content="JustCook">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" href="icon-180.png">\n<link rel="manifest" href="app.webmanifest">'
+web = h.replace('<!--KOPF-->', kopf).replace('</style>', lies('web.css') + '</style>').replace('</script>\n</body>', lies('web.js') + '</script>\n</body>')
 mf = json.dumps({'name': 'JustCook', 'short_name': 'JustCook', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#1a0f08', 'theme_color': '#140b05',
     'icons': [{'src': f'icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png'} for g in (180, 512)]}, indent=1)
 hs = hashlib.sha256((web + mf + lies('sw.js')).encode() + (S / 'logo.png').read_bytes()).hexdigest()[:12]
