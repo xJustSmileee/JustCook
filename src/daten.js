@@ -122,7 +122,7 @@ const ERSATZ = {
   passata:['dosentomaten'], dosentomaten:['passata'], brauner:['zucker'], vanillezucker:['zucker'],
   nudeln:['spaghetti'], spaghetti:['nudeln'], oel:['olivenoel'], olivenoel:['oel'],
   schinken:['speck'], speck:['schinken'], beeren:['heidelbeeren'], heidelbeeren:['beeren'],
-  nuesse:['haselnuesse', 'mandelnganz', 'mandeln'], sahne:['schmand'], schmand:['sahne']
+  nuesse:['haselnuesse', 'mandelnganz'], sahne:['schmand'], schmand:['sahne']
 };
 
 // @Gericht: id|Name|k = kochen, b = backen|Zeichen
@@ -289,6 +289,15 @@ Alle Zutaten rasch zu einem glatten Teig kneten. 30 Minuten in den Kühlschrank 
 Ofen auf 180 °C Ober-/Unterhitze vorheizen.
 Teig auf etwas Mehl etwa 4 mm dick ausrollen und ausstechen.
 8 bis 10 Minuten backen, bis die Ränder leicht golden sind. Abgekühlt verzieren.
+#ke-karamell|Karamell-Butterplätzchen|60|50|Stück|Weihnachtskekse mit braunem Zucker, Teig über Nacht kühlen
+*mehl 300 g;butter 200 g;brauner 80 g;zucker 40 g;vanillezucker 1 Päckchen;ei 1;zimt 1 TL;salz 1 Prise;?puderzucker 150 g;?schoki
+Mehl, beide Zuckersorten, Vanillezucker, Zimt und Salz mischen. Feiner brauner Zucker klappt am besten.
+Kalte Butter in kleine Würfel schneiden, mit dem Ei dazugeben und zügig zu einem glatten Teig verkneten.
+Teig zu einer 2 bis 3 cm dicken Platte formen, einwickeln und über Nacht in den Kühlschrank legen.
+Am nächsten Tag 15 bis 20 Minuten bei Zimmertemperatur liegen lassen. Bröckelt er beim Ausrollen, noch etwas warten und kein Wasser dazugeben.
+Portionsweise auf wenig Mehl 4 bis 5 mm dick ausrollen und ausstechen. Auf ein Blech mit Backpapier legen und noch einmal 15 Minuten kalt stellen.
+Ofen auf 175 °C Ober-/Unterhitze oder 155 °C Umluft vorheizen. 9 bis 12 Minuten backen, bis die Ränder leicht goldbraun sind.
+Ganz abkühlen lassen und nach Lust verzieren, zum Beispiel mit Zuckerguss oder geschmolzener Schokolade.
 #ke-hafer|Hafer-Bananen-Kekse|25|12|Stück|Aus 2 Zutaten, ohne Zucker und vegan
 *banane 2;haferflocken 150 g;?rosinen 40 g;?schoki 40 g;?zimt 0.5 TL
 Ofen auf 180 °C Ober-/Unterhitze vorheizen.
@@ -319,6 +328,14 @@ Wasser, Zucker, Vanillezucker und Zimt in einer großen beschichteten Pfanne auf
 Haselnüsse dazugeben und bei mittlerer bis hoher Hitze ständig rühren, bis das Wasser verkocht ist und der Zucker trocken und krümelig wird.
 Hitze etwas kleiner stellen und weiterrühren, bis der Zucker wieder schmilzt und die Nüsse glänzen. Vorsicht, der Zucker ist sehr heiß!
 Sofort aufs Backpapier geben, mit zwei Gabeln trennen und ganz abkühlen lassen.
+#gn-braun|Gebrannte Nüsse mit braunem Zucker|20|4|Portionen|Kräftig karamellig, mit deinen Lieblingsnüssen
+*nuesse 200 g;brauner 130 g;vanillezucker 1 Päckchen;zimt 1 TL;wasser 80 ml;?salz 1 Prise
+Ein Backblech mit Backpapier auslegen. Es passen Mandeln, Haselnüsse, Walnüsse, Cashews oder eine Mischung, am besten ungesalzen.
+Wasser, braunen Zucker, Vanillezucker, Zimt und Salz in einer großen beschichteten Pfanne aufkochen.
+Nüsse dazugeben und bei mittlerer Hitze ständig rühren, bis das Wasser verkocht ist und der Zucker krümelig an den Nüssen klebt.
+Bei etwas kleinerer Hitze weiterrühren, bis der Zucker wieder schmilzt und glänzt. Brauner Zucker ist von Anfang an dunkel, achte deshalb auf den Geruch: Riecht es bitter, sofort vom Herd nehmen.
+Sofort aufs Backpapier geben und mit zwei Gabeln trennen. Vorsicht, der Zucker ist sehr heiß!
+Ganz abkühlen lassen, erst dann werden sie knackig.
 
 @kuchen|Kuchen|b|🍰
 #ku-marmor|Marmorkuchen|75|12|Stücke|Der Klassiker
