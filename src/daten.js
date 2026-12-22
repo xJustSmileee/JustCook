@@ -112,6 +112,9 @@ schnittlauch|Schnittlauch|Gewürze|0
 chili|Chiliflocken|Gewürze|0
 `;
 
+// Zutaten aus Milch, für den Filter „Ohne Milchprodukte“ (Proteinpulver ist meistens aus Molke)
+const MILCHIG = new Set(['milch', 'butter', 'buttermilch', 'sahne', 'schmand', 'joghurt', 'quark', 'skyr', 'frischkaese', 'reibekaese', 'mozzarella', 'feta', 'parmesan', 'pesto', 'proteinpulver']);
+
 // Was man stattdessen nehmen kann (gleiche Menge)
 const ERSATZ = {
   milch:['hafermilch'], hafermilch:['milch'], butter:['margarine'], margarine:['butter'],
@@ -152,8 +155,15 @@ Bei niedriger bis mittlerer Hitze 2 Minuten backen, vorsichtig wenden und 1 Minu
 *mehl 200 g;backpulver 1 EL;zucker 2 EL;salz 1 Prise;hafermilch 250 ml;oel 2 EL;essig 1 EL;?ahornsirup
 Pflanzenmilch mit Essig verrühren und 5 Minuten stehen lassen.
 Mehl, Backpulver, Zucker und Salz mischen.
-Milch und Öl dazugeben und nur kurz verrühren.
+Pflanzenmilch und Öl dazugeben und nur kurz verrühren.
 Pfanne leicht ölen und die Pancakes bei mittlerer Hitze backen. Wenden, wenn oben Bläschen aufgehen.
+#pc-sprudel|Sprudel-Pancakes ohne Milch|20|8|Stück|Fluffig, ganz ohne Milch und Pflanzenmilch
+*mehl 200 g;backpulver 2 TL;zucker 2 EL;salz 1 Prise;ei 2;sprudel 180 ml;oel 2 EL;?ahornsirup
+Mehl, Backpulver, Zucker und Salz in einer Schüssel mischen.
+Eier und Öl verquirlen und dazugeben.
+Sprudelwasser zuletzt dazugießen und nur kurz unterrühren, damit die Bläschen im Teig bleiben. Kleine Klümpchen sind gut.
+Den Teig gleich verwenden. Pro Pancake eine kleine Kelle in eine leicht geölte Pfanne geben und bei mittlerer Hitze backen.
+Wenden, sobald oben Bläschen aufgehen. Nach etwa 1 Minute sind sie fertig.
 #pc-hafer|Haferflocken-Pancakes|15|6|Stück|Ohne Mehl, machen lange satt
 *haferflocken 100 g;banane 1;ei 2;milch 80 ml;backpulver 1 TL;?zimt 0.5 TL
 Haferflocken im Mixer zu Mehl mahlen.

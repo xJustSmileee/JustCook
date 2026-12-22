@@ -63,7 +63,10 @@ function gerichte(liste) {
   return [...m.values()];
 }
 const hab = i => i === 'wasser' || !!D.home[i];
-const ersatz = i => hab(i) ? null : (ERSATZ[i] || []).find(hab) || null;
+// Beim Filter „Ohne Milchprodukte“ nie Milch oder Butter als Ersatz vorschlagen
+const ersatz = i => hab(i) ? null : (ERSATZ[i] || []).find(x => hab(x) && !(S.art === 'om' && MILCHIG.has(x))) || null;
+// Eigene Zutaten kennt die App nicht genau, deshalb zählen sie hier nicht als sicher
+const ohneMilch = r => r.ing.every(x => x.o || (!MILCHIG.has(x.i) && zut(x.i).v >= 0));
 const fehlt = r => r.ing.filter(x => !x.o && !hab(x.i) && !ersatz(x.i)).map(x => x.i);
 function art(r) {
   const p = r.ing.filter(x => !x.o).map(x => zut(x.i).v);
@@ -98,8 +101,8 @@ function design() {
 /* ---------- Seiten ---------- */
 const S = {tab: 'rezepte', ger: null, rez: null, q: '', art: '', mit: {}, por: 0, vq: '', set: false};
 const TABS = [['rezepte', 'Rezepte'], ['vorrat', 'Zuhause'], ['geht', 'Das geht'], ['fav', 'Favoriten'], ['neu', 'Neu']];
-const passt = r => !S.art || (S.art === 'veg' ? !!art(r) : S.art === 'vegan' ? art(r) === 'Vegan' : r.k.includes(S.art));
-const pillen = () => `<div class="pills">${[['', 'Alle'], ['k', 'Kochen'], ['b', 'Backen'], ['veg', 'Vegetarisch'], ['vegan', 'Vegan']].map(([v, n]) => `<button class="pill ${S.art === v ? 'on' : ''}" data-a="art" data-v="${v}" aria-pressed="${S.art === v}">${n}</button>`).join('')}</div>`;
+const passt = r => !S.art || (S.art === 'veg' ? !!art(r) : S.art === 'vegan' ? art(r) === 'Vegan' : S.art === 'om' ? ohneMilch(r) : r.k.includes(S.art));
+const pillen = () => `<div class="pills">${[['', 'Alle'], ['k', 'Kochen'], ['b', 'Backen'], ['veg', 'Vegetarisch'], ['vegan', 'Vegan'], ['om', 'Ohne Milchprodukte']].map(([v, n]) => `<button class="pill ${S.art === v ? 'on' : ''}" data-a="art" data-v="${v}" aria-pressed="${S.art === v}">${n}</button>`).join('')}</div>`;
 const suche = (id, v, p) => `<label class="search">${ic('suche')}<input id="${id}" value="${esc(v)}" placeholder="${p}" aria-label="${p}" autocomplete="off" enterkeyhint="search"></label>`;
 const herz = r => `<button class="herz ${D.fav[r.id] ? 'on' : ''}" data-a="fav" data-v="${r.id}" aria-label="Favorit" aria-pressed="${!!D.fav[r.id]}">${ic('fav')}</button>`;
 function stand(r) {
@@ -129,11 +132,12 @@ function seiteGericht() {
   // Zutaten, in denen sich die Rezepte unterscheiden
   const z = {}; g.r.forEach(r => r.ing.filter(x => !x.o).forEach(x => z[x.i] = (z[x.i] || 0) + 1));
   const w = Object.keys(z).filter(i => z[i] < g.r.length && !['wasser', 'salz', 'pfeffer', 'oel', 'backpulver', 'natron', 'essig'].includes(i)).sort((a, b) => z[b] - z[a]);
-  const l = g.r.filter(r => Object.entries(S.mit).every(([i, m]) => r.ing.some(x => x.i === i && (m > 0 || !x.o)) === (m > 0)));
+  const om = S.art === 'om';
+  const l = g.r.filter(r => (!om || ohneMilch(r)) && Object.entries(S.mit).every(([i, m]) => r.ing.some(x => x.i === i && (m > 0 || !x.o)) === (m > 0)));
   l.sort((a, b) => fehlt(a).length - fehlt(b).length);
   return `<div class="kopf">${bild(null, g)}<div><h2>${esc(g.n)}</h2><p>${g.r.length === 1 ? '1 Rezept' : g.r.length + ' Rezepte'}</p></div></div>
-  ${w.length > 1 ? `<div class="card"><h3>Was möchtest du nutzen?</h3><p>1× tippen: mit dieser Zutat. 2× tippen: ohne.</p><div class="chips">${w.map(i => { const m = S.mit[i] || 0; return `<button class="chip ${m > 0 ? 'on' : m < 0 ? 'ohne' : ''}" data-a="mit" data-v="${i}">${m < 0 ? 'ohne ' : ''}${esc(zut(i).n)}</button>`; }).join('')}</div>${Object.keys(S.mit).length ? '<button class="link" data-a="mitweg">Auswahl löschen</button>' : ''}</div>` : ''}
-  ${l.length ? l.map(zeile).join('') : leer('Dafür gibt es kein passendes Rezept. Nimm eine Zutat weg.')}
+  ${w.length > 1 ? `<div class="card"><h3>Was möchtest du nutzen?</h3><p>1× tippen: mit dieser Zutat. 2× tippen: ohne.</p><div class="chips">${g.r.some(ohneMilch) && !g.r.every(ohneMilch) || om ? `<button class="chip ${om ? 'on' : ''}" data-a="art" data-v="${om ? '' : 'om'}" aria-pressed="${om}">${om ? ic('ok') : ''}Ohne Milchprodukte</button>` : ''}${w.filter(i => !om || !MILCHIG.has(i)).map(i => { const m = S.mit[i] || 0; return `<button class="chip ${m > 0 ? 'on' : m < 0 ? 'ohne' : ''}" data-a="mit" data-v="${i}">${m < 0 ? 'ohne ' : ''}${esc(zut(i).n)}</button>`; }).join('')}</div>${Object.keys(S.mit).length ? '<button class="link" data-a="mitweg">Auswahl löschen</button>' : ''}</div>` : ''}
+  ${l.length ? l.map(zeile).join('') : leer('Dafür gibt es kein passendes Rezept. Nimm eine Auswahl weg.')}
   <button class="btn sec full" data-a="neuzu" data-v="${esc(g.n)}">Eigenes Rezept für ${esc(g.n)}</button>`;
 }
 function vorratListe() {
