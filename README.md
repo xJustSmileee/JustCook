@@ -2,8 +2,9 @@
 
 Rezepte-App: zeigt, was man mit den Zutaten zuhause kochen und backen kann.
 
+- iPhone: https://xjustsmileee.github.io/JustCook/ in Safari öffnen, „Teilen“, dann „Zum Home-Bildschirm“
 - `src/`: Quelltext, `src/bilder/`: Grafiken
-- `docs/`: Web-Version (noch nicht veröffentlicht)
+- `docs/`: Web-App für iPhone und Browser, wird bei jedem Hochladen veröffentlicht
 - `justcook.update`: unterschriebene Oberfläche, die sich die Android-App selbst holt
 - `projekt/`: Android-App
 
