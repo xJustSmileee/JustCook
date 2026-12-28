@@ -35,7 +35,6 @@ html:not([data-sub]) main{padding-top:max(14px,calc(26vh - 62px))}
 .chip.ohne{border-style:dashed;border-color:#ff8f86;color:#ffb3ad;text-decoration:line-through}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .card .chips{margin-top:12px}
-.chipx{width:36px;height:40px;margin-left:-6px;color:var(--muted);display:grid;place-items:center}
 .sub{margin:0 4px 12px;text-shadow:0 1px 3px #000c;color:var(--text)}
 .sub b,.pl .t2 b{color:var(--accent2)}
 .link{color:var(--accent);font-weight:600;padding:10px 4px 0}

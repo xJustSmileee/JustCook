@@ -7,7 +7,7 @@ const EINHEITEN = {
 const EINHEIT = {}; for (const [k, w] of Object.entries(EINHEITEN)) w.split(' ').forEach(x => EINHEIT[x] = k);
 // Andere Namen für bekannte Zutaten. Alles, was hier nicht eindeutig passt, bleibt so stehen, wie es im Rezept steht.
 const AUCH = {
-  mehl: 'weizenmehl|mehl type 405|mehl typ 405|weizenmehl type 405|weizenmehl typ 405', ei: 'ei|hühnerei|hühnereier', brauner: 'feiner brauner zucker|brauner rohrzucker|rohrzucker|braunen zucker', zucker: 'weißer zucker|feiner zucker|kristallzucker', puderzucker: 'staubzucker', vanillezucker: 'vanillinzucker|bourbon-vanillezucker',
+  mehl: 'weizenmehl|mehl type 405|mehl typ 405|weizenmehl type 405|weizenmehl typ 405', ei: 'ei|gi|fi|ci|hühnerei|hühnereier', brauner: 'feiner brauner zucker|brauner rohrzucker|rohrzucker|braunen zucker', zucker: 'weißer zucker|feiner zucker|kristallzucker', puderzucker: 'staubzucker', vanillezucker: 'vanillinzucker|bourbon-vanillezucker',
   staerke: 'stärke|maisstärke', kakao: 'kakao|kakaopulver', trockenhefe: 'trockenbackhefe', oel: 'sonnenblumenöl|rapsöl|pflanzenöl|neutrales öl|speiseöl', bruehe: 'brühe|gemüsebrühe pulver', mayo: 'mayo', sojasosse: 'sojasauce', butter: 'süßrahmbutter', sahne: 'schlagsahne|süße sahne|schlagobers', joghurt: 'joghurt|jogurt', quark: 'quark|speisequark', reibekaese: 'geriebener gouda|geriebener emmentaler|reibekäse|käse gerieben', parmesan: 'parmesan', margarine: 'margarine', hafermilch: 'hafermilch|sojadrink|haferdrink|mandelmilch|sojamilch',
   kartoffel: 'kartoffel', zwiebel: 'zwiebel', knoblauch: 'knoblauchzehe|knoblauchzehen', tomate: 'tomate', karotte: 'karotte|möhre|möhren', gurke: 'gurke', champignons: 'champignon', erbsen: 'erbsen|tk-erbsen', lauch: 'porree', banane: 'banane', apfel: 'apfel', zitrone: 'zitrone', reis: 'langkornreis', griess: 'grieß', haferflocken: 'zarte haferflocken|kernige haferflocken', linsen: 'linsen rot', kichererbsen: 'kichererbsen', kidneybohnen: 'kidneybohnen', mais: 'mais', dosentomaten: 'gehackte tomaten|stückige tomaten', passata: 'passata', thunfisch: 'thunfisch', schoki: 'zartbitterkuvertüre|zartbitter-schokolade', mandeln: 'mandeln gemahlen', haselnuesse: 'haselnüsse', mandelnganz: 'mandeln', toast: 'toast', hack: 'rinderhackfleisch|gemischtes hackfleisch|hackfleisch gemischt|rinderhack', haehnchen: 'hähnchenbrustfilet|hähnchenbrüste', schinken: 'schinken', speck: 'speck gewürfelt', muskat: 'muskat', sprudel: 'mineralwasser|sprudel|mineralwasser mit kohlensäure', kuerbis: 'hokkaido|hokkaidokürbis', paprikapulver: 'paprikapulver edelsüß|paprika edelsüß', curry: 'curry', chili: 'chili', wasser: 'warmes wasser|lauwarmes wasser|kaltes wasser'
 };
@@ -39,7 +39,7 @@ function wert(s) {
 }
 const einheit = w => EINHEIT[w.toLowerCase().replace(/\.$/, '')] || '';
 // Runde oder eckige Kästchen zum Abhaken liest die Erkennung als O, OO, (), ®) und Ähnliches
-const KREIS = /^(?:(?:[O0oQGC©®¢e@]{1,2}|\(\s?\)?|\[\s?\]?|[O0oQGC©®¢]?\s?\)|[□☐○◯◻])\s+)+(?=\S)/;
+const KREIS = /^(?:(?:[O0oQGC©®¢e@]{1,2}|\([A-Z\s]{0,2}\)?|\[\s?\]?|[O0oQGC©®¢]?\s?\)|[□☐○◯◻])\s+)+(?=\S)/;
 /** „200 g weiche Butter“ -> {n, m, e, o}, ohne Mengenangabe ist m = 0 */
 function zutatZeile(roh) {
   let t = roh.replace(/^[\s•*+·°▪■□○●◦>»«_~|–—-]+(?=\S)/, '').replace(KREIS, '').trim(), o = false;
@@ -68,7 +68,7 @@ function zutatTeile(t) {
 }
 const K_ZUT = /^\W*(?:die\s+)?(zutaten(?:liste)?|du brauchst|das brauchst du|man nehme|einkaufsliste)\b/i;
 const K_ZUB = /^\W*(?:die\s+)?(zubereitung(?!szeit)|anleitung|so geht['’]?s?|so wird['’]?s? gemacht|arbeitsschritte|zubereiten|schritte|schritt für schritt|und so geht)(?![a-zäöüß])/i;
-const K_ENDE = /^\W*(nährwerte?|pro portion|pro stück|kalorien|kcal|energie|tipps?\s*:?$|guten appetit)/i;
+const K_ENDE = /^\W*(nährwerte?|pro portion|pro stück|kalorien|kcal|energie|(?:(?:mein|unser|noch ein|extra)e?\s+)?tipps?(?![a-zäöüß])|guten appetit|varianten|leckere varianten|aufbewahrung|haltbarkeit|damit .*(?:gelingen|gelingt)|so (?:werden|wird) (?:sie|er|es) noch)/i;
 const UNTER = /^(?:für\s+(?:den|die|das|dem)\s.*|(?:teig|belag|füllung|glasur|guss|deko|verzierung|außerdem|soße|sauce|creme|streusel|topping|boden)\s*:?|.*:)$/i;
 const ZEITWORT = /(zeit|dauer|vorbereitung|gesamt|backen|kochen|arbeits|ruhe|min\b|minuten|std\b|stunden?)/i;
 const minuten = t => { let s = 0; for (const m of t.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:(?:-|–|bis)\s*(\d+)\s*)?(h\b|std\.?|stunden?|min\.?|minuten?|')/gi)) s += (+m[2] || parseFloat(m[1].replace(',', '.'))) * (/^(h|st)/i.test(m[3]) ? 60 : 1); return Math.round(s); };
@@ -101,6 +101,31 @@ function tabZeile(t) {
   const n = /[a-zäöüß]{2}/i.test(vor) ? vor : nach, u = n.match(/\((g|kg|ml|l|EL|TL)\)/);
   return {n: n.replace(/\s*\((g|kg|ml|l|EL|TL)\)/, ''), l: l.map(x => ({m: x.m, e: x.e || (u ? u[1] : '')}))};
 }
+/** Sind zwei Zeilen (fast) gleich? */
+function gleich(a, b) {
+  const n = t => t.toLowerCase().replace(/[^a-zäöüß0-9]/g, ''); a = n(a); b = n(b);
+  if (a === b) return a.length > 0; if (Math.min(a.length, b.length) < 6 || Math.abs(a.length - b.length) > 3) return false;
+  let v = Array.from({length: b.length + 1}, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) { const u = [i]; for (let j = 1; j <= b.length; j++) u[j] = Math.min(v[j] + 1, u[j - 1] + 1, v[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); v = u; }
+  return v[b.length] <= Math.max(a.length, b.length) * .15;
+}
+const KOPFZEILE = /^\W*\d{1,2}:\d{2}(?!\s*(?:uhr|std|h\b|min))/i, EINGABE = /^\W*(chatgpt fragen|frag(e|en)? chatgpt|nachricht an chatgpt)/i;
+/** Mehrere Bildschirmfotos hintereinander: doppelte Zeilen, wo sich die Bilder überlappen, nur einmal nehmen */
+function seitenVerbinden(z) {
+  let nr = [...new Set(z.map(l => l.s))]; if (nr.length < 2) return z;
+  const start = nr.findIndex(n => z.some(l => l.s === n && K_ZUT.test(l.t))); if (start > 0) nr = [nr[start], ...nr.filter((_, i) => i !== start)]; // die Seite mit den Zutaten zuerst
+  const kopf = z.filter(l => l.s === nr[0]).slice(0, 4).map(l => l.t);
+  const se = nr.map((n, i) => z.filter(l => l.s === n).filter((l, k) => !(k < 3 && KOPFZEILE.test(l.t) && l.t.length < 30) && !EINGABE.test(l.t) && !(i && k < 4 && kopf.some(t => gleich(t, l.t)))));
+  return se.reduce((a, b) => {
+    let best = null; // letzte Zeilen von a = erste Zeilen von b, am Rand darf je bis zu 2 Zeilen angeschnitten sein
+    for (let ea = 0; ea < 3; ea++) for (let sb = 0; sb < 3; sb++) for (let k = Math.min(a.length - ea, b.length - sb); k > 0; k--) {
+      if (best && k <= best.k) break;
+      let ok = true; for (let i = 0; i < k && ok; i++) ok = gleich(a[a.length - ea - k + i].t, b[sb + i].t);
+      if (ok && (k > 1 || b[sb].t.length > 20)) best = {k, ea, sb};
+    }
+    return best ? a.slice(0, a.length - best.ea).concat(b.slice(best.sb + best.k)) : a.concat(b);
+  });
+}
 /** Zeilen vom Foto (mit Lage und Schriftgröße) in ein Rezept aufteilen */
 function zerlegen(z) {
   z = z.map(l => ({...l, t: l.t.replace(/[|¦]/g, ' ').replace(/[“”„]/g, '"').replace(/\s+/g, ' ').trim()})).filter(l => /[a-zäöü]{2}|\d/i.test(l.t) && (l.c == null || l.c > 35));
@@ -123,7 +148,7 @@ function zerlegen(z) {
   z = z.filter(l => !l.weg);
   const r = {n: '', txt: '', g: '', k: 'k', min: 0, por: 0, einh: '', ing: [], st: []};
   // Statusleiste des Handys (Uhrzeit, Empfang, Akku) und Bedienelemente gehören nicht zum Rezept
-  z = z.filter((l, i) => !(i < 3 && /^\W*\d{1,2}:\d{2}(?!\s*(?:uhr|std|h\b|min))/i.test(l.t) && l.t.length < 30) && !/^\W*(chatgpt( fragen)?|frag(e|en)? chatgpt|nachricht( an chatgpt)?|sofort|neueste antwort|bearbeiten|teilen|drucken|speichern)\W*$/i.test(l.t));
+  z = seitenVerbinden(z).filter((l, i, a) => !(a.findIndex(b => b.s === l.s) > i - 3 && /^\W*\d{1,2}:\d{2}(?!\s*(?:uhr|std|h\b|min))/i.test(l.t) && l.t.length < 30) && !/^\W*(chatgpt( fragen)?(\W+(sofort|auto|denken|thinking))?(\W+\S{1,2})*|frag(e|en)? chatgpt|nachricht( an chatgpt)?|sofort|neueste antwort|bearbeiten|teilen|drucken|speichern)\W*$/i.test(l.t));
   const alles = z.map(l => l.t).join('\n');
   // Portionsgrößen: die markierte zählt, sonst die erste
   let gr = null, wahl = 0;
@@ -192,26 +217,42 @@ function zerlegen(z) {
     r.por = m; r.einh = (einheit(e) ? (e + ' ' + name).trim() : /^(port|pers)/i.test(e) ? 'Portionen' : e || 'Portionen').slice(0, 20);
     if (!r.n && name) r.n = 'Rezept mit ' + name;
   }
-  // Schritte: nummeriert, sonst nach Absätzen
-  const ab = []; let p = null;
-  for (const l of sch) {
-    if (ueber(z.indexOf(l))) { p = null; continue; }
+  // Schritte: nummeriert, mit Punkten oder nach Absätzen
+  const ab = [], rand = Math.max(0, ...sch.map(l => l.x1 || 0)); let p = null, vl = null, nrn = 0;
+  // Hätte das erste Wort noch in die Zeile davor gepasst, wurde der Umbruch absichtlich gesetzt
+  const absicht = (a, b) => !!(a && b && a.w && b.w && b.w[0] && a.s === b.s && a.x1 + (b.w[0].x1 - b.w[0].x0) + a.h * .6 < rand);
+  const NR = /^(?:(?:schritt|Schritt|SCHRITT)\s*)?(\d{1,2})(?:\s*[.):]\s*(?=\D|$)|\s?,\s+(?=[A-ZÄÖÜ]))/;
+  sch.forEach((l, li) => {
+    if (ab.ende) return;
+    if (ueber(z.indexOf(l))) { p = null; vl = null; return; }
     let t = l.t;
-    if (K_ZUB.test(t)) { t = t.replace(K_ZUB, '').replace(/^\W+/, ''); if (!t) continue; }
-    if (K_ENDE.test(t)) break;
-    if (l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(t)) continue;
-    const nr = /^(?:(?:schritt|Schritt|SCHRITT)\s*)?\d{1,2}(?:\s*[.):]\s*(?=\D|$)|\s?,\s+(?=[A-ZÄÖÜ]))/, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
-    t = t.replace(nr, '').replace(/^schritt\s*\d+$/i, '').replace(/^[•*·▪●–—-]\s+/, () => { p = null; return ''; });
-    if (neu || !ab.length || p == null || (l.p !== p && /[.!?:]"?$/.test(ab[ab.length - 1].t))) ab.push({t: '', nr: neu});
-    p = l.p == null ? '' : l.p;
-    const a = ab[ab.length - 1]; a.t = !a.t ? t : /[a-zäöüß]-$/.test(a.t) && /^[a-zäöü]/.test(t) ? a.t.slice(0, -1) + t : a.t + (t ? ' ' + t : '');
-  }
+    if (K_ZUB.test(t)) { t = t.replace(K_ZUB, '').replace(/^\W+/, ''); if (!t) return; }
+    if (K_ENDE.test(t)) { if (!sch.slice(li + 1).some(x => { const n = x.t.match(NR); return n && +n[1] === nrn + 1; })) ab.ende = true; return; }
+    if (l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(t)) return;
+    const letzter = ab[ab.length - 1], fertig = !letzter || /[.!?:][")]?$/.test(letzter.t);
+    const n = t.match(NR), lose = !n && fertig && t.match(/^(\d{1,2})\s+(?=[A-ZÄÖÜ])/), nur = /^schritt\s*\d+$/i.test(t);
+    let neu = nur || (n && (+n[1] === 1 || +n[1] === nrn + 1 || fertig)) || (lose && +lose[1] === nrn + 1);
+    if (neu) { nrn = +(n ? n[1] : lose ? lose[1] : t.match(/\d+/)[0]); t = nur ? '' : t.slice((n || lose)[0].length); }
+    const punkt = /^(?:[•*·▪●○»«–—-]|[eoO0©®¢@°])\s+(?=[A-ZÄÖÜ0-9])/;
+    let liste = false;
+    if (punkt.test(t)) { t = t.replace(punkt, ''); liste = !neu; }
+    t = t.replace(/^\W*[A-Za-z]{0,2}[)\]]\s+(?=[A-ZÄÖÜ])/, () => { liste = !neu; return ''; }); // Nummer in einem farbigen Kreis
+    const absatz = fertig && (l.p !== p || absicht(vl, l)) && !ab.some(a => a.nr);
+    if (neu || !letzter || p == null || (liste && (!letzter.nr || fertig) && !(letzter.nr && nrn)) || absatz) ab.push({t: '', nr: !!neu});
+    const a = ab[ab.length - 1];
+    if (!a.t) a.t = t;
+    else if (/[a-zäöüß]-$/.test(a.t) && /^[a-zäöü]/.test(t)) a.t = a.t.slice(0, -1) + t;
+    else if (a.zeilen === 1 && a.t.length < 45 && !/[.!?:,;-]$/.test(a.t) && /^[A-ZÄÖÜ]/.test(t) && absicht(vl, l)) a.t += ': ' + t; // fett gedruckter Titel über dem Schritt
+    else a.t += t ? ' ' + t : '';
+    if (t) a.zeilen = (a.zeilen || 0) + 1;
+    p = l.p == null ? '' : l.p; vl = l;
+  });
   const num = ab.some(a => a.nr);
   r.st = ab.flatMap(a => {
     if (num || a.t.length < 260) return [a.t];
     const s = a.t.split(/(?<=[a-zäöüß)]{2}[.!])\s+(?=[A-ZÄÖÜ])/), l = []; // lange Absätze in kleine Schritte teilen
     s.forEach(x => { if (l.length && l[l.length - 1].length < 90) l[l.length - 1] += ' ' + x; else l.push(x); }); return l;
-  }).map(s => s.trim()).filter(s => /[a-zäöü]{3}/i.test(s));
+  }).map(s => s.replace(/(\d{2,3})\s*[°*®º'"]?\s?[C€](?![a-zäöü])/g, '$1 °C').replace(/(?:\s+[@©®&#$*»«°~^]+)+$/, '').trim()).filter(s => /[a-zäöü]{3}/i.test(s));
   const back = /\b(back(?:en|ofen|blech|form|papier)|ofen|vorheizen|umluft)/i.test(alles); r.k = back ? 'b' : 'k';
   const nn = r.n.toLowerCase(), pass = Object.values(GERICHTE).find(g => g.n.split(/\s*&\s*/).some(w => nn.includes(w.toLowerCase()) || (w.length > 5 && nn.includes(w.toLowerCase().replace(/(en|n|s)$/, '')))));
   r.g = pass ? pass.n : /^gebrannte\s/i.test(r.n) ? GERICHTE.gebrannt.n : r.n;

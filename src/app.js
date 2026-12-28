@@ -140,15 +140,20 @@ function seiteGericht() {
   ${l.length ? l.map(zeile).join('') : leer('Dafür gibt es kein passendes Rezept. Nimm eine Auswahl weg.')}
   <button class="btn sec full" data-a="neuzu" data-v="${esc(g.n)}">Eigenes Rezept für ${esc(g.n)}</button>`;
 }
+/** Nur Zutaten, die in den Rezepten der Sammlung vorkommen. Ein Ersatz wie Margarine bleibt sichtbar, solange er angetippt ist und gebraucht wird. */
+function gebraucht() {
+  const s = new Set(alleRez().flatMap(r => r.ing.map(x => x.i)));
+  [...s].forEach(i => (ERSATZ[i] || []).forEach(x => { if (D.home[x]) s.add(x); }));
+  return alleZut().filter(z => s.has(z.id));
+}
 function vorratListe() {
-  const q = S.vq.trim().toLowerCase(), gr = {};
-  alleZut().filter(z => !q || z.n.toLowerCase().includes(q)).forEach(z => (gr[z.g] = gr[z.g] || []).push(z));
-  const da = alleZut().some(z => z.n.toLowerCase() === q);
-  return Object.entries(gr).map(([g, l]) => `<h3>${g}</h3><div class="chips">${l.map(z => `<button class="chip ${D.home[z.id] ? 'on' : ''}" data-a="home" data-v="${z.id}" aria-pressed="${!!D.home[z.id]}">${D.home[z.id] ? ic('ok') : ''}${esc(z.n)}</button>${z.g === 'Eigene' ? `<button class="chipx" data-a="zutweg" data-v="${z.id}" aria-label="${esc(z.n)} entfernen">${ic('x')}</button>` : ''}`).join('')}</div>`).join('') +
-    (q && !da ? `<button class="btn full" data-a="zutneu">„${esc(S.vq.trim())}“ als Zutat anlegen</button>` : '');
+  const q = S.vq.trim().toLowerCase(), gr = {}, alle = gebraucht();
+  if (!alle.length) return leer('Du hast noch keine Rezepte.<br>Hier stehen dann die Zutaten, die du dafür brauchst.');
+  alle.filter(z => !q || z.n.toLowerCase().includes(q)).forEach(z => (gr[z.g] = gr[z.g] || []).push(z));
+  return Object.entries(gr).map(([g, l]) => `<h3>${g}</h3><div class="chips">${l.map(z => `<button class="chip ${D.home[z.id] ? 'on' : ''}" data-a="home" data-v="${z.id}" aria-pressed="${!!D.home[z.id]}">${D.home[z.id] ? ic('ok') : ''}${esc(z.n)}</button>`).join('')}</div>`).join('') || leer(`„${esc(S.vq.trim())}“ braucht keins deiner Rezepte.`);
 }
 function vorratZahl() {
-  const n = alleZut().filter(z => D.home[z.id]).length, m = alleRez().filter(r => !fehlt(r).length).length;
+  const n = gebraucht().filter(z => D.home[z.id]).length, m = alleRez().filter(r => !fehlt(r).length).length;
   return `<b>${n}</b> ${n === 1 ? 'Zutat' : 'Zutaten'} zuhause, damit ${m === 1 ? 'geht' : 'gehen'} <b>${m}</b> ${m === 1 ? 'Rezept' : 'Rezepte'}`;
 }
 function seiteGeht() {
@@ -189,7 +194,7 @@ function zeigen(oben) {
   const m = $('main'), y = m.scrollTop;
   m.innerHTML = S.set ? seiteSet() : S.rez ? seiteRezept() : S.ger ? seiteGericht() :
     S.tab === 'rezepte' ? suche('q', S.q, 'Rezept oder Zutat suchen') + pillen() + `<div id="liste">${seiteRezepte()}</div>` :
-    S.tab === 'vorrat' ? `<p class="sub" id="zahl">${vorratZahl()}</p>` + suche('vq', S.vq, 'Zutat suchen oder anlegen') + `<div id="liste">${vorratListe()}</div>` :
+    S.tab === 'vorrat' ? `<p class="sub" id="zahl">${vorratZahl()}</p>` + suche('vq', S.vq, 'Zutat suchen') + `<div id="liste">${vorratListe()}</div>` :
     S.tab === 'geht' ? seiteGeht() : seiteFav();
   m.scrollTop = oben ? 0 : y;
   $('nav').innerHTML = TABS.map(([id, n]) => `<button data-a="tab" data-v="${id}" class="${S.tab === id ? 'on' : ''}">${ic(id)}<span>${n}</span></button>`).join('');
@@ -236,7 +241,7 @@ function formular(r, neu, zu, bilder) {
   <h3>Zutaten</h3><div id="f-ing">${r ? r.ing.map(ingZeile).join('') : ingZeile() + ingZeile() + ingZeile()}</div><button class="btn sec full" data-a="inz">Zutat hinzufügen</button>
   <h3>Zubereitung</h3><textarea id="f-st" rows="7" aria-label="Zubereitung" placeholder="Jeder Schritt in eine neue Zeile">${r ? esc(r.st.join('\n')) : ''}</textarea>
   <button class="btn full" data-a="fspeichern">Rezept speichern</button></div>
-  <datalist id="zl">${alleZut().map(z => `<option value="${esc(z.n)}">`).join('')}</datalist><datalist id="gl">${gerichte(alleRez()).map(x => `<option value="${esc(x.n)}">`).join('')}</datalist>`, 'voll', formZu);
+  <datalist id="zl">${Object.values(ZUTATEN).filter(z => z.g).concat(gebraucht().filter(z => z.g === 'Eigene')).map(z => `<option value="${esc(z.n)}">`).join('')}</datalist><datalist id="gl">${gerichte(alleRez()).map(x => `<option value="${esc(x.n)}">`).join('')}</datalist>`, 'voll', formZu);
   fotoZeigen(); F.alt = r && r.les ? null : formText();
 }
 const formText = () => [...document.querySelectorAll('#ov input:not([type=file]),#ov textarea,#ov select')].map(e => e.type === 'checkbox' ? e.checked : e.value).join('|') + $('.kind .on').dataset.v + F.foto.length;
@@ -287,12 +292,6 @@ const A = {
   mitweg() { S.mit = {}; zeigen(); },
   home(v) { umschalten(v); $('#liste').innerHTML = vorratListe(); $('#zahl').innerHTML = vorratZahl(); },
   ing(v) { umschalten(v); zeigen(); },
-  zutneu() { const n = S.vq.trim().slice(0, 60), id = zutId(n); D.home[id] = 1; S.vq = ''; speichern(); zeigen(true); melden(n + ' ist jetzt bei „Eigene“ dabei'); },
-  zutweg(v) {
-    const r = D.eigen.find(r => r.ing.some(x => x.i === v));
-    if (r) return melden('Wird noch im Rezept „' + r.n + '“ gebraucht.');
-    D.zut = D.zut.filter(z => z.id !== v); delete D.home[v]; speichern(); zeigen();
-  },
   por(v) { const r = rezept(S.rez), s = r.por >= 6 ? r.por / 2 : 1; S.por = Math.max(Math.min(s, r.por), S.por + v * s); zeigen(); },
   kochen() { KS = 0; kochmodus(); },
   ks(v) { KS += +v; if (KS >= rezept(S.rez).st.length) schliessen(); else kochmodus(); },
