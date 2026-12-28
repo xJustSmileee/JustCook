@@ -82,9 +82,12 @@ function menge(m) {
 const zeit = m => !m ? '' : m < 60 ? m + ' Min.' : Math.floor(m / 60) + ' Std.' + (m % 60 ? ' ' + m % 60 + ' Min.' : '');
 
 /* ---------- Bilder ---------- */
+const KEKSE = /^\s*kekse?\s*$/i;
 function bild(r, g) {
   g = g || gericht(r);
-  const src = (r && r.foto) || (r && IMG['r-' + r.id]) || IMG['g-' + g.id];
+  // Eigene Rezepte oder Gerichte, die nur „Kekse“ heißen, haben ein eigenes Bild
+  const nurKekse = r ? !GERICHTE[r.g] && [r.n, r.g].some(n => KEKSE.test(n || '')) : KEKSE.test(g.n);
+  const src = (r && r.foto) || (r && IMG['r-' + r.id]) || (nurKekse && IMG['g-nurkekse']) || IMG['g-' + g.id];
   return src ? `<span class="cover" style="background-image:url(${src})"></span>` : `<span class="cover leer">${g.z}</span>`;
 }
 function design() {
