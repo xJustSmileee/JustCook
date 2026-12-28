@@ -1,10 +1,10 @@
-L5bmmBGOJWAe8OJRQ5mWhm9Z7D+TWdMJNsRky6HsOcl5LAA/9utNILT1f2FvrVnjDCFA0OzGOzapBwef62rc70LKXnwbJAm+1zywOYKLR1Zn107P22ysi1jsE62DaNtqgu03ktnjuJIBoKOnBrYA7goOdN9oSNkYMesFsBQYXOdUo5TiQiry3BxSp6WUK0SG8doCvJKfmL8LLfW2ECHQGQSQhJ8KQjSieE+s3cy2Na0HZn9y9ITlLTZF8PxtFbljcxEpt0J05BZDdsGl5Y6SClo7sUoyeAVo6Ro5D/eYWqwIpK9tJYaFIMwT3gVwyY8FVZC/xba22tX2T+x3cVL0lRSuq3UYDR8g7A2qqnSLgB5nwK9erIPV0eL0Oe303oaK2ImssIdksC62vqaYbB7i8g9BCo7XBIbOqg3VeKd0Z8ztx9Q0kOLN8MbDf354HjRZ2aO4FLa4awiZP0vwTzWORfz+/Glyd8SU20uESaV7TUFfBjpiCWBN5tscvuxy06rUvBZvxSjwz/PGfCKAkmY1e7W4Z90MErpRrHmKdletKhwRlKVf1wNcGUYxok8F84GagYZbNLJNyPDMv7BeWX5SoTVZAQnfCSkV2u2/wFxH7GrBbqG+v4T34W8cg9v9GJeZ1VViAUErJoqenZKc8Rqivj6EjKeS3oPdqtUX5Bnl8gY=
+DFeSRqmUGYe6rOrSey/zNe07R8cKtbqmz87uiRdHkF4cYf86rUQ+l2JWNsHUiZZBgYR6cJTAYjSPb4nTL1lbfItSbHi6MoC4DyeMC4eaeOm0KUXWYTRmA5MS3gpo0+3AXz9BZ2YHDdZaKeFFxDbESyrHuCN870uuKwzDiF9q2p111YFVpgt4iKoMQsAhca91bvReHwpx2EvaPVI5nxvjC+LY1Pu7OAZkLV+hY/I7VVl3LNunxEFAHRJf6JHxqqsx8I3Uzt8tz35JczJILEOAwGNnG3TJaZklz7NdroQhVj+hjvjPYr8Gmir+EPW/Ga5YesU8sUBZJNzWUdzAjQKXPpTVU4cw1Nd3YflAsd8UW3PPMabLrk3zRpS6CcEdtpYrzKwjaxi+5L713/s5p8Yo42xkNh5PPXp93jjszxhflS53ecXMc4dHDMHt3nINUuxZ4JFtzZwnV5EOruwsTHku3LO6kjEd18CPJNkoKianl/UfLTG7MvkPlEJL0K7BjbRqfhW7nW8h0OtsM1VKL9Lq4Gop/mtnKwVsHeTi/svxMWMtEC8G65F109oDXCH/rLqdHb9usoejKhzdtpa9ody1N1UjeuSh05kUMQUS/YGqvSCR+aY7dMs3OEaGgT0VymDqvVxts7s4W0G/+A3ZA820RE35S1bJs0AaP4sodsTR4OE=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.6.1">
+<meta name="app-version" content="1.7">
 <meta name="app-native" content="1">
 <meta name="theme-color" content="#140b05">
 <title>JustCook</title>
@@ -1327,7 +1327,7 @@ function seiteRezepte() {
   return g.length ? `<div class="grid">${g.map(x => {
     const da = x.r.filter(r => !fehlt(r).length).length, eins = x.r.length === 1;
     return `<button class="pl" data-a="${eins ? 'rez' : 'ger'}" data-v="${esc(eins ? x.r[0].id : x.id)}">${bild(eins ? x.r[0] : null, x)}<span class="t1">${esc(x.n)}</span><span class="t2">${eins ? zeit(x.r[0].min) || '1 Rezept' : x.r.length + ' Rezepte'}${da ? ` · <b>${eins ? 'alles da' : da + ' möglich'}</b>` : ''}</span></button>`;
-  }).join('')}</div>` : leer('Hier ist noch nichts.');
+  }).join('')}</div>` : leer(alleRez().length ? 'Hier ist noch nichts.' : 'Du hast keine Rezepte.<br>Tippe unten auf „Neu“ oder hol die mitgelieferten in den Einstellungen zurück.');
 }
 function seiteGericht() {
   const g = gerichte(alleRez()).find(x => x.id === S.ger);
@@ -1378,7 +1378,7 @@ function seiteRezept() {
 function seiteSet() {
   const w = REZEPTE.filter(r => D.weg[r.id]).length;
   return `<div class="card"><h3>Design</h3><div class="themes">${Object.entries(DESIGNS).map(([id, t]) => `<button class="theme ${D.design === id ? 'on' : ''}" data-a="design" data-v="${id}" style="background-color:${t.card2};background-image:${IMG['a-' + id] ? `url(${IMG['a-' + id]})` : `radial-gradient(circle at 70% 20%,${t.accent}88,transparent 60%),linear-gradient(135deg,${t.b1},${t.bg})`}"><span>${t.n}</span></button>`).join('')}</div></div>
-  <div class="card"><h3>Entfernte Rezepte</h3><p>${w ? (w === 1 ? '1 mitgeliefertes Rezept ist' : w + ' mitgelieferte Rezepte sind') + ' ausgeblendet.' : 'Du hast keine mitgelieferten Rezepte entfernt.'}</p>${w ? '<button class="btn sec full" data-a="zurueckholen">Alle zurückholen</button>' : ''}</div>
+  <div class="card"><h3>Rezepte</h3><p>${w ? (w === 1 ? '1 mitgeliefertes Rezept ist' : w + ' mitgelieferte Rezepte sind') + ' ausgeblendet.' : 'Du hast keine mitgelieferten Rezepte entfernt.'}</p>${w ? '<button class="btn sec full" data-a="zurueckholen">Mitgelieferte zurückholen</button>' : ''}${alleRez().length ? '<button class="btn sec rot full" data-a="alleweg">Alle Rezepte löschen</button>' : ''}</div>
   <div class="card"><h3>Sicherung</h3><p>Speichert Zutaten, Favoriten und eigene Rezepte in einer Datei.</p><div class="duo"><button class="btn sec" data-a="sichern">Sichern</button><label class="btn sec">Laden<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
   <div class="card"><h3>Version ${VERSION}</h3><p>Updates kommen automatisch, sobald du Internet hast.</p>${N ? '<button class="btn sec full" data-a="update">Jetzt nach Updates suchen</button>' : ''}</div>`;
 }
@@ -1511,7 +1511,16 @@ const A = {
       melden('Entfernt');
     });
   },
-  zurueckholen() { D.weg = {}; speichern(); zeigen(); melden('Alle Rezepte sind wieder da'); },
+  alleweg() {
+    const e = D.eigen.length;
+    fragen('Alle Rezepte löschen?', (e ? (e === 1 ? 'Dein eigenes Rezept wird' : `Deine ${e} eigenen Rezepte werden`) + ' endgültig gelöscht. Mach vorher am besten eine Sicherung. ' : '') + 'Die mitgelieferten Rezepte werden ausgeblendet, die kannst du hier zurückholen. Deine Favoriten werden geleert, deine Zutaten bleiben.', 'Alle löschen', () => {
+      const vor = JSON.stringify(D);
+      D.eigen = []; D.fav = {}; REZEPTE.forEach(r => D.weg[r.id] = 1);
+      if (!speichern()) { D = JSON.parse(vor); return; }
+      Object.assign(S, {ger: null, rez: null, mit: {}}); zeigen(); melden('Alle Rezepte sind gelöscht');
+    });
+  },
+  zurueckholen() { D.weg = {}; speichern(); zeigen(); melden('Die mitgelieferten Rezepte sind wieder da'); },
   design(v) { D.design = v; speichern(); design(); zeigen(); },
   sichern() {
     const j = JSON.stringify(D), n = 'JustCook-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';

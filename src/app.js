@@ -124,7 +124,7 @@ function seiteRezepte() {
   return g.length ? `<div class="grid">${g.map(x => {
     const da = x.r.filter(r => !fehlt(r).length).length, eins = x.r.length === 1;
     return `<button class="pl" data-a="${eins ? 'rez' : 'ger'}" data-v="${esc(eins ? x.r[0].id : x.id)}">${bild(eins ? x.r[0] : null, x)}<span class="t1">${esc(x.n)}</span><span class="t2">${eins ? zeit(x.r[0].min) || '1 Rezept' : x.r.length + ' Rezepte'}${da ? ` · <b>${eins ? 'alles da' : da + ' möglich'}</b>` : ''}</span></button>`;
-  }).join('')}</div>` : leer('Hier ist noch nichts.');
+  }).join('')}</div>` : leer(alleRez().length ? 'Hier ist noch nichts.' : 'Du hast keine Rezepte.<br>Tippe unten auf „Neu“ oder hol die mitgelieferten in den Einstellungen zurück.');
 }
 function seiteGericht() {
   const g = gerichte(alleRez()).find(x => x.id === S.ger);
@@ -175,7 +175,7 @@ function seiteRezept() {
 function seiteSet() {
   const w = REZEPTE.filter(r => D.weg[r.id]).length;
   return `<div class="card"><h3>Design</h3><div class="themes">${Object.entries(DESIGNS).map(([id, t]) => `<button class="theme ${D.design === id ? 'on' : ''}" data-a="design" data-v="${id}" style="background-color:${t.card2};background-image:${IMG['a-' + id] ? `url(${IMG['a-' + id]})` : `radial-gradient(circle at 70% 20%,${t.accent}88,transparent 60%),linear-gradient(135deg,${t.b1},${t.bg})`}"><span>${t.n}</span></button>`).join('')}</div></div>
-  <div class="card"><h3>Entfernte Rezepte</h3><p>${w ? (w === 1 ? '1 mitgeliefertes Rezept ist' : w + ' mitgelieferte Rezepte sind') + ' ausgeblendet.' : 'Du hast keine mitgelieferten Rezepte entfernt.'}</p>${w ? '<button class="btn sec full" data-a="zurueckholen">Alle zurückholen</button>' : ''}</div>
+  <div class="card"><h3>Rezepte</h3><p>${w ? (w === 1 ? '1 mitgeliefertes Rezept ist' : w + ' mitgelieferte Rezepte sind') + ' ausgeblendet.' : 'Du hast keine mitgelieferten Rezepte entfernt.'}</p>${w ? '<button class="btn sec full" data-a="zurueckholen">Mitgelieferte zurückholen</button>' : ''}${alleRez().length ? '<button class="btn sec rot full" data-a="alleweg">Alle Rezepte löschen</button>' : ''}</div>
   <div class="card"><h3>Sicherung</h3><p>Speichert Zutaten, Favoriten und eigene Rezepte in einer Datei.</p><div class="duo"><button class="btn sec" data-a="sichern">Sichern</button><label class="btn sec">Laden<input type="file" id="imp" accept=".json,application/json" hidden></label></div></div>
   <div class="card"><h3>Version ${VERSION}</h3><p>Updates kommen automatisch, sobald du Internet hast.</p>${N ? '<button class="btn sec full" data-a="update">Jetzt nach Updates suchen</button>' : ''}</div>`;
 }
@@ -308,7 +308,16 @@ const A = {
       melden('Entfernt');
     });
   },
-  zurueckholen() { D.weg = {}; speichern(); zeigen(); melden('Alle Rezepte sind wieder da'); },
+  alleweg() {
+    const e = D.eigen.length;
+    fragen('Alle Rezepte löschen?', (e ? (e === 1 ? 'Dein eigenes Rezept wird' : `Deine ${e} eigenen Rezepte werden`) + ' endgültig gelöscht. Mach vorher am besten eine Sicherung. ' : '') + 'Die mitgelieferten Rezepte werden ausgeblendet, die kannst du hier zurückholen. Deine Favoriten werden geleert, deine Zutaten bleiben.', 'Alle löschen', () => {
+      const vor = JSON.stringify(D);
+      D.eigen = []; D.fav = {}; REZEPTE.forEach(r => D.weg[r.id] = 1);
+      if (!speichern()) { D = JSON.parse(vor); return; }
+      Object.assign(S, {ger: null, rez: null, mit: {}}); zeigen(); melden('Alle Rezepte sind gelöscht');
+    });
+  },
+  zurueckholen() { D.weg = {}; speichern(); zeigen(); melden('Die mitgelieferten Rezepte sind wieder da'); },
   design(v) { D.design = v; speichern(); design(); zeigen(); },
   sichern() {
     const j = JSON.stringify(D), n = 'JustCook-Sicherung-' + new Date().toISOString().slice(0, 10) + '.json';
