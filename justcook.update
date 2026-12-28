@@ -1,10 +1,10 @@
-f0kSfdpuMjcoahyn0V9Da2+4i693k+O7q5ks9Xiid4UWhClWfl1cEfswBFQq/2G5eGRcgjLm1Y142xs2pvSETNnYla5iQJ2yYoUdDE1y4OVWKmbk9IMfMhs+6AyOKfCNIlb/UcylkxZuaqttJW9wcolC4ihW/SUlRT1kOk2D7PSqW40gtvDcEp/KZCee65ubtlNzoCQEjishD3NvGbpyimzihUywCbMVS64+74U3T5ha8zmuP2hNHmFmnBds584Rw40FbxM6bwzt5HmsyslZLBbEW8Fc7V0Ry44ovi8y4iChbS/FFV+PzC7IJUwSpHf2Xoo7TDSG9top68Hco/9b5yZTuo3zqdXhs1FsyCeGFmE6nfNK1qzkzxHc+4+KCJZwaJwSSePcL6i/X24fNLtJtYlHzSe94r7lUpWXn94PjXN7pGpBfeASAk/e+ZaA5FSOwi3cq1LbCswSW9dFhsWUxNmpyulKBX3QE8AmTEhW42lEQD0U+YQRdrtmQrsIhStlmvxN4rIHhi8di2UkepQ54jHfYHrKxomQ/3XSaaha5yx+onOD2tVsVs1ZIAU1VPRF+AypfvE6+/UWH2UNcFLLTlalgVFfp5Vgf9JqmHYlYmeLKdW2ZncS15Q+JcF5avtpwPzNJXYbQOCK6T9UK46o4XLd3YjqvDDicBcomzAS0SA=
+L5bmmBGOJWAe8OJRQ5mWhm9Z7D+TWdMJNsRky6HsOcl5LAA/9utNILT1f2FvrVnjDCFA0OzGOzapBwef62rc70LKXnwbJAm+1zywOYKLR1Zn107P22ysi1jsE62DaNtqgu03ktnjuJIBoKOnBrYA7goOdN9oSNkYMesFsBQYXOdUo5TiQiry3BxSp6WUK0SG8doCvJKfmL8LLfW2ECHQGQSQhJ8KQjSieE+s3cy2Na0HZn9y9ITlLTZF8PxtFbljcxEpt0J05BZDdsGl5Y6SClo7sUoyeAVo6Ro5D/eYWqwIpK9tJYaFIMwT3gVwyY8FVZC/xba22tX2T+x3cVL0lRSuq3UYDR8g7A2qqnSLgB5nwK9erIPV0eL0Oe303oaK2ImssIdksC62vqaYbB7i8g9BCo7XBIbOqg3VeKd0Z8ztx9Q0kOLN8MbDf354HjRZ2aO4FLa4awiZP0vwTzWORfz+/Glyd8SU20uESaV7TUFfBjpiCWBN5tscvuxy06rUvBZvxSjwz/PGfCKAkmY1e7W4Z90MErpRrHmKdletKhwRlKVf1wNcGUYxok8F84GagYZbNLJNyPDMv7BeWX5SoTVZAQnfCSkV2u2/wFxH7GrBbqG+v4T34W8cg9v9GJeZ1VViAUErJoqenZKc8Rqivj6EjKeS3oPdqtUX5Bnl8gY=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.6">
+<meta name="app-version" content="1.6.1">
 <meta name="app-native" content="1">
 <meta name="theme-color" content="#140b05">
 <title>JustCook</title>
@@ -1063,7 +1063,7 @@ function zerlegen(z) {
     if (K_ZUB.test(t)) { t = t.replace(K_ZUB, '').replace(/^\W+/, ''); if (!t) continue; }
     if (K_ENDE.test(t)) break;
     if (l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(t)) continue;
-    const nr = /^(?:schritt\s*)?\d{1,2}\s*[.):]\s*(?=\D|$)/i, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
+    const nr = /^(?:(?:schritt|Schritt|SCHRITT)\s*)?\d{1,2}(?:\s*[.):]\s*(?=\D|$)|\s?,\s+(?=[A-ZÄÖÜ]))/, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
     t = t.replace(nr, '').replace(/^schritt\s*\d+$/i, '').replace(/^[•*·▪●–—-]\s+/, () => { p = null; return ''; });
     if (neu || !ab.length || p == null || (l.p !== p && /[.!?:]"?$/.test(ab[ab.length - 1].t))) ab.push({t: '', nr: neu});
     p = l.p == null ? '' : l.p;

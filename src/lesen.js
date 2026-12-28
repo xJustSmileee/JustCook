@@ -123,7 +123,7 @@ function zerlegen(z) {
     if (K_ZUB.test(t)) { t = t.replace(K_ZUB, '').replace(/^\W+/, ''); if (!t) continue; }
     if (K_ENDE.test(t)) break;
     if (l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(t)) continue;
-    const nr = /^(?:schritt\s*)?\d{1,2}\s*[.):]\s*(?=\D|$)/i, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
+    const nr = /^(?:(?:schritt|Schritt|SCHRITT)\s*)?\d{1,2}(?:\s*[.):]\s*(?=\D|$)|\s?,\s+(?=[A-ZÄÖÜ]))/, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
     t = t.replace(nr, '').replace(/^schritt\s*\d+$/i, '').replace(/^[•*·▪●–—-]\s+/, () => { p = null; return ''; });
     if (neu || !ab.length || p == null || (l.p !== p && /[.!?:]"?$/.test(ab[ab.length - 1].t))) ab.push({t: '', nr: neu});
     p = l.p == null ? '' : l.p;
