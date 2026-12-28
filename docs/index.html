@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.5">
+<meta name="app-version" content="1.6">
 <meta name="app-native" content="1">
 <meta name="theme-color" content="#140b05">
 <title>JustCook</title>
@@ -147,6 +147,9 @@ textarea{resize:vertical;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translate(-50%,20px);z-index:10;border-radius:22px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:88vw;font-weight:600}
 #toast.an{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#f-lesen .btn.full{margin-bottom:0}
+details summary{padding:12px 0 4px;color:var(--accent2);font-weight:600;cursor:pointer}details img{display:block;width:100%;border-radius:12px;margin-top:8px}
+.form.les .f-m:placeholder-shown{border:2px dashed var(--accent)}
 /* Nur Web-App: iPhone-Balken unten vermeiden (wie JustBaby und JustMusic) */
 html,body,#app,#ov{height:100dvh}
 #app,#ov{bottom:auto}
@@ -948,6 +951,269 @@ REZEPTE.forEach(r => {
   if (!hat('pfeffer') && /Pfeffer|pfeffern/.test(s)) r.ing.push({i: 'pfeffer', m: 0, e: '', o: true});
 });
 
+/* ---------- Rezept vom Foto lesen (läuft ganz auf dem Gerät, das Foto wird nirgends hochgeladen) ---------- */
+const BRUCH = {'½': .5, '¼': .25, '¾': .75, '⅓': .33, '⅔': .67, '⅛': .125};
+const EINHEITEN = {
+  g: 'g gr gramm', kg: 'kg kilo kilogramm', ml: 'ml mi milliliter', cl: 'cl', l: 'l liter', EL: 'el esslöffel essl eßlöffel', TL: 'tl teelöffel teel', Prise: 'prise prisen', 'Stück': 'stück stk st stücke', Dose: 'dose dosen',
+  'Päckchen': 'päckchen pck pckg pkt pk päck packung packungen paket pkg tütchen tüte beutel', Zehe: 'zehe zehen', Handvoll: 'handvoll', Bund: 'bund bd', Becher: 'becher', Tasse: 'tasse tassen', Scheibe: 'scheibe scheiben', 'Würfel': 'würfel', Msp: 'msp messerspitze', Glas: 'glas gläser', Zweig: 'zweig zweige stiel stiele', Blatt: 'blatt', Spritzer: 'spritzer', Schuss: 'schuss'
+};
+const EINHEIT = {}; for (const [k, w] of Object.entries(EINHEITEN)) w.split(' ').forEach(x => EINHEIT[x] = k);
+// Andere Namen für bekannte Zutaten. Alles, was hier nicht eindeutig passt, bleibt so stehen, wie es im Rezept steht.
+const AUCH = {
+  mehl: 'weizenmehl|mehl type 405|mehl typ 405|weizenmehl type 405|weizenmehl typ 405', ei: 'ei|hühnerei|hühnereier', brauner: 'brauner rohrzucker|rohrzucker|braunen zucker', zucker: 'weißer zucker|feiner zucker|kristallzucker', puderzucker: 'staubzucker', vanillezucker: 'vanillinzucker|bourbon-vanillezucker',
+  staerke: 'stärke|maisstärke', kakao: 'kakao|kakaopulver', trockenhefe: 'trockenbackhefe', oel: 'sonnenblumenöl|rapsöl|pflanzenöl|neutrales öl|speiseöl', bruehe: 'brühe|gemüsebrühe pulver', mayo: 'mayo', sojasosse: 'sojasauce', butter: 'süßrahmbutter', sahne: 'schlagsahne|süße sahne|schlagobers', joghurt: 'joghurt|jogurt', quark: 'quark|speisequark', reibekaese: 'geriebener gouda|geriebener emmentaler|reibekäse|käse gerieben', parmesan: 'parmesan', margarine: 'margarine', hafermilch: 'hafermilch|sojadrink|haferdrink|mandelmilch|sojamilch',
+  kartoffel: 'kartoffel', zwiebel: 'zwiebel', knoblauch: 'knoblauchzehe|knoblauchzehen', tomate: 'tomate', karotte: 'karotte|möhre|möhren', gurke: 'gurke', champignons: 'champignon', erbsen: 'erbsen|tk-erbsen', lauch: 'porree', banane: 'banane', apfel: 'apfel', zitrone: 'zitrone', reis: 'langkornreis', griess: 'grieß', haferflocken: 'zarte haferflocken|kernige haferflocken', linsen: 'linsen rot', kichererbsen: 'kichererbsen', kidneybohnen: 'kidneybohnen', mais: 'mais', dosentomaten: 'gehackte tomaten|stückige tomaten', passata: 'passata', thunfisch: 'thunfisch', schoki: 'zartbitterkuvertüre|zartbitter-schokolade', mandeln: 'mandeln gemahlen', haselnuesse: 'haselnüsse', mandelnganz: 'mandeln', toast: 'toast', hack: 'rinderhackfleisch|gemischtes hackfleisch|hackfleisch gemischt|rinderhack', haehnchen: 'hähnchenbrustfilet|hähnchenbrüste', schinken: 'schinken', speck: 'speck gewürfelt', muskat: 'muskat', sprudel: 'mineralwasser|sprudel|mineralwasser mit kohlensäure', kuerbis: 'hokkaido|hokkaidokürbis', paprikapulver: 'paprikapulver edelsüß|paprika edelsüß', curry: 'curry', chili: 'chili', wasser: 'warmes wasser|lauwarmes wasser|kaltes wasser'
+};
+const NAMEN = {};
+Object.values(ZUTATEN).forEach(z => { NAMEN[z.n.toLowerCase()] = z.id; NAMEN[z.n.toLowerCase().replace(/\s*\(.*\)/, '')] = z.id; });
+for (const [id, w] of Object.entries(AUCH)) w.split('|').forEach(x => NAMEN[x] = id);
+const EGAL = /(^|\s)(weiche[rs]?|geschmolzene[rs]?|zerlassene[rs]?|rote[rn]?|gelbe[rn]?|grüne[rn]?|kalte[rs]?|zimmerwarme[rs]?|flüssige[rs]?|große[rsn]?|kleine[rsn]?|mittelgroße[rsn]?|frische[rsn]?|reife[rsn]?|etwas|gestrichene[rn]?|gehäufte[rn]?|bio|m|l)(?=\s|$)/gi;
+const WUNSCH = /\(?\b(optional|nach wunsch|nach belieben|nach geschmack|wer mag|evtl\.?|eventuell)(?![a-zäöüß])\)?/i;
+
+function zutatName(roh) {
+  const n = roh.replace(/\s+/g, ' ').replace(/^[\s.,;:•*·°_–—-]+|[\s.,;:•*·_–—-]+$/g, '').trim();
+  const k = n.toLowerCase(), ohne = k.replace(/\s*\([^)]*\)?/g, '').replace(/\s*,.*$/, '').trim();
+  for (const v of [k, k.replace(/,\s*/g, ' '), ohne, ohne.replace(EGAL, ' ').replace(/\s+/g, ' ').trim()]) if (Object.hasOwn(NAMEN, v)) return zut(NAMEN[v]).n;
+  const e = D.zut.find(z => z.n.toLowerCase() === k); if (e) return e.n;
+  return n.slice(0, 60);
+}
+const ZAHLWORT = '(?:\\d+\\s*[/⁄]\\s*\\d+|\\d+\\s+\\d\\s*[/⁄]\\s*\\d|\\d+(?:[.,]\\d+)?\\s*[½¼¾⅓⅔⅛]?|[½¼¾⅓⅔⅛])';
+const MENGE = new RegExp(`^(?:ca\\.?|etwa|circa)?\\s*(${ZAHLWORT})(?:\\s*(?:-|–|—|bis)\\s*(${ZAHLWORT}))?\\s*`, 'i');
+function wert(s) {
+  s = s.trim(); let m;
+  if ((m = s.match(/^(\d+)\s+(\d)\s*[/⁄]\s*(\d)$/))) return +m[1] + m[2] / m[3];
+  if ((m = s.match(/^(\d+)\s*[/⁄]\s*(\d+)$/))) return +m[2] ? m[1] / m[2] : 0;
+  const b = BRUCH[s.slice(-1)] || 0, z = b ? s.slice(0, -1) : s;
+  return (z.trim() ? parseFloat(z.replace(/^(\d{1,3})\.(\d{3})$/, '$1$2').replace(',', '.')) : 0) + b;
+}
+const einheit = w => EINHEIT[w.toLowerCase().replace(/\.$/, '')] || '';
+/** „200 g weiche Butter“ -> {n, m, e, o}, ohne Mengenangabe ist m = 0 */
+function zutatZeile(roh) {
+  let t = roh.replace(/^[\s•*+·°▪■□○●◦>»«_~|–—-]+(?=\S)/, '').replace(/^(?:e|o|©|®|¢)\s+(?=\d)/, '').trim(), o = false;
+  if (WUNSCH.test(t)) { o = true; t = t.replace(WUNSCH, '').trim(); }
+  // Typische Lesefehler: „200 9 Mehl“ = g, „2 EI Zucker“ = EL, „1 TI“ = TL
+  t = t.replace(/^([1-9])([1-3])\s*\/\s*([2-8])(?=\s)/, '$1 $2/$3'); // „11/2“ ist fast immer 1 1/2
+  t = t.replace(/^(\d{2,4})\s+[9q]\s+(?=[A-ZÄÖÜa-zäöü])/, '$1 g ').replace(/^([\d,½¼¾/ -]+)\s*E[I1l|]\s+(?=[A-ZÄÖÜa-zäöü])/, '$1 EL ').replace(/^([\d,½¼¾/ -]+)\s*(?:T[I1l|]|IL)\s+(?=[A-ZÄÖÜa-zäöü])/, '$1 TL ');
+  t = t.replace(/^(\d)\s?[14I|]\s+(?=(?:\S+\s)?\S*(?:wasser|milch|brühe|fond|sahne|saft|wein)\b)/i, '$1 l '); // „1 l Brühe“ wird oft als „11“ gelesen
+  let m = 0, e = '', r = t.match(MENGE);
+  if (r) {
+    m = wert(r[2] || r[1]); t = t.slice(r[0].length);
+    const w = t.match(/^([A-Za-zÄÖÜäöüß]+\.?)(?=\s|$)/);
+    if (w && einheit(w[1])) { e = einheit(w[1]); t = t.slice(w[0].length); }
+  } else if ((r = t.match(new RegExp(`^(.*?[a-zäöüß)])[\\s:.…]+(${ZAHLWORT})\\s*([A-Za-zÄÖÜäöüß]+\\.?)?$`))) && (!r[3] || einheit(r[3]))) { m = wert(r[2]); e = r[3] ? einheit(r[3]) : ''; t = r[1]; }
+  else { const w = t.match(/^(?:eine?|1)?\s*(Prise|Handvoll|Bund|Msp\.?|Messerspitze|Schuss|Spritzer)\s+/i); if (w) { m = 1; e = einheit(w[1]); t = t.slice(w[0].length); } }
+  if (/^knoblauchzehen?\b/i.test(t.trim())) e = e || 'Zehe';
+  if (/^(etwas|n\.\s?b\.)\s/i.test(t)) t = t.replace(/^\S+\s/, '');
+  const n = zutatName(t.replace(/^(?:von|vom)\s/i, ''));
+  return {n, m: isFinite(m) ? Math.round(m * 1000) / 1000 : 0, e: m ? e : '', o};
+}
+/** Mehrere Zutaten in einer Zeile trennen */
+function zutatTeile(t) {
+  const l = t.split(/[,;]\s+(?=(?:ca\.?\s*)?[\d½¼¾⅓⅔])|\s+[•·▪●]\s+/).flatMap(s => /^\W*[\d½¼¾⅓⅔]/.test(s) && !/[(]|\b(à|je|ca\.?|oder|bis)\s*\d/i.test(s) ? s.split(/(?<=[a-zäöüß])\s+(?=[\d½¼¾⅓⅔]+(?:[.,/]\d+)?\s*(?:g|kg|ml|l|EL|TL|Prisen?|Pck\.?|Päckchen|Dosen?)\s+[A-ZÄÖÜa-zäöü])/) : [s]);
+  return l.flatMap(s => { const p = s.split(/\s*,\s*|\s+und\s+|\s*&\s*/); return p.length > 1 && !/\d/.test(s) && p.every(x => Object.hasOwn(NAMEN, zutatName(x).toLowerCase())) ? p : [s]; });
+}
+const K_ZUT = /^\W*(?:die\s+)?(zutaten(?:liste)?|du brauchst|das brauchst du|man nehme|einkaufsliste)\b/i;
+const K_ZUB = /^\W*(?:die\s+)?(zubereitung(?!szeit)|anleitung|so geht'?s?|so wird'?s? gemacht|arbeitsschritte|zubereiten|schritte|schritt für schritt|und so geht)(?![a-zäöüß])/i;
+const K_ENDE = /^\W*(nährwerte?|pro portion|pro stück|kalorien|kcal|energie|tipps?\s*:?$|guten appetit)/i;
+const UNTER = /^(?:für\s+(?:den|die|das|dem)\s.*|(?:teig|belag|füllung|glasur|guss|deko|verzierung|außerdem|soße|sauce|creme|streusel|topping|boden)\s*:?|.*:)$/i;
+const ZEITWORT = /(zeit|dauer|vorbereitung|gesamt|backen|kochen|arbeits|ruhe|min\b|minuten|std\b|stunden?)/i;
+const minuten = t => { let s = 0; for (const m of t.matchAll(/(\d+(?:[.,]\d+)?)\s*(?:(?:-|–|bis)\s*(\d+)\s*)?(h\b|std\.?|stunden?|min\.?|minuten?|')/gi)) s += (+m[2] || parseFloat(m[1].replace(',', '.'))) * (/^(h|st)/i.test(m[3]) ? 60 : 1); return Math.round(s); };
+const PORT = /(\d+(?:[.,]\d+)?)\s*(?:(?:-|–|bis)\s*(\d+)\s*)?(portion(?:en)?|personen|pers\.?|stücke?|stk\.?|muffins|kekse|plätzchen|waffeln|pancakes|brötchen|gläser|kugeln|scheiben)(?![a-zäöüß])/i;
+
+const nurM = t => { const r = t.trim().match(MENGE); if (!r) return false; const s = t.trim().slice(r[0].length).trim(); return !s || !!einheit(s); };
+/** Zeilen vom Foto (mit Lage und Schriftgröße) in ein Rezept aufteilen */
+function zerlegen(z) {
+  z = z.map(l => ({...l, t: l.t.replace(/[|¦]/g, ' ').replace(/[“”„]/g, '"').replace(/\s+/g, ' ').trim()})).filter(l => /[a-zäöü]{2}|\d/i.test(l.t) && (l.c == null || l.c > 35));
+  // Steht die Menge in einer eigenen Spalte, gehört sie zum Namen rechts daneben
+  z.forEach(a => {
+    if (a.weg || a.y1 == null || !nurM(a.t)) return;
+    const my = (a.y0 + a.y1) / 2, b = z.filter(b => b !== a && !b.weg && b.s === a.s && (b.x0 >= a.x1 - 5 || b.x1 <= a.x0 + 5) && my > b.y0 && my < b.y1 && !MENGE.test(b.t)).sort((p, q) => Math.abs(p.x0 - a.x1) - Math.abs(q.x0 - a.x1))[0];
+    if (b) { b.t = a.t + ' ' + b.t; b.x0 = Math.min(a.x0, b.x0); b.y0 = Math.min(a.y0, b.y0); a.weg = true; }
+  });
+  z = z.filter(l => !l.weg);
+  const r = {n: '', txt: '', g: '', k: 'k', min: 0, por: 0, einh: '', ing: [], st: []};
+  const alles = z.map(l => l.t).join('\n');
+  // Abschnitte finden
+  let iz = z.findIndex(l => K_ZUT.test(l.t)), ib = z.findIndex(l => K_ZUB.test(l.t));
+  const echt = l => { const x = zutatZeile(l.t); return x.m > 0 && !!x.n && l.t.length < 60 && !/[.!]$/.test(l.t) && !(ZEITWORT.test(l.t) && minuten(l.t)) && !PORT.test(l.t) && !/^\d+\s*[.)]/.test(l.t); };
+  let kopf, zt, sch;
+  if (iz >= 0 && ib >= 0 && ib < iz) { kopf = z.slice(0, ib); sch = z.slice(ib, iz); zt = z.slice(iz); }
+  else {
+    const a = iz >= 0 ? iz : z.findIndex(echt);
+    let b = ib;
+    if (b < 0) { b = z.length; if (a >= 0) { let j = -1; z.forEach((l, i) => { if (i >= a && echt(l)) j = i; }); b = j + 1; while (b < z.length && j >= 0 && z[b].t.length < 28 && !/[.!]$/.test(z[b].t) && !/^\d+\s*[.)]/.test(z[b].t)) b++; } }
+    kopf = z.slice(0, a >= 0 ? a : ib >= 0 ? ib : 1); zt = a >= 0 ? z.slice(a, b) : []; sch = z.slice(a >= 0 ? b : ib >= 0 ? ib : 1);
+  }
+  // Name: größte Schrift über den Zutaten
+  const meta = l => PORT.test(l.t) || (ZEITWORT.test(l.t) && minuten(l.t) > 0);
+  const kand = kopf.filter(l => !meta(l) && /[a-zäöü]{3}/i.test(l.t) && l.t.length < 70);
+  if (kand.length) {
+    const h = l => l.h || 1, g = kand.reduce((a, b) => h(b) > h(a) * 1.15 ? b : a), i = kand.indexOf(g), teile = [g.t];
+    for (let j = i + 1; j < kand.length && g.h && h(kand[j]) > g.h * .8 && teile.join(' ').length < 50; j++) teile.push(kand[j].t);
+    r.n = teile.join(' ').replace(/-\s(?=[a-zäöü])/g, '').replace(/^[^\wÄÖÜäöü]+|[^\wÄÖÜäöüß)!?]+$/g, '').slice(0, 80);
+    if (r.n.length > 4 && r.n === r.n.toUpperCase()) r.n = r.n.toLowerCase().replace(/(^|[\s-])(\S)/g, (_, a, b) => a + b.toUpperCase()).replace(/\s(Mit|Und|Ohne|Vom|Von|Im|In|Aus|Nach|Der|Die|Das|Zum|Für)(?=\s)/g, x => x.toLowerCase());
+  }
+  // Portionen und Zeit
+  const mz = kopf.concat(zt.filter(l => meta(l)), sch.filter(l => l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(l.t)));
+  const pl = mz.map(l => l.t.match(PORT)).find(Boolean);
+  if (pl) { r.por = parseFloat((pl[2] || pl[1]).replace(',', '.')); r.einh = /^(port|pers)/i.test(pl[3]) ? 'Portionen' : /^st/i.test(pl[3]) ? 'Stück' : pl[3][0].toUpperCase() + pl[3].slice(1); }
+  const zl = [...new Set(mz.filter(l => ZEITWORT.test(l.t) && minuten(l.t)).map(l => l.t))], ge = zl.find(t => /gesamt/i.test(t));
+  r.min = ge ? minuten(ge.slice(ge.search(/gesamt/i))) : zl.reduce((s, t) => s + minuten(t), 0);
+  // Zutaten
+  zt.forEach((l, i) => {
+    let t = l.t;
+    if (!i && K_ZUT.test(t)) { t = t.replace(K_ZUT, '').replace(/^\W*(für\s.*)?/i, '').trim(); if (!t || PORT.test(t)) return; }
+    if (K_ENDE.test(t)) return;
+    if (meta(l) || UNTER.test(t)) return;
+    const v = r.ing[r.ing.length - 1];
+    if (v && (/^\(/.test(t) || (/^[a-zäöü]/.test(t) && !/^(etwas|eine?|einige|wenig)\s/.test(t) && !MENGE.test(t) && !einheit(t.split(' ')[0])))) { v.roh += ' ' + t; Object.assign(v, zutatZeile(v.roh)); return; }
+    zutatTeile(t).forEach(s => { const x = zutatZeile(s); if (/[a-zäöüß]{2}/i.test(x.n)) r.ing.push({...x, roh: s}); });
+  });
+  // Schritte: nummeriert, sonst nach Absätzen
+  const ab = []; let p = null;
+  for (const l of sch) {
+    let t = l.t;
+    if (K_ZUB.test(t)) { t = t.replace(K_ZUB, '').replace(/^\W+/, ''); if (!t) continue; }
+    if (K_ENDE.test(t)) break;
+    if (l.t.length < 45 && meta(l) && /zeit|portion|person|ergibt|gesamt/i.test(t)) continue;
+    const nr = /^(?:schritt\s*)?\d{1,2}\s*[.):]\s*(?=\D|$)/i, neu = nr.test(t) || /^schritt\s*\d+$/i.test(t);
+    t = t.replace(nr, '').replace(/^schritt\s*\d+$/i, '').replace(/^[•*·▪●–—-]\s+/, () => { p = null; return ''; });
+    if (neu || !ab.length || p == null || (l.p !== p && /[.!?:]"?$/.test(ab[ab.length - 1].t))) ab.push({t: '', nr: neu});
+    p = l.p == null ? '' : l.p;
+    const a = ab[ab.length - 1]; a.t = !a.t ? t : /[a-zäöüß]-$/.test(a.t) && /^[a-zäöü]/.test(t) ? a.t.slice(0, -1) + t : a.t + (t ? ' ' + t : '');
+  }
+  const num = ab.some(a => a.nr);
+  r.st = ab.flatMap(a => {
+    if (num || a.t.length < 260) return [a.t];
+    const s = a.t.split(/(?<=[a-zäöüß)]{2}[.!])\s+(?=[A-ZÄÖÜ])/), l = []; // lange Absätze in kleine Schritte teilen
+    s.forEach(x => { if (l.length && l[l.length - 1].length < 90) l[l.length - 1] += ' ' + x; else l.push(x); }); return l;
+  }).map(s => s.trim()).filter(s => /[a-zäöü]{3}/i.test(s));
+  const back = /\b(back(?:en|ofen|blech|form|papier)|ofen|vorheizen|umluft)/i.test(alles); r.k = back ? 'b' : 'k';
+  const nn = r.n.toLowerCase(), pass = Object.values(GERICHTE).find(g => g.n.split(/\s*&\s*/).some(w => nn.includes(w.toLowerCase()) || (w.length > 5 && nn.includes(w.toLowerCase().replace(/(en|n|s)$/, '')))));
+  r.g = pass ? pass.n : r.n;
+  r.ing = r.ing.slice(0, 60).map(({roh, ...x}) => x);
+  return r;
+}
+
+/* ---------- Texterkennung ---------- */
+let ocrDa = null;
+function ocrLaden() {
+  const s = u => new Promise((ok, nein) => { const e = document.createElement('script'); e.src = u; e.onload = ok; e.onerror = () => { e.remove(); nein(new Error('laden')); }; document.head.append(e); });
+  return ocrDa || (ocrDa = Promise.all(['leser', 'kern', 'deutsch'].map(n => s('ocr/' + n + '.js'))).catch(e => { ocrDa = null; throw e; }));
+}
+/** Schatten ausgleichen und auf eine gut lesbare Größe bringen */
+function fotoVorbereiten(datei) {
+  return new Promise((ok, nein) => {
+    const b = new Image(), u = URL.createObjectURL(datei);
+    b.onerror = () => { URL.revokeObjectURL(u); nein(new Error('bild')); };
+    b.onload = () => {
+      const f = Math.min(2, 2600 / Math.max(b.width, b.height)), w = Math.round(b.width * f), h = Math.round(b.height * f);
+      const lein = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', {willReadFrequently: true}); x.imageSmoothingQuality = 'high'; return [c, x]; };
+      const [c, x] = lein(w, h); x.drawImage(b, 0, 0, w, h);
+      const [kl, kx] = lein(Math.min(900, w), Math.round(h * Math.min(900, w) / w)); kx.drawImage(c, 0, 0, kl.width, kl.height);
+      const klein = kl.toDataURL('image/jpeg', .75);
+      const gw = Math.max(8, Math.round(w / 50)), gh = Math.max(8, Math.round(h / 50)), n = w * h;
+      const bild = x.getImageData(0, 0, w, h), d = bild.data, g = new Uint8ClampedArray(n);
+      let sum = 0; for (let i = 0; i < n; i++) sum += g[i] = d[i * 4] * .3 + d[i * 4 + 1] * .59 + d[i * 4 + 2] * .11;
+      if (sum / n < 100) for (let i = 0; i < n; i++) g[i] = 255 - g[i]; // helle Schrift auf dunklem Grund
+      // Papierhelligkeit je Feld = fast hellster Wert, danach weich dazwischen
+      const hell = new Float32Array(gw * gh), zahl = new Uint32Array(256);
+      for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+        zahl.fill(0); let k = 0;
+        for (let yy = Math.floor(gy * h / gh), ye = Math.floor((gy + 1) * h / gh); yy < ye; yy += 2) for (let xx = Math.floor(gx * w / gw), xe = Math.floor((gx + 1) * w / gw); xx < xe; xx += 2) { zahl[g[yy * w + xx]]++; k++; }
+        let r = k * .15, v = 255; while (v > 0 && (r -= zahl[v]) > 0) v--; hell[gy * gw + gx] = Math.max(v, 40);
+      }
+      for (let yy = 0; yy < h; yy++) {
+        const fy = Math.min(gh - 1, Math.max(0, (yy + .5) * gh / h - .5)), y0 = Math.floor(fy), y1 = Math.min(gh - 1, y0 + 1), ay = fy - y0;
+        for (let xx = 0; xx < w; xx++) {
+          const fx = Math.min(gw - 1, Math.max(0, (xx + .5) * gw / w - .5)), x0 = Math.floor(fx), x1 = Math.min(gw - 1, x0 + 1), ax = fx - x0, i = yy * w + xx;
+          const hg = (hell[y0 * gw + x0] * (1 - ax) + hell[y0 * gw + x1] * ax) * (1 - ay) + (hell[y1 * gw + x0] * (1 - ax) + hell[y1 * gw + x1] * ax) * ay;
+          const v = Math.min(255, g[i] * 245 / hg); d[i * 4] = d[i * 4 + 1] = d[i * 4 + 2] = v; d[i * 4 + 3] = 255;
+        }
+      }
+      x.putImageData(bild, 0, 0); URL.revokeObjectURL(u); ok({c, klein});
+    };
+    b.src = u;
+  });
+}
+/** Sucht einen senkrechten Leerraum, der Spalten trennt: {x, y0, y1} oder null */
+function spalte(z) {
+  const h = z.map(l => l.h).sort((a, b) => a - b)[z.length >> 1] || 1, l = z.filter(l => l.c > 35).sort((a, b) => a.y0 - b.y0);
+  const luecken = l.map(a => a.w.slice(1).map((w, i) => [a.w[i].x1, w.x0]).filter(g => g[1] - g[0] > h * 1.4));
+  let best = null;
+  for (const g of luecken.flat()) for (const x of [g[0] + h * .5, (g[0] + g[1]) / 2, g[1] - h * .5]) {
+    const da = luecken.map(q => q.some(p => p[0] < x && p[1] > x)), n = da.filter(Boolean).length;
+    if (n < 3 || (best && n <= best.n)) continue;
+    const quer = a => a.w.some(w => w.x0 < x && w.x1 > x) || (a.x0 < x && a.x1 > x);
+    let i = da.indexOf(true), j = da.lastIndexOf(true); const drin = l.slice(i, j + 1);
+    if (drin.filter((a, k) => !da[i + k] && quer(a)).length > drin.length * .15) continue;
+    while (i > 0 && !quer(l[i - 1]) && l[i].y0 - l[i - 1].y1 < h * 2) i--;
+    while (j < l.length - 1 && !quer(l[j + 1])) j++;
+    const s = l.slice(i, j + 1);
+    best = {n, x, y0: Math.max(0, Math.min(...s.map(a => a.y0)) - h * .4), y1: Math.max(...s.map(a => a.y1)) + h * .4};
+  }
+  return best;
+}
+/** Liest ein oder mehrere Fotos und gibt {r: Rezept, bilder} zurück */
+async function fotosLesen(dateien, stand) {
+  stand(0);
+  await ocrLaden();
+  const blob = URL.createObjectURL(new Blob(['self.fetch=async()=>({ok:true,arrayBuffer:async()=>Uint8Array.from(atob("', OCR_DEUTSCH, '"),c=>c.charCodeAt(0)).buffer});\n', OCR_KERN], {type: 'text/javascript'})), z = [], bilder = [];
+  let nr = 0, teil = 0, w = null;
+  try {
+    // Die Sprachdaten stecken im Arbeitsprogramm selbst, „fetch“ gibt dort nur sie zurück. So geht nichts ins Internet.
+    let kaputt; const fehler = new Promise((_, n) => { kaputt = n; setTimeout(() => n(new Error('start')), 60000); }); fehler.catch(() => {});
+    w = await Promise.race([Tesseract.createWorker('deu', 1, {errorHandler: () => kaputt(new Error('start')), workerPath: blob, workerBlobURL: false, corePath: 'kern.js', cacheMethod: 'none', logger: m => { if (m.status === 'recognizing text') stand((nr + 1 - .5 ** teil * (1 - m.progress / 2)) / dateien.length); }}), fehler]);
+    for (const d of dateien) {
+      const {c, klein} = await fotoVorbereiten(d); bilder.push(klein);
+      const lies = async (art, wo) => {
+        await w.setParameters({tessedit_pageseg_mode: art});
+        const {data} = await w.recognize(c, {rotateAuto: true, ...(wo ? {rectangle: wo} : {})}, {text: true, blocks: true});
+        teil++;
+        return (data.blocks || []).flatMap((b, bi) => b.paragraphs.flatMap((p, pi) => p.lines.map(l => ({t: l.text, c: l.confidence, s: nr, p: [nr, teil, bi, pi].join('-'), h: l.bbox.y1 - l.bbox.y0, ...l.bbox, w: l.words.map(w => w.bbox)}))));
+      };
+      const mengen = q => q.filter(l => zutatZeile(l.t).m > 0 && l.t.length < 60).length;
+      teil = 0; let q = await lies('3');
+      if (mengen(q) < 3) { const q2 = await lies('6'); if (mengen(q2) > mengen(q)) q = q2; } // allein stehende Mengen übersieht die erste Leseart
+      const sp = spalte(q);
+      if (sp) { // jede Spalte für sich lesen, sonst laufen die Zeilen ineinander
+        const top = Math.round(sp.y0), height = Math.min(c.height, Math.round(sp.y1)) - top, x = Math.round(sp.x);
+        let li = await lies('6', {left: 0, top, width: x, height}), re = await lies('6', {left: x, top, width: c.width - x, height});
+        const m = l => (l.y0 + l.y1) / 2, gut = q => q.filter(l => nurM(l.t)).length;
+        if (gut(li) > 1 && li.every(l => l.t.trim().length < 14)) li = li.map(l => { // reine Mengenspalte: Unlesbares aus der gemeinsamen Zeile nehmen
+          if (nurM(l.t)) return l;
+          const g = q.find(o => m(o) > l.y0 && m(o) < l.y1 && o.x1 > x), t = g && g.t.trim().match(MENGE), e = t && g.t.trim().slice(t[0].length).match(/^[a-zäöüß]+/i);
+          return t ? {...l, c: 90, t: t[0] + (e && einheit(e[0]) ? e[0] : '')} : l;
+        });
+        if (li.length && re.length) q = q.filter(l => m(l) < sp.y0).concat(li, re, q.filter(l => m(l) > sp.y1));
+      }
+      z.push(...q);
+      c.width = c.height = 0; nr++;
+    }
+  } finally { if (w) w.terminate(); URL.revokeObjectURL(blob); }
+  return {r: zerlegen(z), z, bilder};
+}
+let leseNr = 0;
+async function rezeptVomFoto(dateien) {
+  const ich = ++leseNr, meins = F, k = $('#f-lesen'); if (!k) return;
+  const da = () => ich === leseNr && F === meins && $('#f-lesen');
+  k.innerHTML = `<p id="les-t">Ich lese das Rezept …</p><div class="ndtrack"><i id="les-b" style="width:3%"></i></div><p class="info">Das dauert meistens unter einer Minute. Bitte lass JustCook so lange offen.</p>`;
+  if (N && N.wach) N.wach(true);
+  try {
+    const {r, bilder} = await fotosLesen(dateien, p => { const b = $('#les-b'); if (da() && b) b.style.width = Math.max(3, Math.round(p * 100)) + '%'; });
+    if (!da()) return;
+    if (!r.ing.length && r.st.join('').length < 40) throw new Error('leer');
+    const zeig = () => { formular({...r, les: true, por: r.por || 2, einh: r.einh || 'Portionen', foto: F ? F.foto : ''}, true, null, bilder); if (N && N.wach) N.wach(false); };
+    if (formText() !== F.alt) { k.innerHTML = leseKnopf(); fragen('Eingaben ersetzen?', 'Du hast schon etwas eingetippt. Das gelesene Rezept ersetzt es.', 'Ersetzen', zeig); } else zeig();
+  } catch (e) {
+    console.warn('Rezept lesen: ' + (e && e.stack || e));
+    if (!da()) return;
+    k.innerHTML = leseKnopf();
+    melden(e.message === 'laden' ? (N ? 'Dafür brauchst du einmal die neue JustCook-APK.' : 'Beim ersten Mal brauchst du dafür Internet.') : e.message === 'bild' ? 'Dieses Bild kann ich nicht öffnen.' : e.message === 'leer' ? 'Ich konnte kein Rezept erkennen. Versuch ein helleres, gerades Foto.' : 'Das Lesen hat auf diesem Gerät nicht geklappt.');
+  } finally { if (ich === leseNr && N && N.wach) N.wach(false); }
+}
+const leseKnopf = () => `<label class="btn full">${ic('foto')}Rezept vom Foto lesen<input type="file" id="f-les" accept="image/*" multiple hidden></label><p class="info">Für gedruckte Rezepte und Bildschirmfotos. Mehrere Seiten kannst du zusammen auswählen.</p>`;
+
 const N = window.JustCookNative || null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
@@ -1172,22 +1438,22 @@ let F = null;
 const EINH = ['', 'g', 'kg', 'ml', 'l', 'EL', 'TL', 'Prise', 'Stück', 'Dose', 'Päckchen', 'Zehe', 'Handvoll'];
 const ingZeile = x => {
   const e = x ? x.e : 'g';
-  return `<div class="inz"><input class="f-n" list="zl" placeholder="Zutat" aria-label="Zutat" value="${x ? esc(zut(x.i).n) : ''}" maxlength="60"><input class="f-m" inputmode="decimal" placeholder="Menge" aria-label="Menge" value="${x && x.m ? String(x.m).replace('.', ',') : ''}"><select class="f-e" aria-label="Einheit">${(EINH.includes(e) ? EINH : EINH.concat(e)).map(v => `<option value="${esc(v)}" ${v === e ? 'selected' : ''}>${esc(v) || '–'}</option>`).join('')}</select><label class="f-o"><input type="checkbox" ${x && x.o ? 'checked' : ''}>nach Wunsch</label><button data-a="inzweg" aria-label="Zutat entfernen">${ic('x')}</button></div>`;
+  return `<div class="inz"><input class="f-n" list="zl" placeholder="Zutat" aria-label="Zutat" value="${x ? esc(x.n || zut(x.i).n) : ''}" maxlength="60"><input class="f-m" inputmode="decimal" placeholder="Menge" aria-label="Menge" value="${x && x.m ? String(x.m).replace('.', ',') : ''}"><select class="f-e" aria-label="Einheit">${(EINH.includes(e) ? EINH : EINH.concat(e)).map(v => `<option value="${esc(v)}" ${v === e ? 'selected' : ''}>${esc(v) || '–'}</option>`).join('')}</select><label class="f-o"><input type="checkbox" ${x && x.o ? 'checked' : ''}>nach Wunsch</label><button data-a="inzweg" aria-label="Zutat entfernen">${ic('x')}</button></div>`;
 };
-function formular(r, neu, zu) {
+function formular(r, neu, zu, bilder) {
   F = {id: r && !neu ? r.id : null, foto: r ? r.foto || '' : '', alt: ''};
-  const g = r ? gericht(r).n : zu || '', k = r ? r.k : 'k';
+  const g = r ? r.les ? r.g : gericht(r).n : zu || '', k = r ? r.k : 'k';
   fenster(`<div class="hd"><h2>${F.id ? 'Rezept bearbeiten' : 'Neues Rezept'}</h2><button class="hbtn" data-a="ovzu" aria-label="Schließen">${ic('x')}</button></div>
-  <div class="form"><label>Name<input id="f-name" maxlength="80" value="${r ? esc(r.n) + (neu ? ' (meine Version)' : '') : ''}" placeholder="z. B. Omas Pancakes"></label>
+  <div class="form${r && r.les ? ' les' : ''}">${r && r.les ? `<div class="card"><h3>Fertig gelesen</h3><p>Bitte prüfe kurz alles, vor allem die Mengen. Wo keine Menge erkannt wurde, ist das Feld umrandet. Dann tippe unten auf „Rezept speichern“.</p><details><summary>Foto zum Vergleichen</summary>${bilder.map(b => `<img src="${b}" alt="Foto vom Rezept">`).join('')}</details></div>` : !r ? `<div id="f-lesen">${leseKnopf()}</div>` : ''}<label>Name<input id="f-name" maxlength="80" value="${r ? esc(r.n) + (neu && !r.les ? ' (meine Version)' : '') : ''}" placeholder="z. B. Omas Pancakes"></label>
   <label>Gehört zu <small>Rezepte mit gleichem Gericht stehen zusammen</small><input id="f-ger" list="gl" maxlength="60" value="${esc(g)}" placeholder="z. B. Pancakes"></label>
   <div class="kind">${[['k', 'Kochen'], ['b', 'Backen'], ['kb', 'Beides']].map(([v, n]) => `<button class="chip ${k === v ? 'on' : ''}" data-a="fk" data-v="${v}">${n}</button>`).join('')}</div>
   <div class="drei"><label>Minuten<input id="f-min" inputmode="numeric" value="${r && r.min || ''}" placeholder="30"></label><label>Menge<input id="f-por" inputmode="decimal" value="${r ? String(r.por).replace('.', ',') : '2'}"></label><label>Einheit<input id="f-einh" maxlength="20" value="${r ? esc(r.einh) : 'Portionen'}"></label></div>
-  <div class="fotoz"><span id="f-bild"></span><label class="btn sec">${ic('foto')}Foto wählen<input type="file" id="f-foto" accept="image/*" hidden></label><button class="link" data-a="fotoweg">Foto entfernen</button></div>
+  <div class="fotoz"><span id="f-bild"></span><label class="btn sec">${ic('foto')}Bild vom Essen<input type="file" id="f-foto" accept="image/*" hidden></label><button class="link" data-a="fotoweg">Bild entfernen</button></div>
   <h3>Zutaten</h3><div id="f-ing">${r ? r.ing.map(ingZeile).join('') : ingZeile() + ingZeile() + ingZeile()}</div><button class="btn sec full" data-a="inz">Zutat hinzufügen</button>
   <h3>Zubereitung</h3><textarea id="f-st" rows="7" aria-label="Zubereitung" placeholder="Jeder Schritt in eine neue Zeile">${r ? esc(r.st.join('\n')) : ''}</textarea>
   <button class="btn full" data-a="fspeichern">Rezept speichern</button></div>
   <datalist id="zl">${alleZut().map(z => `<option value="${esc(z.n)}">`).join('')}</datalist><datalist id="gl">${gerichte(alleRez()).map(x => `<option value="${esc(x.n)}">`).join('')}</datalist>`, 'voll', formZu);
-  fotoZeigen(); F.alt = formText();
+  fotoZeigen(); F.alt = r && r.les ? null : formText();
 }
 const formText = () => [...document.querySelectorAll('#ov input:not([type=file]),#ov textarea,#ov select')].map(e => e.type === 'checkbox' ? e.checked : e.value).join('|') + $('.kind .on').dataset.v + F.foto.length;
 function formZu() { if (formText() === F.alt) { F = null; schliessen(); } else fragen('Eingaben verwerfen?', 'Was du eingetippt hast, geht verloren.', 'Verwerfen', () => { F = null; schliessen(); }, 'Weiter schreiben'); }
@@ -1280,6 +1546,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const d = e.target.files && e.target.files[0]; if (!d) return;
   if (e.target.id === 'f-foto') fotoLesen(d);
+  if (e.target.id === 'f-les') rezeptVomFoto([...e.target.files].slice(0, 6));
   if (e.target.id === 'imp') d.text().then(t => {
     const n = pruefen(t); if (!n) return melden('Das ist keine JustCook-Sicherung.');
     fragen('Sicherung laden?', 'Deine jetzigen Zutaten, Favoriten und eigenen Rezepte werden ersetzt.', 'Laden', () => { const alt = D; D = n; if (!speichern()) { D = alt; return; } design(); zeigen(); melden('Sicherung geladen'); });

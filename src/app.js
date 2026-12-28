@@ -222,22 +222,22 @@ let F = null;
 const EINH = ['', 'g', 'kg', 'ml', 'l', 'EL', 'TL', 'Prise', 'Stück', 'Dose', 'Päckchen', 'Zehe', 'Handvoll'];
 const ingZeile = x => {
   const e = x ? x.e : 'g';
-  return `<div class="inz"><input class="f-n" list="zl" placeholder="Zutat" aria-label="Zutat" value="${x ? esc(zut(x.i).n) : ''}" maxlength="60"><input class="f-m" inputmode="decimal" placeholder="Menge" aria-label="Menge" value="${x && x.m ? String(x.m).replace('.', ',') : ''}"><select class="f-e" aria-label="Einheit">${(EINH.includes(e) ? EINH : EINH.concat(e)).map(v => `<option value="${esc(v)}" ${v === e ? 'selected' : ''}>${esc(v) || '–'}</option>`).join('')}</select><label class="f-o"><input type="checkbox" ${x && x.o ? 'checked' : ''}>nach Wunsch</label><button data-a="inzweg" aria-label="Zutat entfernen">${ic('x')}</button></div>`;
+  return `<div class="inz"><input class="f-n" list="zl" placeholder="Zutat" aria-label="Zutat" value="${x ? esc(x.n || zut(x.i).n) : ''}" maxlength="60"><input class="f-m" inputmode="decimal" placeholder="Menge" aria-label="Menge" value="${x && x.m ? String(x.m).replace('.', ',') : ''}"><select class="f-e" aria-label="Einheit">${(EINH.includes(e) ? EINH : EINH.concat(e)).map(v => `<option value="${esc(v)}" ${v === e ? 'selected' : ''}>${esc(v) || '–'}</option>`).join('')}</select><label class="f-o"><input type="checkbox" ${x && x.o ? 'checked' : ''}>nach Wunsch</label><button data-a="inzweg" aria-label="Zutat entfernen">${ic('x')}</button></div>`;
 };
-function formular(r, neu, zu) {
+function formular(r, neu, zu, bilder) {
   F = {id: r && !neu ? r.id : null, foto: r ? r.foto || '' : '', alt: ''};
-  const g = r ? gericht(r).n : zu || '', k = r ? r.k : 'k';
+  const g = r ? r.les ? r.g : gericht(r).n : zu || '', k = r ? r.k : 'k';
   fenster(`<div class="hd"><h2>${F.id ? 'Rezept bearbeiten' : 'Neues Rezept'}</h2><button class="hbtn" data-a="ovzu" aria-label="Schließen">${ic('x')}</button></div>
-  <div class="form"><label>Name<input id="f-name" maxlength="80" value="${r ? esc(r.n) + (neu ? ' (meine Version)' : '') : ''}" placeholder="z. B. Omas Pancakes"></label>
+  <div class="form${r && r.les ? ' les' : ''}">${r && r.les ? `<div class="card"><h3>Fertig gelesen</h3><p>Bitte prüfe kurz alles, vor allem die Mengen. Wo keine Menge erkannt wurde, ist das Feld umrandet. Dann tippe unten auf „Rezept speichern“.</p><details><summary>Foto zum Vergleichen</summary>${bilder.map(b => `<img src="${b}" alt="Foto vom Rezept">`).join('')}</details></div>` : !r ? `<div id="f-lesen">${leseKnopf()}</div>` : ''}<label>Name<input id="f-name" maxlength="80" value="${r ? esc(r.n) + (neu && !r.les ? ' (meine Version)' : '') : ''}" placeholder="z. B. Omas Pancakes"></label>
   <label>Gehört zu <small>Rezepte mit gleichem Gericht stehen zusammen</small><input id="f-ger" list="gl" maxlength="60" value="${esc(g)}" placeholder="z. B. Pancakes"></label>
   <div class="kind">${[['k', 'Kochen'], ['b', 'Backen'], ['kb', 'Beides']].map(([v, n]) => `<button class="chip ${k === v ? 'on' : ''}" data-a="fk" data-v="${v}">${n}</button>`).join('')}</div>
   <div class="drei"><label>Minuten<input id="f-min" inputmode="numeric" value="${r && r.min || ''}" placeholder="30"></label><label>Menge<input id="f-por" inputmode="decimal" value="${r ? String(r.por).replace('.', ',') : '2'}"></label><label>Einheit<input id="f-einh" maxlength="20" value="${r ? esc(r.einh) : 'Portionen'}"></label></div>
-  <div class="fotoz"><span id="f-bild"></span><label class="btn sec">${ic('foto')}Foto wählen<input type="file" id="f-foto" accept="image/*" hidden></label><button class="link" data-a="fotoweg">Foto entfernen</button></div>
+  <div class="fotoz"><span id="f-bild"></span><label class="btn sec">${ic('foto')}Bild vom Essen<input type="file" id="f-foto" accept="image/*" hidden></label><button class="link" data-a="fotoweg">Bild entfernen</button></div>
   <h3>Zutaten</h3><div id="f-ing">${r ? r.ing.map(ingZeile).join('') : ingZeile() + ingZeile() + ingZeile()}</div><button class="btn sec full" data-a="inz">Zutat hinzufügen</button>
   <h3>Zubereitung</h3><textarea id="f-st" rows="7" aria-label="Zubereitung" placeholder="Jeder Schritt in eine neue Zeile">${r ? esc(r.st.join('\n')) : ''}</textarea>
   <button class="btn full" data-a="fspeichern">Rezept speichern</button></div>
   <datalist id="zl">${alleZut().map(z => `<option value="${esc(z.n)}">`).join('')}</datalist><datalist id="gl">${gerichte(alleRez()).map(x => `<option value="${esc(x.n)}">`).join('')}</datalist>`, 'voll', formZu);
-  fotoZeigen(); F.alt = formText();
+  fotoZeigen(); F.alt = r && r.les ? null : formText();
 }
 const formText = () => [...document.querySelectorAll('#ov input:not([type=file]),#ov textarea,#ov select')].map(e => e.type === 'checkbox' ? e.checked : e.value).join('|') + $('.kind .on').dataset.v + F.foto.length;
 function formZu() { if (formText() === F.alt) { F = null; schliessen(); } else fragen('Eingaben verwerfen?', 'Was du eingetippt hast, geht verloren.', 'Verwerfen', () => { F = null; schliessen(); }, 'Weiter schreiben'); }
@@ -330,6 +330,7 @@ document.addEventListener('input', e => {
 document.addEventListener('change', e => {
   const d = e.target.files && e.target.files[0]; if (!d) return;
   if (e.target.id === 'f-foto') fotoLesen(d);
+  if (e.target.id === 'f-les') rezeptVomFoto([...e.target.files].slice(0, 6));
   if (e.target.id === 'imp') d.text().then(t => {
     const n = pruefen(t); if (!n) return melden('Das ist keine JustCook-Sicherung.');
     fragen('Sicherung laden?', 'Deine jetzigen Zutaten, Favoriten und eigenen Rezepte werden ersetzt.', 'Laden', () => { const alt = D; D = n; if (!speichern()) { D = alt; return; } design(); zeigen(); melden('Sicherung geladen'); });

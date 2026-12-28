@@ -130,3 +130,6 @@ textarea{resize:vertical;line-height:1.5}
 #toast{position:fixed;left:50%;bottom:calc(92px + var(--sb));transform:translate(-50%,20px);z-index:10;border-radius:22px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s;text-align:center;width:max-content;max-width:88vw;font-weight:600}
 #toast.an{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#f-lesen .btn.full{margin-bottom:0}
+details summary{padding:12px 0 4px;color:var(--accent2);font-weight:600;cursor:pointer}details img{display:block;width:100%;border-radius:12px;margin-top:8px}
+.form.les .f-m:placeholder-shown{border:2px dashed var(--accent)}

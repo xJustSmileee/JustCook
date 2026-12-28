@@ -60,7 +60,8 @@ class MainActivity : Activity() {
                 val art = if (p.acceptTypes.any { it.startsWith("image") }) "image/*" else "*/*"
                 return try {
                     @Suppress("DEPRECATION")
-                    startActivityForResult(Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(art), 1)
+                    startActivityForResult(Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(art)
+                        .putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.mode == FileChooserParams.MODE_OPEN_MULTIPLE), 1)
                     true
                 } catch (e: Exception) { auswahl = null; false }
             }
@@ -128,8 +129,9 @@ class MainActivity : Activity() {
     @Deprecated("Einfacher Weg ohne Zusatzbibliothek")
     override fun onActivityResult(code: Int, ergebnis: Int, daten: Intent?) {
         if (code != 1) return
-        val uri = daten?.data
-        auswahl?.onReceiveValue(if (ergebnis == RESULT_OK && uri != null) arrayOf(uri) else null)
+        val mehrere = daten?.clipData
+        val uris = if (mehrere != null) (0 until mehrere.itemCount).mapNotNull { mehrere.getItemAt(it).uri } else listOfNotNull(daten?.data)
+        auswahl?.onReceiveValue(if (ergebnis == RESULT_OK && uris.isNotEmpty()) uris.toTypedArray() else null)
         auswahl = null
     }
 

@@ -20,7 +20,7 @@ for f in sorted((S / 'bilder').glob('*.*')):
     elif f.stem.startswith('ic-'): img[f.stem] = webp(im.convert('RGBA'), (432, 288), 86)
     elif f.stem[:2] in ('g-', 'r-'): img[f.stem] = webp(im.convert('RGB'), (400, 400), 80)
 
-js = '"use strict";\nconst IMG=' + json.dumps(img) + ';\n' + lies('daten.js') + '\n' + lies('app.js')
+js = '"use strict";\nconst IMG=' + json.dumps(img) + ';\n' + lies('daten.js') + '\n' + lies('lesen.js') + '\n' + lies('app.js')
 assert '</script' not in js
 h = lies('index.html').replace('/*CSS*/', lies('style.css')).replace('/*JS*/', js)
 version = re.search('app-version" content="([^"]+)', h)[1]
@@ -28,6 +28,13 @@ app = h.replace('<!--KOPF-->\n', '')
 def schreib(p, t): p.parent.mkdir(parents=True, exist_ok=True); p.write_text(t, 'utf-8', newline='\n')
 schreib(R / 'JustCook.html', app)
 schreib(R / 'projekt/app/src/main/assets/index.html', app)
+
+# Texterkennung (Tesseract) als einfache Skripte: So lädt sie im Browser und in der Android-App gleich
+O = S / 'ocr'
+kern = lies('ocr/tesseract-core-simd-lstm.wasm.js') + '\n;self.TesseractCore=self.TesseractCore||TesseractCore;\n' + lies('ocr/worker.min.js')
+ocr = {'leser.js': lies('ocr/tesseract.min.js'), 'kern.js': 'window.OCR_KERN=' + json.dumps(kern) + ';', 'deutsch.js': 'window.OCR_DEUTSCH="' + base64.b64encode((O / 'deu.traineddata.gz').read_bytes()).decode() + '";', 'LIZENZEN.txt': lies('ocr/LIZENZEN.txt')}
+for n, t in ocr.items(): schreib(R / 'docs/ocr' / n, t); schreib(R / 'projekt/app/src/main/assets/ocr' / n, t)
+ocrhs = hashlib.sha256(''.join(ocr.values()).encode()).hexdigest()[:12]
 
 # Web-App
 D = R / 'docs'; D.mkdir(exist_ok=True)
@@ -38,7 +45,7 @@ web = h.replace('<!--KOPF-->', kopf).replace('</style>', lies('web.css') + '</st
 mf = json.dumps({'name': 'JustCook', 'short_name': 'JustCook', 'lang': 'de', 'start_url': './', 'scope': './', 'display': 'standalone', 'background_color': '#1a0f08', 'theme_color': '#140b05',
     'icons': [{'src': f'icon-{g}.png', 'sizes': f'{g}x{g}', 'type': 'image/png'} for g in (180, 512)]}, indent=1)
 hs = hashlib.sha256((web + mf + lies('sw.js')).encode() + (S / 'logo.png').read_bytes()).hexdigest()[:12]
-schreib(D / 'index.html', web); schreib(D / 'app.webmanifest', mf); schreib(D / 'sw.js', lies('sw.js').replace('__HASH__', hs)); schreib(D / '.nojekyll', '')
+schreib(D / 'index.html', web); schreib(D / 'app.webmanifest', mf); schreib(D / 'sw.js', lies('sw.js').replace('__HASH__', hs).replace('__OCR__', ocrhs)); schreib(D / '.nojekyll', '')
 
 # App-Symbol: Rand auffüllen, damit runde Masken nichts abschneiden
 sym = logo.resize((432, 432), Image.LANCZOS).filter(ImageFilter.GaussianBlur(60))
