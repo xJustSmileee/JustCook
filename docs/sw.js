@@ -1,5 +1,5 @@
 // Holt beim Öffnen die neueste Version, ohne Internet kommt die gespeicherte
-const C = 'justcook-58f503ba420e', O = 'ocr-48687a8dee8a'; // O = Texterkennung, wird erst beim ersten Foto geladen und bleibt über Updates hinweg
+const C = 'justcook-a7ed61e1496b', O = 'ocr-48687a8dee8a'; // O = Texterkennung, wird erst beim ersten Foto geladen und bleibt über Updates hinweg
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'icon-180.png', 'icon-512.png', 'app.webmanifest'].map(u => new Request(u, {cache: 'reload'})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => (n.startsWith('justcook-') && n !== C) || (n.startsWith('ocr-') && n !== O)).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

@@ -1,10 +1,10 @@
-TO70c19bCP1FNVOhVo8yjGD5vZAVz7J9VA1pFtIDbRpWXDVyHjNS6YsQtSjj9VgYCZh8ZnxI9aFxZ/oaw0JCjzaIpC4UK6B1noalG5WlikMlN2Bqt/Ppp9d5y84IEnsAaztusqCGHCRXpYzb4692I9S7RSA6x0q6Ej3/pHaPqPWKrxZlBUKxU0pFGY/VAqxqW1HQWtXfT0+AnsZTq3yzgrhtZbr+40j1xM/cV/HHBbqc9P3qrAMs+QDbzz7idNnQMQrBYxbXStkOZpgXax64/x87S9zLdolf/NRIKwb/vxASFB1wZAL4OkuWLOmSNbw4QcQE4Yk2B5TO+sdPpoSpf0TN7hjfc2ucTAG/pC/uLT2OGEMFhwKbsl/X/WrEKZfFtRSiAgl/bLJcCQ/f47KD3YHq4dwry1o2ESYYFtDl8XCFna/9E+24rKQiYMCZ3u7q7/WdbR9BpsUuFP6ovzqxn3x2axa/1FCTS7M5/K0Dg/lPXXl/OxJwL9FI14rHNmKXcM/+mgQq2kHgkz3fBKK5DcL0f6SnCSxVpt9wEA3Kkq6Lzm48DxePOjPySU9G2f88QbWG7QwJFzernckyd9Wo3u/BmwHqX3O+rgxRy4/cpRfLnU8mv9ZAoPu43UoEPGB/ft/vHbbQDKdlc+vvaL3hBpFtMVL/Knx+DWTf4LJlCcI=
+h7745rT6+HxyIQIlAVlds0qNOJFsv97r+eiUhPpqgT5UY8pgh4VXsnl+QkOgtAXKPMOgSOpcVgBctx0gLW2udJ80neaKP9aPSeUyK87PhIqzzkqMwIYVxr4AMjzxh4j0tcJNION7w9r0V83npf7+uaUI/L7Ctl2zHi0QNK9G2zbm64AQkICQUzkf9aeHfXkmXLOaoaatfMB1RJ8m+LlaoJO4EXe+IND4xYjUZmgsr1zwonaAG/1C4aANkELYvl8qOg0ei9WmEifjiiM6DQUKssFghKHUcgkFHjFpoYlZHlUSMfF3YuKlpo80z+izbeyd7WeF1XO4aFyMVPBeRMP6Na8j4m8GGoQqJavBV1Z1/dJCffWznpn3iDEyiawN8fvse0g0XqIaW3/HDJqJyw9NTpl8oR+9aBvagTc5MGyTlz/LeSje87nnMBS3PqecHylyjE+fbTXRhL4eVee/redwZBN8koLJ7xz95uWSnkKsMcnGWUlJFE4d/hhBfskbS8K7+a1HUcNlR11UTzjmMe2QtStTYxs/z5ZNuIEIMF09TZPF0Pvh6j4hHiix0OjiUn7Rf6EEfqJgT35+bMO6wKAGpwFVPlMP8g60EHEDq717yRX6tD3ud3hMAJtqxHTuLpieXjxbIrm2+6GXM11zjkpEOg830gFMZMXoD0+WfRxDZ80=
 <!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="app-version" content="1.8">
+<meta name="app-version" content="1.8.1">
 <meta name="app-native" content="1">
 <meta name="theme-color" content="#140b05">
 <title>JustCook</title>
@@ -957,7 +957,11 @@ for (const [id, w] of Object.entries(AUCH)) w.split('|').forEach(x => NAMEN[x] =
 const EGAL = /(^|\s)(weiche[rs]?|geschmolzene[rs]?|zerlassene[rs]?|rote[rn]?|gelbe[rn]?|grüne[rn]?|kalte[rs]?|zimmerwarme[rs]?|flüssige[rs]?|große[rsn]?|kleine[rsn]?|mittelgroße[rsn]?|frische[rsn]?|reife[rsn]?|etwas|gestrichene[rn]?|gehäufte[rn]?|bio|m|l)(?=\s|$)/gi;
 const WUNSCH = /\(?\b(optional|nach wunsch|nach belieben|nach geschmack|wer mag|evtl\.?|eventuell)(?![a-zäöüß])\)?/i;
 
+// Erklärungen hinter der Zutat: „Salz brauchst du statt Backpulver“ -> „Salz“, „Butter für die Form“ -> „Butter“
+const ERKLAERT = /(?<=[a-zäöüß)]{2})(?:\s+(?:brauchst|braucht|brauchen|brauche|benötigst|benötigt|benötigen|nimmst|nimmt|nehmen|kannst|kann|können|ist|sind|wird|werden|sorgt|sorgen|macht|machen|gibt|geben|hilft|statt|anstatt|anstelle|damit|weil|wenn|falls|dient|für|zum|zur|als)(?![a-zäöüß]).*|\s+[–—-]\s.*|:\s.*)$/i;
+const NICHT = /(brauchst|braucht|brauchen|benötigst|benötigt)[^.]*\b(nicht|kein)|nicht (nötig|notwendig)|^\W*(kein|keine|keinen|ohne)\s/i;
 function zutatName(roh) {
+  roh = roh.replace(ERKLAERT, '');
   const n = roh.replace(/\s+/g, ' ').replace(/^[\s.,;:•*·°_–—-]+|[\s.,;:•*·_–—-]+$/g, '').trim();
   const k = n.toLowerCase(), ohne = k.replace(/\s*\([^)]*\)?/g, '').replace(/\s*,.*$/, '').trim();
   for (const v of [k, k.replace(/,\s*/g, ' '), ohne, ohne.replace(EGAL, ' ').replace(/\s+/g, ' ').trim()]) if (Object.hasOwn(NAMEN, v)) return zut(NAMEN[v]).n;
@@ -1115,7 +1119,8 @@ function zerlegen(z) {
     if (K_ENDE.test(t)) return;
     if (meta(l) || UNTER.test(t)) return;
     const v = r.ing[r.ing.length - 1];
-    if (v && (/^\(/.test(t) || (/^[a-zäöü]/.test(t) && !/^(etwas|eine?|einige|wenig)\s/.test(t) && !MENGE.test(t) && !einheit(t.split(' ')[0])))) { v.roh += ' ' + t; Object.assign(v, zutatZeile(v.roh)); return; }
+    if (!MENGE.test(t) && NICHT.test(t)) return; // „Backpulver brauchst du nicht“ ist keine Zutat
+    if (v && (/^\(/.test(t) || (/\s(oder|und|statt)$/.test(v.roh) && !MENGE.test(t)) || (/^[a-zäöü]/.test(t) && !/^(etwas|eine?|einige|wenig)\s/.test(t) && !MENGE.test(t) && !einheit(t.split(' ')[0])))) { v.roh += ' ' + t; Object.assign(v, zutatZeile(v.roh)); return; }
     zutatTeile(t).forEach(s => { const x = zutatZeile(s); if (/[a-zäöüß]{2}/i.test(x.n)) r.ing.push({...x, roh: s}); });
   });
   // Portionen aus der gewählten Größe
